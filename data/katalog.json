@@ -1,0 +1,1355 @@
+{
+ "dibuat": "2026-12-09",
+ "seri": [
+  {
+   "id": "smp-s2-2627",
+   "semester": 2,
+   "ta": "2026/2027",
+   "label": "Semester 2 · 2026/2027"
+  },
+  {
+   "id": "smp-s1-2728",
+   "semester": 1,
+   "ta": "2027/2028",
+   "label": "Semester 1 · 2027/2028"
+  },
+  {
+   "id": "sma-s2-2627",
+   "semester": 2,
+   "ta": "2026/2027",
+   "label": "Semester 2 · 2026/2027"
+  }
+ ],
+ "kelas": {
+  "7": {
+   "no": 7,
+   "jenjang": "smp",
+   "label": "SMP · Fase D",
+   "aksen": "#1A9E9A",
+   "tint": "#DDF2F1",
+   "semester": {
+    "smp-s2-2627": {
+     "dir": "materi/smp-s2-2627/k7/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas7_Sem2_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas7_Sem2_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas7_Sem2_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas7_Sem2_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas7_Sem2_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas7_Sem2_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "7.5",
+       "nama": "Peristiwa Penting Setelah Parinibbāna",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Parinibbāna Buddha Sakyamuni",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS01.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Konsili I di Rājagaha",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS02.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Konsili II di Vesālī",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS03.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Konsili III–VI",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS04.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS04.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Penjaga Dhamma Muda",
+         "html": "MBS_PAB_Kelas7_Sem2_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_Proyek1.pdf"
+        }
+       ],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas7_Sem2_Topik1.pdf"
+      },
+      {
+       "kode": "7.6",
+       "nama": "Moralitas (Sīla)",
+       "mbs": [
+        {
+         "no": 5,
+         "judul": "Sīla dan Pañcasīla",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS05.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Menjaga Diri, Menjaga Orang Lain",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS06.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Cermin Rāhula",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS07.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS07.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Aksi Moral 7 Hari",
+         "html": "MBS_PAB_Kelas7_Sem2_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_Proyek2.pdf"
+        }
+       ],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas7_Sem2_Topik2.pdf"
+      },
+      {
+       "kode": "7.7",
+       "nama": "Hidup Berkesadaran (Bhāvanā)",
+       "mbs": [
+        {
+         "no": 8,
+         "judul": "Mengenal Bhāvanā",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS08.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Ānāpānasati",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS09.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Mettā Bhāvanā",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS10.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS10.pdf"
+        },
+        {
+         "no": 11,
+         "judul": "Meditasi dalam Berbagai Tradisi Buddhis",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS11.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS11.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Rencana Meditasi Pribadiku",
+         "html": "MBS_PAB_Kelas7_Sem2_Proyek3.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_Proyek3.pdf"
+        }
+       ],
+       "no": 3,
+       "unduh": "MBS_PAB_Kelas7_Sem2_Topik3.pdf"
+      },
+      {
+       "kode": "7.8",
+       "nama": "Budaya Menghormat (Pūjā)",
+       "mbs": [
+        {
+         "no": 12,
+         "judul": "Makna Penghormatan",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS12.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS12.pdf"
+        },
+        {
+         "no": 13,
+         "judul": "Tata Cara Puja Bakti",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS13.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS13.pdf"
+        },
+        {
+         "no": 14,
+         "judul": "Keberagaman Bentuk Penghormatan",
+         "html": "MBS_PAB_Kelas7_Sem2_MBS14.html",
+         "pdf": "MBS_PAB_Kelas7_Sem2_MBS14.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 4,
+       "unduh": "MBS_PAB_Kelas7_Sem2_Topik4.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas7_Sem2_Modul-Lengkap.pdf",
+      "hal": 36,
+      "mb": 2.1
+     }
+    },
+    "smp-s1-2728": {
+     "dir": "materi/smp-s1-2728/k7/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas7_Sem1_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas7_Sem1_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas7_Sem1_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas7_Sem1_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas7_Sem1_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas7_Sem1_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "7.1",
+       "nama": "Sifat-Sifat Mulia Buddha Sakyamuni",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Navagunna",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS01.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Sifat Mulia dalam Kisah Nyata",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS02.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Buddhānussati",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS03.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS03.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas7_Sem1_Topik1.pdf"
+      },
+      {
+       "kode": "7.2",
+       "nama": "Para Penyokong Buddha",
+       "mbs": [
+        {
+         "no": 4,
+         "judul": "Anāthapindika",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS04.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS04.pdf"
+        },
+        {
+         "no": 5,
+         "judul": "Visākhā dan Para Dāyikā",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS05.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Raja-Raja Penyokong",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS06.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS06.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas7_Sem1_Topik2.pdf"
+      },
+      {
+       "kode": "7.3",
+       "nama": "Murid-Murid Utama Buddha",
+       "mbs": [
+        {
+         "no": 7,
+         "judul": "Sāriputta dan Moggallāna",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS07.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Ānanda",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS08.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Mahākassapa dan Upāli",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS09.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Setiap Siswa Punya Keunggulan",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS10.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS10.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Refleksi Siswa Utama",
+         "html": "MBS_PAB_Kelas7_Sem1_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_Proyek1.pdf"
+        }
+       ],
+       "no": 3,
+       "unduh": "MBS_PAB_Kelas7_Sem1_Topik3.pdf"
+      },
+      {
+       "kode": "7.4",
+       "nama": "Tokoh Buddhis Inspiratif",
+       "mbs": [
+        {
+         "no": 11,
+         "judul": "Tokoh Buddhis Klasik",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS11.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS11.pdf"
+        },
+        {
+         "no": 12,
+         "judul": "Tokoh Buddhis Nusantara",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS12.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS12.pdf"
+        },
+        {
+         "no": 13,
+         "judul": "Tokoh Buddhis Dunia",
+         "html": "MBS_PAB_Kelas7_Sem1_MBS13.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_MBS13.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Profil Tokoh Inspiratif",
+         "html": "MBS_PAB_Kelas7_Sem1_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas7_Sem1_Proyek2.pdf"
+        }
+       ],
+       "no": 4,
+       "unduh": "MBS_PAB_Kelas7_Sem1_Topik4.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas7_Sem1_Modul-Lengkap.pdf",
+      "hal": 32,
+      "mb": 2.1
+     }
+    }
+   }
+  },
+  "8": {
+   "no": 8,
+   "jenjang": "smp",
+   "label": "SMP · Fase D",
+   "aksen": "#3E9B4F",
+   "tint": "#E1F2E4",
+   "semester": {
+    "smp-s2-2627": {
+     "dir": "materi/smp-s2-2627/k8/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas8_Sem2_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas8_Sem2_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas8_Sem2_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas8_Sem2_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas8_Sem2_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas8_Sem2_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "8.5",
+       "nama": "Hukum Kamma dan Punabbhava",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Kamma adalah Niat",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS01.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Empat Jenis Kamma",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS02.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Mengapa Manusia Berbeda-beda?",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS03.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Kamma Tidak Bekerja seperti Mesin",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS04.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS04.pdf"
+        },
+        {
+         "no": 5,
+         "judul": "Berubah Itu Mungkin",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS05.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Punabbhava dan Samsāra",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS06.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Empat Jaminan Kālāma",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS07.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Lima Perenungan",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS08.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS08.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "30 Hari Kamma Baik",
+         "html": "MBS_PAB_Kelas8_Sem2_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_Proyek1.pdf"
+        }
+       ],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas8_Sem2_Topik1.pdf"
+      },
+      {
+       "kode": "8.6",
+       "nama": "Hak dan Kewajiban Moral terhadap Sesama dan Lingkungan",
+       "mbs": [
+        {
+         "no": 9,
+         "judul": "Enam Arah",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS09.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Brahmavihāra",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS10.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS10.pdf"
+        },
+        {
+         "no": 11,
+         "judul": "Semua Saling Bergantung",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS11.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS11.pdf"
+        },
+        {
+         "no": 12,
+         "judul": "Merawat Alam",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS12.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS12.pdf"
+        },
+        {
+         "no": 13,
+         "judul": "Ahimsā",
+         "html": "MBS_PAB_Kelas8_Sem2_MBS13.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_MBS13.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Peta Moral Pribadiku",
+         "html": "MBS_PAB_Kelas8_Sem2_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas8_Sem2_Proyek2.pdf"
+        }
+       ],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas8_Sem2_Topik2.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas8_Sem2_Modul-Lengkap.pdf",
+      "hal": 32,
+      "mb": 2.1
+     }
+    },
+    "smp-s1-2728": {
+     "dir": "materi/smp-s1-2728/k8/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas8_Sem1_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas8_Sem1_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas8_Sem1_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas8_Sem1_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas8_Sem1_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas8_Sem1_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "8.1",
+       "nama": "Hari Raya Agama Buddha dan Tradisi di Indonesia",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Waisak",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS01.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Āsālha, Kathina, dan Māgha Pūjā",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS02.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Tradisi Buddhis Nusantara",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS03.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Aku dan Tradisi Buddhisku",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS04.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS04.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas8_Sem1_Topik1.pdf"
+      },
+      {
+       "kode": "8.2",
+       "nama": "Tempat Suci dan Ziarah",
+       "mbs": [
+        {
+         "no": 5,
+         "judul": "Makna Ziarah",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS05.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Empat Tempat Suci",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS06.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Ziarah di Nusantara",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS07.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS07.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Jurnal Ziarah Virtual",
+         "html": "MBS_PAB_Kelas8_Sem1_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_Proyek1.pdf"
+        }
+       ],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas8_Sem1_Topik2.pdf"
+      },
+      {
+       "kode": "8.3",
+       "nama": "Kunjungan Lintas Agama dan Dialog Kerukunan",
+       "mbs": [
+        {
+         "no": 8,
+         "judul": "Mengunjungi Tempat Ibadah Lain",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS08.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Prinsip Dialog Kerukunan",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS09.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Kunjungan Tempat Ibadah",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS10.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS10.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Dialog Kerukunan",
+         "html": "MBS_PAB_Kelas8_Sem1_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_Proyek2.pdf"
+        }
+       ],
+       "no": 3,
+       "unduh": "MBS_PAB_Kelas8_Sem1_Topik3.pdf"
+      },
+      {
+       "kode": "8.4",
+       "nama": "Jalan Bodhisatta",
+       "mbs": [
+        {
+         "no": 11,
+         "judul": "Tiga Jalan Bodhisatta",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS11.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS11.pdf"
+        },
+        {
+         "no": 12,
+         "judul": "Kekuatan dan Tantangan Tiap Jalur",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS12.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS12.pdf"
+        },
+        {
+         "no": 13,
+         "judul": "Jalan Bodhisattaku",
+         "html": "MBS_PAB_Kelas8_Sem1_MBS13.html",
+         "pdf": "MBS_PAB_Kelas8_Sem1_MBS13.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 4,
+       "unduh": "MBS_PAB_Kelas8_Sem1_Topik4.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas8_Sem1_Modul-Lengkap.pdf",
+      "hal": 32,
+      "mb": 2.1
+     }
+    }
+   }
+  },
+  "9": {
+   "no": 9,
+   "jenjang": "smp",
+   "label": "SMP · Fase D",
+   "aksen": "#F08A24",
+   "tint": "#FDEBD8",
+   "semester": {
+    "smp-s2-2627": {
+     "dir": "materi/smp-s2-2627/k9/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas9_Sem2_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas9_Sem2_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas9_Sem2_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas9_Sem2_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas9_Sem2_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas9_Sem2_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "9.3",
+       "nama": "Kehidupan Harmonis dan Moderasi Beragama",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Semua Manusia Setara",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS01.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Jalan Tengah",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS02.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Senar Kecapi Sona",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS03.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Kālāma: Menguji Sebelum Percaya",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS04.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS04.pdf"
+        },
+        {
+         "no": 5,
+         "judul": "Orang Buta dan Gajah",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS05.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Tenang Dipuji dan Dicela",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS06.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Kebencian Tidak Berakhir dengan Kebencian",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS07.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Etika Dialog",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS08.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Enam Dasar Kerukunan",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS09.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Tujuh Syarat Kesejahteraan Bangsa",
+         "html": "MBS_PAB_Kelas9_Sem2_MBS10.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_MBS10.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Agen Kerukunan",
+         "html": "MBS_PAB_Kelas9_Sem2_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas9_Sem2_Proyek1.pdf"
+        }
+       ],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas9_Sem2_Topik1.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas9_Sem2_Modul-Lengkap.pdf",
+      "hal": 24,
+      "mb": 1.9
+     }
+    },
+    "smp-s1-2728": {
+     "dir": "materi/smp-s1-2728/k9/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas9_Sem1_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas9_Sem1_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas9_Sem1_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas9_Sem1_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas9_Sem1_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas9_Sem1_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "9.1",
+       "nama": "Kesetaraan Gender dalam Agama Buddha",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Kesetaraan dalam Dhamma",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS01.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Tokoh Perempuan Buddhis",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS02.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Mengkritisi Stereotip Gender",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS03.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Adil Gender Sehari-hari",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS04.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS04.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Advokasi Kesetaraan",
+         "html": "MBS_PAB_Kelas9_Sem1_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_Proyek1.pdf"
+        }
+       ],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas9_Sem1_Topik1.pdf"
+      },
+      {
+       "kode": "9.2",
+       "nama": "Pergaulan dan Permasalahan Remaja",
+       "mbs": [
+        {
+         "no": 5,
+         "judul": "Tantangan Remaja Masa Kini",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS05.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Bijak Bermedia Sosial",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS06.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Sīla sebagai Pelindung",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS07.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Kalyānamitta",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS08.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Mengelola Tekanan dan Emosi",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS09.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Studi Kasus Remaja",
+         "html": "MBS_PAB_Kelas9_Sem1_MBS10.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_MBS10.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Rencana Hidup Remaja Bijaksana",
+         "html": "MBS_PAB_Kelas9_Sem1_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas9_Sem1_Proyek2.pdf"
+        }
+       ],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas9_Sem1_Topik2.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas9_Sem1_Modul-Lengkap.pdf",
+      "hal": 26,
+      "mb": 2.0
+     }
+    }
+   }
+  },
+  "10": {
+   "no": 10,
+   "jenjang": "sma",
+   "label": "SMA/SMK · Fase E",
+   "aksen": "#6A4BB5",
+   "tint": "#ECE6F7",
+   "semester": {
+    "sma-s2-2627": {
+     "dir": "materi/sma-s2-2627/k10/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas10_Sem2_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas10_Sem2_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas10_Sem2_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas10_Sem2_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas10_Sem2_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas10_Sem2_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "5.2c",
+       "nama": "Disiplin dan Rutinitas Meditasi",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Ketekunan, Pesan Terakhir Buddha",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS01.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Merancang Jadwal Meditasiku",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS02.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS02.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Jurnal Rutinitas Meditasi 1 Minggu",
+         "html": "MBS_PAB_Kelas10_Sem2_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_Proyek1.pdf"
+        }
+       ],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas10_Sem2_Topik1.pdf"
+      },
+      {
+       "kode": "5.3a",
+       "nama": "Berpikir Kritis: Kālāma Sutta",
+       "mbs": [
+        {
+         "no": 3,
+         "judul": "Kālāma Sutta: Uji sebelum Percaya",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS03.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Kālāma Sutta di Era Digital",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS04.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS04.pdf"
+        },
+        {
+         "no": 5,
+         "judul": "Kompas Moderasiku",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS05.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS05.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas10_Sem2_Topik2.pdf"
+      },
+      {
+       "kode": "5.3b",
+       "nama": "Pandangan dan Sikap Moderat",
+       "mbs": [
+        {
+         "no": 6,
+         "judul": "Brahmajāla Sutta: Tenang Dipuji, Tenang Dicela",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS06.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Gajah dan Orang-Orang Buta",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS07.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Terbuka tanpa Kehilangan Pegangan",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS08.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS08.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 3,
+       "unduh": "MBS_PAB_Kelas10_Sem2_Topik3.pdf"
+      },
+      {
+       "kode": "5.3c",
+       "nama": "Paticcasamuppāda",
+       "mbs": [
+        {
+         "no": 9,
+         "judul": "Hukum yang Ditemukan, Bukan Diciptakan",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS09.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS09.pdf"
+        },
+        {
+         "no": 10,
+         "judul": "Rantai Dua Belas Mata",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS10.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS10.pdf"
+        },
+        {
+         "no": 11,
+         "judul": "Dhamma dan Metode Ilmiah",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS11.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS11.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Paticcasamuppāda dalam Isu Kontemporer",
+         "html": "MBS_PAB_Kelas10_Sem2_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_Proyek2.pdf"
+        }
+       ],
+       "no": 4,
+       "unduh": "MBS_PAB_Kelas10_Sem2_Topik4.pdf"
+      },
+      {
+       "kode": "Penutup",
+       "nama": "Penutup",
+       "mbs": [
+        {
+         "no": 12,
+         "judul": "Tiga Latihan, Satu Jalan",
+         "html": "MBS_PAB_Kelas10_Sem2_MBS12.html",
+         "pdf": "MBS_PAB_Kelas10_Sem2_MBS12.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 5,
+       "unduh": "MBS_PAB_Kelas10_Sem2_Topik5.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas10_Sem2_Modul-Lengkap.pdf",
+      "hal": 30,
+      "mb": 1.9
+     }
+    }
+   }
+  },
+  "11": {
+   "no": 11,
+   "jenjang": "sma",
+   "label": "SMA/SMK · Fase F",
+   "aksen": "#B5523B",
+   "tint": "#F6E3DE",
+   "semester": {
+    "sma-s2-2627": {
+     "dir": "materi/sma-s2-2627/k11/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas11_Sem2_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas11_Sem2_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas11_Sem2_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas11_Sem2_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas11_Sem2_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas11_Sem2_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "6.2b",
+       "nama": "Ritual dan Penghormatan",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Penghormatan Sejati kepada Tathāgata",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS01.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Menghargai Ritual Keagamaan Lain",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS02.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Ritualku yang Bermakna",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS03.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS03.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas11_Sem2_Topik1.pdf"
+      },
+      {
+       "kode": "6.2c",
+       "nama": "Dhamma dan Budaya Nusantara",
+       "mbs": [
+        {
+         "no": 4,
+         "judul": "Dhamma dalam Bahasa Sendiri",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS04.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS04.pdf"
+        },
+        {
+         "no": 5,
+         "judul": "Jejak Buddha di Nusantara",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS05.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS05.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Dhamma dan Budayaku",
+         "html": "MBS_PAB_Kelas11_Sem2_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_Proyek1.pdf"
+        }
+       ],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas11_Sem2_Topik2.pdf"
+      },
+      {
+       "kode": "6.2d",
+       "nama": "Kesejahteraan dan Aksi Sosial",
+       "mbs": [
+        {
+         "no": 6,
+         "judul": "Delapan Syarat Kesejahteraan",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS06.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS06.pdf"
+        },
+        {
+         "no": 7,
+         "judul": "Menghormati Enam Arah",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS07.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Pasak Roda Masyarakat",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS08.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Siapa Merawat-Ku, Rawatlah yang Sakit",
+         "html": "MBS_PAB_Kelas11_Sem2_MBS09.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_MBS09.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Aksi Sosial Berbasis Dhamma",
+         "html": "MBS_PAB_Kelas11_Sem2_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas11_Sem2_Proyek2.pdf"
+        }
+       ],
+       "no": 3,
+       "unduh": "MBS_PAB_Kelas11_Sem2_Topik3.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas11_Sem2_Modul-Lengkap.pdf",
+      "hal": 24,
+      "mb": 1.8
+     }
+    }
+   }
+  },
+  "12": {
+   "no": 12,
+   "jenjang": "sma",
+   "label": "SMA/SMK · Fase F",
+   "aksen": "#9E1F3C",
+   "tint": "#F5DEE4",
+   "semester": {
+    "sma-s2-2627": {
+     "dir": "materi/sma-s2-2627/k12/",
+     "rekap": {
+      "html": "MBS_PAB_Kelas12_Sem2_RekapSkor.html",
+      "pdf": "MBS_PAB_Kelas12_Sem2_RekapSkor.pdf"
+     },
+     "petunjuk": {
+      "html": "MBS_PAB_Kelas12_Sem2_Petunjuk.html",
+      "pdf": "MBS_PAB_Kelas12_Sem2_Petunjuk.pdf"
+     },
+     "sampul": {
+      "img": "MBS_PAB_Kelas12_Sem2_Sampul.jpg",
+      "pdf": "MBS_PAB_Kelas12_Sem2_Sampul.pdf"
+     },
+     "topik": [
+      {
+       "kode": "6.3e",
+       "nama": "Paticcasamuppāda",
+       "mbs": [
+        {
+         "no": 1,
+         "judul": "Ajaran yang Sungguh Mendalam",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS01.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS01.pdf"
+        },
+        {
+         "no": 2,
+         "judul": "Dua Belas Mata dan Titik Putusnya",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS02.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS02.pdf"
+        },
+        {
+         "no": 3,
+         "judul": "Jaring Sebab dalam Masyarakat dan Alam",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS03.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS03.pdf"
+        },
+        {
+         "no": 4,
+         "judul": "Paticcasamuppāda sebagai Cara Pandangku",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS04.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS04.pdf"
+        }
+       ],
+       "proyek": [],
+       "no": 1,
+       "unduh": "MBS_PAB_Kelas12_Sem2_Topik1.pdf"
+      },
+      {
+       "kode": "6.3f",
+       "nama": "Jalan Tengah dan Dua Kebenaran",
+       "mbs": [
+        {
+         "no": 5,
+         "judul": "Jalan Tengah antara \"Ada\" dan \"Tiada\"",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS05.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS05.pdf"
+        },
+        {
+         "no": 6,
+         "judul": "Kereta dan Bagian-bagiannya",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS06.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS06.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Peta Konsep Terpadu",
+         "html": "MBS_PAB_Kelas12_Sem2_Proyek1.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_Proyek1.pdf"
+        }
+       ],
+       "no": 2,
+       "unduh": "MBS_PAB_Kelas12_Sem2_Topik2.pdf"
+      },
+      {
+       "kode": "6.3g",
+       "nama": "Etika Sosial-Ekonomi",
+       "mbs": [
+        {
+         "no": 7,
+         "judul": "Kurban yang Menyejahterakan",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS07.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS07.pdf"
+        },
+        {
+         "no": 8,
+         "judul": "Ketika Kemiskinan Diabaikan",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS08.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS08.pdf"
+        },
+        {
+         "no": 9,
+         "judul": "Harta yang Bermakna",
+         "html": "MBS_PAB_Kelas12_Sem2_MBS09.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_MBS09.pdf"
+        }
+       ],
+       "proyek": [
+        {
+         "judul": "Proyek Akhir: Dhamma untuk Masalah Nyata",
+         "html": "MBS_PAB_Kelas12_Sem2_Proyek2.html",
+         "pdf": "MBS_PAB_Kelas12_Sem2_Proyek2.pdf"
+        }
+       ],
+       "no": 3,
+       "unduh": "MBS_PAB_Kelas12_Sem2_Topik3.pdf"
+      }
+     ],
+     "modul": {
+      "pdf": "MBS_PAB_Kelas12_Sem2_Modul-Lengkap.pdf",
+      "hal": 24,
+      "mb": 1.9
+     }
+    }
+   }
+  }
+ },
+ "guru": {
+  "admin": [
+   {
+    "jenjang": "smp",
+    "label": "SMP · Fase D",
+    "judul": "Perangkat Ajar PAB dan Budi Pekerti SMP Fase D (Kelas 7–9) · TA 2026/2027",
+    "isi": [
+     "Identitas",
+     "Minggu Efektif",
+     "CP",
+     "ATP",
+     "Prota",
+     "Promes",
+     "Peta MBS",
+     "KKTP",
+     "Kisi-kisi Asesmen",
+     "Daftar Nilai",
+     "Jurnal Mengajar"
+    ],
+    "file": "guru/admin-smp.enc",
+    "nama": "Perangkat_Ajar_PAB_SMP_FaseD_TA2026-2027.xlsx"
+   },
+   {
+    "jenjang": "sma",
+    "label": "SMA/SMK · Fase E–F",
+    "judul": "Perangkat Ajar PAB dan Budi Pekerti SMA/SMK Fase E–F (Kelas 10–12) · TA 2026/2027",
+    "isi": [
+     "Identitas",
+     "Minggu Efektif",
+     "CP",
+     "ATP",
+     "Prota",
+     "Promes",
+     "Peta MBS",
+     "KKTP",
+     "Kisi-kisi Asesmen",
+     "Daftar Nilai",
+     "Jurnal Mengajar"
+    ],
+    "file": "guru/admin-sma.enc",
+    "nama": "Perangkat_Ajar_PAB_SMA-SMK_FaseE-F_TA2026-2027.xlsx"
+   }
+  ],
+  "versiGuru": [
+   {
+    "kelas": 7,
+    "seri": "smp-s2-2627",
+    "file": "guru/vg-smp-s2-2627-k7.enc",
+    "nama": "MBS_PAB_Kelas7_Semester2_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 8,
+    "seri": "smp-s2-2627",
+    "file": "guru/vg-smp-s2-2627-k8.enc",
+    "nama": "MBS_PAB_Kelas8_Semester2_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 9,
+    "seri": "smp-s2-2627",
+    "file": "guru/vg-smp-s2-2627-k9.enc",
+    "nama": "MBS_PAB_Kelas9_Semester2_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 7,
+    "seri": "smp-s1-2728",
+    "file": "guru/vg-smp-s1-2728-k7.enc",
+    "nama": "MBS_PAB_Kelas7_Semester1_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 8,
+    "seri": "smp-s1-2728",
+    "file": "guru/vg-smp-s1-2728-k8.enc",
+    "nama": "MBS_PAB_Kelas8_Semester1_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 9,
+    "seri": "smp-s1-2728",
+    "file": "guru/vg-smp-s1-2728-k9.enc",
+    "nama": "MBS_PAB_Kelas9_Semester1_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 10,
+    "seri": "sma-s2-2627",
+    "file": "guru/vg-sma-s2-2627-k10.enc",
+    "nama": "MBS_PAB_Kelas10_Semester2_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 11,
+    "seri": "sma-s2-2627",
+    "file": "guru/vg-sma-s2-2627-k11.enc",
+    "nama": "MBS_PAB_Kelas11_Semester2_Versi-Guru.pdf"
+   },
+   {
+    "kelas": 12,
+    "seri": "sma-s2-2627",
+    "file": "guru/vg-sma-s2-2627-k12.enc",
+    "nama": "MBS_PAB_Kelas12_Semester2_Versi-Guru.pdf"
+   }
+  ]
+ }
+}
