@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k12">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/12/sma-s2-2627">← Kembali</a><span class="ttl">MBS 4 · Paticcasamuppāda sebagai Cara Pandangku · PAB Kelas 12</span><a class="pdf" href="MBS_PAB_Kelas12_Sem2_MBS04.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs4">
+<div class="page odd hal4" id="mbs4" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Paticcasamuppāda sebagai Cara Pandangku</div>
       <div class="t3">Menghubungkan Empat Kebenaran Mulia, Kamma, dan Tilakkhana</div>
-      <div class="meta"><span>Kelas 12 · Semester 2</span><span>Pertemuan 4</span><span>Topik 6.3e.4</span><span>Elemen Etika · CP 6.3</span><span>45 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 12 · Semester 2</span><span>Pertemuan 4</span><span>Topik 6.3e.4</span><span>Elemen Etika · CP 6.3</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>4</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menghubungkan Paticcasamuppāda dengan Empat Kebenaran Mulia (AN 3.61) dan kamma (AN 6.63);</li><li>menjelaskan mengapa segala yang muncul bergantungan bersifat tidak kekal (SN 12.20);</li><li>menilai Paticcasamuppāda sebagai kerangka berpikir dalam kehidupan sehari-hari.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah kamu merasa paham sebuah pelajaran, tetapi belum bisa mempraktikkannya?</li><li>Pernahkah kamu yakin akan sesuatu hanya karena banyak orang mengatakannya?</li><li>Mengapa sebuah ajaran perlu dihubungkan dengan ajaran lain?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Sepanjang Kelas 12 kamu mempelajari Empat Kebenaran Mulia, kamma, kelahiran kembali, tiga corak, dan Paticcasamuppāda.
@@ -237,7 +310,79 @@
           <td>Segala yang muncul bergantungan bersifat tidak kekal, terkondisi, dapat hancur, lenyap, memudar, dan berhenti.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 28; Anguttara Nikāya 3.61 dan 6.63; Samyutta Nikāya 12.2 dan 12.20.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Tiga hal yang dimiliki seorang pemasuk arus</b> <span class="ins">(SN 12.41 · lapis 1 · ajaran kepada Anāthapindika)</span></p>
+    <table class="tb12"><thead><tr><th style="width:36mm">Yang dimiliki</th><th>Isinya</th></tr></thead><tbody>
+      <tr><td style="width:36mm">Lima ketakutan reda</td><td>Ia menghindari pembunuhan, pencurian, perbuatan asusila, dusta, dan minuman memabukkan. Pelakunya, kata Buddha, penuh ketakutan dan permusuhan dalam kehidupan ini maupun mendatang.</td></tr>
+      <tr><td style="width:36mm">Empat faktor pemasuk arus</td><td>Keyakinan berdasar pengalaman kepada Buddha, Dhamma, dan Sangha, serta sīla yang disukai para ariya: utuh, tak bernoda, menuntun pada konsentrasi.</td></tr>
+      <tr><td style="width:36mm">Jalan ariya terlihat</td><td>"Bila ini ada, itu ada; dengan munculnya ini, itu muncul. Bila ini tidak ada, itu tidak ada; dengan lenyapnya ini, itu lenyap." Itulah Paticcasamuppāda dalam arah muncul dan arah lenyap.</td></tr>
+    </tbody></table>
+    <p class="catat">Yang memiliki ketiganya boleh menyatakan diri: "Aku bebas dari alam neraka, binatang, dan hantu. Aku pemasuk arus."</p>
+  </div>
+  <div class="mini"><b>Seperti tercebur ke samudra</b> <span class="ins">(Visuddhimagga XVII · lapis 2 · abad ke-5)</span><br>
+    Sebelum menguraikan Paticcasamuppāda, penulis Visuddhimagga mengutip syair lama: ada empat hal yang sulit dilihat dan
+    sulit diajarkan, yaitu kebenaran, makhluk, kelahiran kembali, dan susunan kondisi. Lalu ia menulis: "Hari ini aku hendak
+    menguraikan susunan kondisi, tetapi aku tidak menemukan pijakan, seperti orang yang tercebur ke samudra." Ia lalu
+    bersandar pada ajaran Buddha dan tradisi para guru terdahulu yang tidak terputus.</div>
+  <div class="fig">
+  <p class="q" style="margin:1.6mm 0 .8mm"><b>Lima cara menerima sesuatu sebagai benar</b> <span class="ins">(SN 12.68 + komentar · lapis 1–2)</span></p>
+  <table class="tb12"><thead><tr><th style="width:30mm">Cara</th><th>Penjelasan kitab komentar</th></tr></thead><tbody>
+    <tr><td style="width:30mm">Keyakinan</td><td>percaya pada ucapan orang lain</td></tr>
+    <tr><td style="width:30mm">Rasa suka</td><td>menerima alasan yang terasa cocok di hati</td></tr>
+    <tr><td style="width:30mm">Kabar lisan</td><td>kabar turun-temurun: "sudah lama dikatakan begitu"</td></tr>
+    <tr><td style="width:30mm">Penalaran</td><td>menerima alasan yang muncul saat berpikir</td></tr>
+    <tr><td style="width:30mm">Hasil renungan</td><td>pandangan yang terasa dapat diterima setelah ditimbang-timbang</td></tr>
+  </tbody></table>
+</div>
+  <div class="run">MBS 4 · PAB Kelas 12 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 4 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Tahu sendiri, bukan karena kata orang <span class="lbl2">(SN 12.68 · lapis 1 · diringkas)</span></h4>
+  <p>Di Kosambī, Bhikkhu Savittha bertanya kepada Bhikkhu Musīla: "Terlepas dari keyakinan, rasa suka, kabar turun-temurun,
+  penalaran, dan pandangan yang diterima setelah direnungkan, apakah engkau tahu sendiri bahwa kelahiran adalah kondisi bagi
+  tua dan mati?" Musīla menjawab, "Aku tahu dan melihatnya sendiri." Savittha menanyakan setiap mata rantai, dari arah muncul
+  sampai arah lenyap, dan terakhir: "Apakah engkau tahu sendiri bahwa lenyapnya proses menjadi adalah Nibbāna?" Musīla
+  menjawab sama. "Kalau begitu, Bhikkhu Musīla adalah seorang arahant." Musīla diam saja.</p>
+  <p>Bhikkhu Nārada lalu meminta ditanyai dengan pertanyaan yang sama, dan ia menjawab semuanya dengan jawaban yang sama.
+  Ketika Savittha menyimpulkan bahwa Nārada pun seorang arahant, Nārada berkata: "Aku telah melihat dengan jelas, dengan
+  kebijaksanaan yang benar, bahwa lenyapnya proses menjadi adalah Nibbāna, tetapi aku belum arahant. Misalkan di jalan padang
+  pasir ada sebuah sumur, tetapi tidak ada tali dan timba. Seorang yang kepanasan, lelah, dan haus datang dan menjenguk sumur
+  itu. Ia tahu ada air, tetapi tidak dapat menyentuhnya dengan tubuhnya."</p>
+  <h4>Mengapa Musīla diam, dan mengapa Nārada bicara? <span class="lbl2">(komentar SN 12.68 · lapis 2)</span></h4>
+  <p>Menurut kitab komentar, Musīla sudah arahant, tetapi ia diam tanpa berkata "aku arahant" atau "aku bukan arahant".
+  Nārada berbicara karena melihat bahwa pertanyaan tentang Nibbāna itu dapat dijawab juga oleh siswa yang masih berlatih
+  (<i>sekha</i>), sedangkan Savittha menjadikannya ukuran tingkat arahant. Nārada ingin meluruskan hal itu.</p>
+  <h4>Petapa yang datang untuk "mencuri" Dhamma <span class="lbl2">(SN 12.70 · lapis 1 · diringkas)</span></h4>
+  <p>Di Rājagaha, para pengikut ajaran lain kehilangan dukungan umat. Mereka mengutus petapa Susīma untuk menjadi bhikkhu,
+  menghafal ajaran Buddha, lalu mengajarkannya kepada umat mereka sendiri agar dihormati dan disokong lagi. Susīma pun
+  ditahbiskan. Ia mendengar bahwa sejumlah bhikkhu menyatakan telah mencapai kesucian, lalu menanyai mereka: apakah mereka
+  memiliki kesaktian, mendengar suara dewa, membaca pikiran, mengingat kehidupan lampau, melihat makhluk mati dan lahir,
+  serta mengalami kebebasan tanpa bentuk? Semuanya mereka jawab "tidak". "Kami bebas karena kebijaksanaan." Susīma bingung
+  dan menghadap Buddha. Buddha bersabda: "Lebih dahulu muncul pengetahuan tentang keteguhan hukum, sesudahnya pengetahuan
+  tentang Nibbāna." Buddha lalu menanyainya tentang lima kelompok kehidupan dan setiap mata rantai Paticcasamuppāda,
+  dan Susīma menjawab bahwa ia melihatnya sendiri. Ketika Buddha bertanya apakah ia memiliki kemampuan-kemampuan tadi, ia
+  pun menjawab "tidak". Susīma lalu bersujud dan mengakui bahwa ia masuk ke dalam Sangha sebagai pencuri Dhamma. Buddha
+  menerima pengakuannya: "Mengakui kesalahan sebagai kesalahan, memperbaikinya, dan berjanji menahan diri di masa depan
+  adalah kemajuan dalam disiplin para ariya."</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <p class="q" style="margin:0 0 .8mm"><b>Yang ditanyakan Susīma kepada para bhikkhu</b> <span class="ins">(SN 12.70 · lapis 1)</span></p>
+  <table class="tb12"><thead><tr><th>Pertanyaan: "Dengan tahu dan melihat begitu, apakah kalian …"</th><th style="width:22mm">Jawaban</th></tr></thead><tbody>
+    <tr><td>memiliki berbagai kesaktian, misalnya menembus tembok?</td><td>tidak</td></tr>
+    <tr><td>mendengar suara manusia dan dewa, jauh maupun dekat?</td><td>tidak</td></tr>
+    <tr><td>mengetahui pikiran makhluk lain?</td><td>tidak</td></tr>
+    <tr><td>mengingat banyak kehidupan lampau?</td><td>tidak</td></tr>
+    <tr><td>melihat makhluk meninggal dan terlahir sesuai perbuatannya?</td><td>tidak</td></tr>
+    <tr><td>mengalami kebebasan damai yang melampaui bentuk?</td><td>tidak</td></tr>
+  </tbody></table>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Ariya ñāya</dt><dd>"jalan ariya"; dalam SN 12.41 berarti Paticcasamuppāda</dd><dt>Sotāpatti</dt><dd>masuk ke dalam arus; tingkat kesucian pertama</dd><dt>Sekha</dt><dd>siswa ariya yang masih berlatih, belum arahant</dd><dt>Khīnāsava</dt><dd>yang kekotoran batinnya telah habis; arahant</dd><dt>Paccatta</dt><dd>secara pribadi; dialami sendiri</dd><dt>Sāgara</dt><dd>samudra; lautan</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m4 0h1m1 0h5m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h2m6 0h1m1 0h1m1 0h1m2 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h4m2 0h1m2 0h1m1 0h1m1 0h1m-24 1h3m1 0h2m2 0h2m1 0h1m4 0h3m1 0h1m1 0h1m6 0h2m-24 1h1m1 0h7m1 0h2m3 0h1m2 0h2m1 0h4m-33 1h3m1 0h4m3 0h1m5 0h1m2 0h4m1 0h5m1 0h2m-33 1h6m1 0h1m1 0h1m1 0h2m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m-33 1h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h2m2 0h1m1 0h1m3 0h2m1 0h2m-32 1h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m3 0h1m1 0h1m-30 1h1m2 0h3m1 0h4m2 0h1m1 0h4m5 0h1m2 0h2m-31 1h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h2m2 0h2m1 0h3m-31 1h2m3 0h4m1 0h2m3 0h1m2 0h1m1 0h7m1 0h3m-28 1h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-32 1h1m1 0h1m2 0h4m1 0h1m2 0h4m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m-30 1h1m3 0h1m3 0h1m1 0h1m1 0h6m1 0h1m1 0h5m1 0h1m3 0h1m-33 1h3m3 0h2m1 0h2m5 0h2m1 0h1m1 0h1m3 0h1m3 0h2m-31 1h3m1 0h2m11 0h4m2 0h1m2 0h2m1 0h1m2 0h1m-31 1h2m1 0h2m1 0h1m1 0h3m2 0h1m4 0h5m1 0h1m1 0h5m-32 1h1m1 0h1m1 0h1m1 0h1m2 0h3m4 0h1m4 0h1m3 0h1m1 0h1m3 0h1m-33 1h1m2 0h2m1 0h1m4 0h3m1 0h2m5 0h8m2 0h1m-25 1h2m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m3 0h2m1 0h1m-32 1h7m3 0h3m1 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m2 0h5m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h1m2 0h8m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h4m5 0h2m1 0h1m1 0h2m3 0h1m3 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m4 0h8m1 0h2m-31 1h1m5 0h1m1 0h2m1 0h1m3 0h2m3 0h1m2 0h3m1 0h3m2 0h1m-33 1h7m3 0h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3"/></svg><div><b>SN 12.41</b><br>Pañcaverabhaya Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn12.41/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m2 0h2m2 0h2m4 0h1m2 0h7m-33 1h1m5 0h1m4 0h2m3 0h2m1 0h2m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h7m1 0h3m3 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h5m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m2 0h2m2 0h1m1 0h3m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h2m1 0h1m3 0h1m3 0h1m2 0h1m-24 1h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h4m1 0h7m1 0h2m1 0h1m-30 1h3m3 0h1m2 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m-28 1h1m2 0h3m1 0h2m2 0h4m5 0h1m1 0h1m3 0h1m1 0h1m-31 1h2m9 0h1m1 0h2m1 0h2m1 0h5m1 0h1m4 0h2m-31 1h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h6m-30 1h2m1 0h1m3 0h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h2m5 0h1m-30 1h2m3 0h2m2 0h2m1 0h1m4 0h1m1 0h2m1 0h1m1 0h3m2 0h2m-27 1h1m1 0h7m1 0h1m2 0h1m2 0h1m1 0h4m-25 1h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m3 0h1m1 0h1m2 0h1m-30 1h4m1 0h1m1 0h4m3 0h1m6 0h1m5 0h3m-32 1h1m2 0h7m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m-28 1h2m4 0h4m2 0h1m3 0h1m2 0h1m1 0h2m2 0h1m-27 1h1m2 0h4m5 0h2m1 0h2m1 0h4m1 0h3m1 0h2m2 0h1m-33 1h2m1 0h2m2 0h1m1 0h1m3 0h5m3 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-30 1h6m1 0h1m2 0h1m1 0h2m7 0h2m2 0h1m1 0h3m-30 1h2m3 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h5m1 0h2m-33 1h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h11m1 0h1m-24 1h2m5 0h1m2 0h1m3 0h3m3 0h1m1 0h1m-31 1h7m5 0h2m4 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m3 0h2m1 0h3m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h1m5 0h2m1 0h3m1 0h2m-32 1h1m1 0h3m1 0h1m3 0h1m1 0h7m1 0h2m3 0h4m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m6 0h6m2 0h1m-30 1h7m4 0h1m1 0h1m1 0h1m3 0h1m1 0h4m4 0h1m2 0h1"/></svg><div><b>SN 12.68</b><br>Kosambi Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn12.68/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m4 0h1m1 0h5m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h7m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m-24 1h3m1 0h2m2 0h4m2 0h1m1 0h3m1 0h1m1 0h1m6 0h2m-32 1h1m7 0h1m1 0h7m1 0h2m3 0h1m2 0h2m1 0h4m-33 1h3m2 0h3m1 0h1m1 0h1m5 0h1m2 0h4m1 0h5m1 0h2m-33 1h1m1 0h2m3 0h1m2 0h3m5 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m-33 1h2m3 0h4m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m3 0h2m1 0h2m-32 1h1m1 0h1m1 0h1m5 0h1m1 0h4m1 0h1m1 0h1m4 0h1m3 0h1m1 0h1m-30 1h2m1 0h3m1 0h4m3 0h5m5 0h1m2 0h2m-31 1h1m3 0h1m2 0h1m1 0h1m1 0h3m2 0h2m3 0h2m2 0h2m1 0h3m-31 1h2m3 0h4m1 0h2m3 0h1m2 0h1m1 0h7m1 0h3m-31 1h1m2 0h3m1 0h2m2 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-33 1h1m2 0h1m1 0h5m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m-31 1h2m2 0h2m4 0h2m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m-33 1h3m3 0h3m4 0h1m2 0h2m1 0h1m1 0h1m3 0h1m3 0h2m-31 1h2m2 0h1m3 0h1m3 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m2 0h1m-28 1h4m1 0h2m3 0h2m3 0h5m1 0h1m1 0h5m-32 1h1m3 0h1m4 0h2m3 0h1m1 0h1m4 0h1m3 0h1m1 0h1m3 0h1m-33 1h1m2 0h2m1 0h2m4 0h2m1 0h2m5 0h8m2 0h1m-25 1h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1m-32 1h7m3 0h4m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h2m1 0h2m1 0h2m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m3 0h3m1 0h1m2 0h2m2 0h8m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1m1 0h2m3 0h1m3 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m3 0h8m1 0h2m-31 1h1m5 0h1m1 0h2m1 0h2m2 0h2m3 0h1m2 0h3m1 0h3m2 0h1m-33 1h7m3 0h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3"/></svg><div><b>SN 12.70</b><br>Susima Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn12.70/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 28; Anguttara Nikāya 3.61 dan 6.63; Samyutta Nikāya 12.2, 12.20, 12.41 (Pañcaverabhaya Sutta), dan 12.68 (Kosambi Sutta) beserta kitab komentarnya, dan 12.70 (Susima Sutta); Visuddhimagga XVII.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Menurut SN 12.20, siswa ariya yang melihat Paticcasamuppāda dengan baik tidak lagi berspekulasi: "Apakah aku ada di
@@ -245,8 +390,12 @@
     spekulasi yang tak berujung.
     <span class="ref">(SN 12.20)</span>
   </div>
+  <div class="run">MBS 4 · PAB Kelas 12 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 4 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak. Dua pilihan tidak dipakai.</span> <span class="pt">(3 × 2 = 6)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Samudaya</div>
@@ -270,12 +419,7 @@
   <p class="q b2q"><span class="n">6.</span> Menurut SN 12.20, segala yang muncul bergantungan bersifat tidak <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">7.</span> Siswa yang melihat Paticcasamuppāda tidak lagi <span class="blank"></span> tentang masa lalu dan masa depan.</p>
 
-  <div class="run">MBS 4 · PAB Kelas 12 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 4 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Untuk tugas sintesis, Karuna membuat peta konsep berisi enam kotak tanpa garis penghubung.
     <sup>(2)</sup> Gurunya bertanya, "Di mana letak kamma dalam rantai dua belas mata?"
@@ -288,8 +432,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berkata: <i>"Paticcasamuppāda hanya teori, tidak berguna untuk hidup sehari-hari."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 4 · PAB Kelas 12 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 4 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -329,8 +477,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 4 · PAB Kelas 12 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 4 · PAB Kelas 12 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 5 · HALAMAN 1 ============================== -->

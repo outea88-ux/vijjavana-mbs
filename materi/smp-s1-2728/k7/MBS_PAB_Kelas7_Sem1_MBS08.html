@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k7">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/7/smp-s1-2728">← Kembali</a><span class="ttl">MBS 8 · Ānanda · PAB Kelas 7</span><a class="pdf" href="MBS_PAB_Kelas7_Sem1_MBS08.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs8">
+<div class="page odd hal4" id="mbs8" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Ānanda</div>
       <div class="t3">Pelayan Setia dan Penjaga Dhamma</div>
-      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 8</span><span>Topik 7.3.2</span><span>Elemen Sejarah · CP 4.1c</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 8</span><span>Topik 7.3.2</span><span>Elemen Sejarah · CP 4.1c</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>8</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menceritakan kisah Ānanda sebagai pelayan setia Buddha;</li><li>menjelaskan peran Ānanda dalam menjaga ajaran Buddha;</li><li>menerapkan semangat belajar dan melayani Ānanda dalam kebiasaanmu.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah kamu diminta melakukan sesuatu yang menurutmu kurang tepat? Apa yang kamu lakukan?</li><li>Mengapa ada orang yang senang sekali kita dengarkan, sampai kita tidak ingin ia berhenti bicara?</li><li>Bila kelasmu tidak punya ketua, apa yang bisa membuat kelas tetap tertib?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p><b>Ānanda</b> (artinya "kegembiraan") adalah sepupu Buddha Sakyamuni yang menjadi pelayan pribadi (<i>upatthāka</i>)
@@ -239,7 +312,98 @@
           keistimewaan. <span class="lbl2">(kitab komentar, bukan Tipitaka)</span></td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Theragāthā 17.3; Vinaya, Cullavagga X.1 dan XI.1; Dīgha Nikāya 16; Anguttara Nikāya 1.219–234.</p>
+  
+  <div class="fig">
+    <style>
+      .an8 { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1.2mm; align-items: stretch; font-size: 8.2pt; line-height: 1.22; }
+      .an8 > div { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .8mm 1.4mm; text-align: center; }
+      .an8 b { display: block; font-size: 11pt; color: var(--navy, #000); }
+    </style>
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Gudang ajaran yang berjalan</b> <span class="ins">(Thag 17.3 §11 · syair Ānanda sendiri)</span></p>
+    <div class="an8" role="figure" aria-label="82.000 ajaran dari Buddha ditambah 2.000 dari para bhikkhu menjadi 84.000">
+      <div><b>82.000</b>ajaran yang Ānanda terima langsung dari Buddha</div>
+      <div><b>+ 2.000</b>ajaran yang ia terima dari para bhikkhu</div>
+      <div><b>= 84.000</b>pokok ajaran yang ia ingat dan teruskan</div>
+    </div>
+    <p class="catat"><b>Tahu waktu.</b> Menjelang wafat, Buddha memuji Ānanda di depan para bhikkhu: Ānanda bijak dan cerdas; ia
+      tahu kapan waktu yang tepat bagi para bhikkhu, bhikkhunī, umat awam, raja, menteri, dan petapa aliran lain untuk
+      menemui Tathāgata <span class="lbl2">(DN 16 §5.15)</span>. Para Buddha masa lalu dan masa depan pun paling-paling memiliki
+      pelayan sebaik Ānanda.</p>
+  </div>
+  <div class="mini"><b>Air yang keruh</b> <span class="ins">(DN 16 §4.21–4.25 · diringkas)</span>
+    Dalam perjalanan terakhir-Nya, Buddha yang lelah meminta Ānanda melipat jubah-Nya menjadi alas duduk, lalu berkata,
+    "Ambilkan Aku air, Ānanda. Aku haus." "Bhante, baru saja lima ratus kereta lewat; air sungai kecil itu keruh. Sungai
+    Kakudhā tidak jauh, airnya jernih dan sejuk." Buddha meminta sampai tiga kali. Ānanda pun pergi membawa mangkuk. Ternyata
+    air yang tadinya keruh itu mengalir jernih ketika ia datang. Ānanda kagum dan membawa air itu kepada Buddha: "Minumlah,
+    Bhante."</div>
+  <div class="mini"><b>"Punggung-Ku pegal"</b> <span class="ins">(MN 53 §2–5, 26 · diringkas)</span>
+    Suku Sakya di Kapilavatthu baru selesai membangun balai pertemuan dan meminta Buddha menjadi yang pertama memakainya.
+    Buddha mengajarkan Dhamma kepada mereka hingga larut malam, lalu berkata, "Ānanda, jelaskanlah kepada suku Sakya tentang
+    siswa yang sedang berlatih. Punggung-Ku pegal; Aku akan berbaring." Ānanda pun mengajar, sementara Buddha berbaring
+    dengan sadar. Selesai Ānanda berbicara, Buddha bangun dan berkata, "Bagus, bagus, Ānanda!"</div>
+  <div class="mini"><b>Ketika sahabat pergi</b> <span class="ins">(SN 47.13 · diringkas)</span>
+    Samanera Cunda datang membawa mangkuk dan jubah Sāriputta: Sāriputta telah wafat. Ānanda berkata kepada Buddha, "Sejak
+    mendengar kabar itu, tubuhku terasa lemas, pikiranku bingung, dan ajaran pun tak teringat." Buddha bertanya, "Ānanda,
+    apakah ketika wafat Sāriputta membawa pergi silamu, konsentrasimu, atau kebijaksanaanmu?" "Tidak, Bhante. Tetapi Sāriputta
+    adalah penasihatku. Ia tak pernah lelah mengajarkan Dhamma dan selalu menolong teman-temannya."</div>
+  <div class="run">MBS 8 · PAB Kelas 7 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Empat hal menakjubkan pada Ānanda <span class="lbl2">(DN 16 §5.16 · diringkas)</span></h4>
+  <p>Di Kusinārā, Buddha bersabda kepada para bhikkhu, "Ada empat hal yang menakjubkan pada Ānanda. Bila para bhikkhu datang
+  menemui Ānanda, mereka gembira melihatnya dan gembira mendengar ia berbicara; ketika ia diam, mereka merasa belum puas.
+  Begitu pula bila para bhikkhunī, umat awam laki-laki, dan umat awam perempuan datang menemuinya." Buddha membandingkannya
+  dengan raja pemutar roda yang disenangi para bangsawan, brahmana, perumah tangga, dan petapa yang datang menghadap.</p>
+  <h4>"Dhamma adalah pelindung kami" <span class="lbl2">(MN 108 §5–10 · diringkas)</span></h4>
+  <p>Tak lama setelah Buddha wafat, Ānanda sedang berada di Rājagaha. Seorang brahmana bertanya, "Adakah satu bhikkhu yang
+  memiliki semua sifat Buddha?" "Tidak ada. Buddha menemukan jalan yang belum ditemukan; para siswa hanya mengikuti jalan itu."
+  Lalu datang menteri Vassakāra. "Adakah bhikkhu yang ditunjuk Buddha sebagai pelindung kalian setelah Beliau wafat?" "Tidak
+  ada." "Adakah yang dipilih Sangha?" "Tidak ada." "Lalu, tanpa pelindung, bagaimana kalian bisa tetap rukun?" Ānanda menjawab,
+  "Kami bukan tanpa pelindung, Brahmana. Dhamma adalah pelindung (<i>patisarana</i>) kami. Buddha telah menetapkan aturan latihan (<i>Pātimokkha</i>). Setiap hari
+  uposatha, semua bhikkhu di satu wilayah berkumpul dan meminta seorang yang hafal untuk membacakannya. Bila ada yang
+  melanggar, kami memintanya memperbaiki diri sesuai Dhamma. Bukan orang yang mengatur kami, melainkan Dhamma."</p>
+  <h4>Sebelas pintu <span class="lbl2">(MN 52 · diringkas)</span></h4>
+  <p>Dasama, seorang perumah tangga kaya, datang jauh-jauh ke Desa Beluva untuk bertanya kepada Ānanda, "Adakah satu ajaran
+  Buddha yang membuat batin bhikkhu yang tekun terbebas?" Ānanda menjelaskan sebelas cara berlatih meditasi yang masing-masing
+  dapat mengantar ke kebebasan. Dasama gembira: "Seperti orang yang mencari satu pintu masuk ke gudang harta, lalu menemukan
+  sebelas pintu sekaligus! Seperti rumah dengan sebelas pintu: bila terbakar, aku bisa keluar lewat pintu mana saja." Ia lalu
+  menjamu para bhikkhu dari Vesālī dan Pātaliputta dan membangun tempat tinggal untuk Ānanda.</p>
+  <h4>Seberapa jauh suara Buddha? <span class="lbl2">(AN 3.80 · diringkas)</span></h4>
+  <p>Ānanda pandai bertanya. Suatu hari ia berkata, "Bhante, saya pernah mendengar dari Bhante sendiri bahwa Abhibhū, siswa
+  Buddha Sikhī pada masa lampau, dapat membuat suaranya terdengar di seribu sistem dunia. Seberapa jauh suara Bhante dapat
+  terdengar?" "Ia hanya seorang siswa, Ānanda. Para Tathāgata tidak terukur." Ānanda bertanya sampai tiga kali. Barulah Buddha
+  menjelaskan: bila Beliau menghendaki, Beliau dapat memenuhi sistem dunia yang mahabesar dengan cahaya, lalu memperdengarkan
+  suara-Nya kepada makhluk-makhluk yang melihat cahaya itu. Ānanda gembira, "Sungguh beruntung aku memiliki Guru yang begitu
+  besar kekuatan-Nya!" Bhikkhu Udāyī menyela, "Apa untungnya bagimu, Ānanda, bila Gurumu begitu hebat?" Buddha menegur,
+  "Jangan begitu, Udāyī. Seandainya Ānanda meninggal sebelum batinnya bebas, berkat keyakinannya yang jernih itu ia akan tujuh
+  kali menjadi raja para dewa dan tujuh kali menjadi raja besar di Jambudīpa. Namun Ānanda akan mencapai kebebasan sempurna
+  dalam kehidupan ini juga."</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .em8 { font-size: 8pt; line-height: 1.22; }
+    .em8 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .em8 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .em8 .tg > div { border: .8pt solid var(--ink); border-left: 2.4pt solid var(--navy, #000); padding: .5mm 1.2mm; margin-bottom: .8mm; }
+    .em8 .tg b { color: var(--navy, #000); }
+  </style>
+  <div class="em8" role="figure" aria-label="Peran Ānanda menurut Tipitaka">
+    <div class="jd">Ānanda dalam Tipitaka <small>(lapis 1)</small></div>
+    <div class="tg">
+      <div><b>Pelayan</b> · melipat jubah, mengambilkan air, mengatur waktu bertemu (DN 16)</div>
+      <div><b>Pengingat</b> · 84.000 pokok ajaran (Thag 17.3)</div>
+      <div><b>Pembicara</b> · semua kelompok umat gembira mendengarnya (DN 16 §5.16)</div>
+      <div><b>Penjaga Dhamma</b> (<i>dhammadhara</i>) · sesudah Buddha wafat, menjelaskan bahwa Dhamma pelindung Sangha (MN 108)</div>
+      <div><b>Pelafal Sutta</b> · ditanya Mahākassapa tentang Dhamma pada Konsili I (<i>sangīti</i>; Vin Cv XI.1)</div>
+    </div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Dhammadhara</dt><dd>penjaga dan pengingat Dhamma</dd><dt>Kakudhā</dt><dd>sungai berair jernih dalam perjalanan terakhir Buddha</dd><dt>Cakkavatti</dt><dd>raja pemutar roda; raja ideal yang memerintah dengan adil</dd><dt>Patisarana</dt><dd>pelindung; tempat bersandar</dd><dt>Pātimokkha</dt><dd>kumpulan aturan latihan bhikkhu yang dibacakan tiap uposatha</dd><dt>Sangīti</dt><dd>konsili; pelafalan bersama ajaran Buddha</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h3m1 0h2m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h3m3 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m4 0h2m1 0h2m2 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h6m3 0h1m2 0h2m-22 1h7m1 0h3m4 0h2m4 0h1m1 0h1m2 0h2m3 0h1m-30 1h1m3 0h2m3 0h2m1 0h5m1 0h1m1 0h1m2 0h2m1 0h4m-33 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2m2 0h1m1 0h2m-32 1h1m1 0h1m5 0h6m1 0h4m1 0h3m2 0h2m1 0h5m-28 1h3m2 0h5m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h2m-30 1h2m2 0h1m1 0h1m2 0h2m1 0h7m1 0h1m2 0h2m1 0h4m-32 1h2m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m2 0h2m3 0h2m-30 1h1m4 0h2m4 0h1m1 0h2m2 0h1m1 0h2m1 0h4m1 0h2m-31 1h1m5 0h1m1 0h1m3 0h4m6 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m3 0h1m2 0h2m1 0h1m1 0h2m3 0h4m2 0h1m1 0h3m1 0h2m1 0h1m-30 1h1m2 0h2m1 0h1m1 0h2m1 0h2m4 0h1m1 0h1m1 0h5m1 0h1m-30 1h1m2 0h1m8 0h2m2 0h1m3 0h1m4 0h5m-28 1h4m1 0h1m1 0h3m1 0h5m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m-32 1h1m2 0h2m2 0h2m1 0h3m2 0h1m1 0h1m1 0h2m2 0h1m1 0h3m4 0h1m-33 1h1m1 0h2m1 0h2m3 0h2m2 0h2m1 0h2m1 0h1m1 0h1m5 0h1m1 0h2m-32 1h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2m-31 1h1m1 0h1m1 0h3m2 0h1m2 0h1m3 0h1m5 0h7m2 0h2m-25 1h1m1 0h2m6 0h7m3 0h1m1 0h3m-33 1h7m1 0h2m1 0h1m2 0h2m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h5m1 0h2m2 0h2m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m4 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h4m1 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h1m1 0h1m2 0h8m1 0h2m-31 1h1m5 0h1m1 0h1m2 0h3m2 0h6m6 0h3m-31 1h7m2 0h1m1 0h1m5 0h2m1 0h1m1 0h1m1 0h4m3 0h1"/></svg><div><b>Thag 17.3</b><br>Syair Ānanda · bahasa Indonesia<br><span class="u">suttacentral.net/thag17.3/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m2 0h3m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h3m1 0h3m7 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h1m3 0h3m-21 1h1m5 0h1m1 0h2m1 0h1m1 0h3m1 0h3m1 0h2m2 0h3m-28 1h1m1 0h1m4 0h6m1 0h2m1 0h4m2 0h2m1 0h2m-28 1h2m2 0h3m2 0h1m1 0h2m2 0h3m3 0h1m2 0h1m-24 1h1m2 0h1m2 0h2m1 0h3m1 0h3m3 0h2m1 0h3m-25 1h1m2 0h3m3 0h3m3 0h1m3 0h1m1 0h1m5 0h1m-29 1h1m1 0h1m1 0h2m3 0h1m4 0h2m1 0h4m1 0h3m2 0h2m-28 1h1m2 0h3m4 0h3m1 0h1m4 0h2m2 0h3m-24 1h1m1 0h1m2 0h1m5 0h1m5 0h2m1 0h2m1 0h1m1 0h1m-28 1h2m1 0h3m2 0h2m2 0h3m1 0h1m5 0h1m1 0h2m-27 1h1m1 0h2m1 0h1m3 0h1m1 0h1m3 0h6m1 0h3m1 0h3m-29 1h2m1 0h2m1 0h1m3 0h2m1 0h3m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h1m8 0h1m2 0h1m3 0h2m1 0h1m1 0h2m-25 1h1m2 0h1m1 0h3m1 0h1m1 0h2m4 0h2m1 0h5m1 0h3m-21 1h1m2 0h2m1 0h2m3 0h2m3 0h2m-26 1h7m2 0h1m1 0h1m3 0h2m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h2m2 0h2m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m3 0h1m2 0h2m1 0h7m-28 1h1m5 0h1m5 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h3m2 0h2m1 0h4m1 0h2m1 0h3"/></svg><div><b>MN 108</b><br>Gopakamoggallāna Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn108/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m2 0h2m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m10 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h2m2 0h3m-28 1h2m1 0h1m3 0h3m1 0h1m3 0h1m1 0h4m2 0h2m1 0h2m-27 1h1m3 0h2m2 0h1m3 0h1m1 0h3m3 0h1m2 0h1m-25 1h3m1 0h2m5 0h2m7 0h2m1 0h3m-25 1h2m2 0h2m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m2 0h1m5 0h1m1 0h2m2 0h2m1 0h3m1 0h3m2 0h2m-26 1h1m1 0h5m5 0h2m3 0h2m2 0h3m-26 1h2m1 0h1m3 0h2m5 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-29 1h2m2 0h3m1 0h1m3 0h1m4 0h1m5 0h1m1 0h2m-27 1h1m7 0h1m2 0h2m2 0h1m1 0h4m1 0h3m1 0h3m-29 1h4m1 0h2m2 0h1m1 0h1m1 0h4m2 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h5m1 0h3m-21 1h2m2 0h4m3 0h2m3 0h2m-26 1h7m3 0h7m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m5 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h4m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h3m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m2 0h1m5 0h3m1 0h2m1 0h3"/></svg><div><b>DN 16</b><br>Mahāparinibbāna Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/dn16/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Theragāthā 17.3; Vinaya, Cullavagga X.1 dan XI.1; Dīgha Nikāya 16; Majjhima Nikāya 52, 53, dan 108; Samyutta Nikāya 47.13; Anguttara Nikāya 1.219–234 dan 3.80.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Menjelang Buddha wafat, Ānanda menangis sambil bersandar di pintu: "Aku masih berlatih, tetapi Guruku akan pergi."
@@ -247,8 +411,12 @@
     akan segera bebas." Buddha juga memuji Ānanda di depan para bhikkhu.
     <span class="ref">(DN 16)</span>
   </div>
+  <div class="run">MBS 8 · PAB Kelas 7 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 8 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Ānanda</div>
@@ -270,12 +438,7 @@
   <p class="q b2q"><span class="n">4.</span> Di Konsili I, Ānanda melafalkan ajaran <span class="blank"></span> dari ingatannya.</p>
   <p class="q b2q"><span class="n">5.</span> Syarat-syarat Ānanda menunjukkan ia ingin melayani, bukan mendapat <span class="blank"></span>.</p>
 
-  <div class="run">MBS 8 · PAB Kelas 7 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Khanti selalu menyimpan ponselnya di tas setiap pelajaran dimulai.
     <sup>(2)</sup> Ia mencatat poin penting dengan kata-katanya sendiri, lalu membacanya ulang sebelum tidur.
@@ -288,8 +451,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Bagaimana tanggapanmu terhadap ejekan pada kalimat (5)? Beri alasan dari materi! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 8 · PAB Kelas 7 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 8 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -329,8 +496,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 8 · PAB Kelas 7 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 8 · PAB Kelas 7 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 9 · HALAMAN 1 ============================== -->

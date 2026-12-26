@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k9">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s2-2627">← Kembali</a><span class="ttl">MBS 6 · Tenang Dipuji dan Dicela · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem2_MBS06.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs6">
+<div class="page odd hal4" id="mbs6" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Tenang Dipuji dan Dicela</div>
       <div class="t3">Menghormati Pemeluk Keyakinan Lain</div>
-      <div class="meta"><span>Kelas 9 · Semester 2</span><span>Pertemuan 6</span><span>Topik 9.3.6</span><span>Elemen Etika · CP 4.3h</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 9 · Semester 2</span><span>Pertemuan 6</span><span>Topik 9.3.6</span><span>Elemen Etika · CP 4.3h</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>6</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan sikap yang diajarkan Buddha saat ajaran-Nya dicela atau dipuji;</li><li>menceritakan teladan Buddha kepada Upāli, pengikut ajaran lain;</li><li>menilai dan menerapkan sikap tenang dan hormat dalam pergaulan antarumat beragama.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah kamu dipuji untuk hal yang sebenarnya tidak kamu lakukan? Apa yang kamu rasakan?</li><li>Mana yang lebih sulit: memuji orang yang tidak kamu sukai, atau menegur sahabatmu sendiri?</li><li>Bolehkah kita belajar kebijaksanaan dari guru yang berbeda keyakinan? Mengapa?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Bagaimana sikap kita bila keyakinan kita dicela atau dipuji orang lain? Bagaimana pula kita bersikap kepada pemeluk
@@ -235,7 +308,81 @@
           <td>Buddha juga berpesan agar Upāli <b>tetap memberi dana</b> kepada para petapa Nigantha yang biasa datang ke rumahnya. → Tetap menghormati dan berbuat baik kepada pemeluk keyakinan lain.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 1 (Brahmajāla Sutta, bagian awal); Majjhima Nikāya 56 (Upāli Sutta).</p>
+  
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Empat macam orang dalam memuji dan mencela</b> <span class="ins">(AN 4.100 · diringkas)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:24mm">Orang</th><th>Mencela yang patut dicela</th><th>Memuji yang patut dipuji</th></tr></thead>
+    <tbody>
+      <tr><td>Pertama</td><td>ya</td><td>tidak</td></tr>
+      <tr><td>Kedua</td><td>tidak</td><td>ya</td></tr>
+      <tr><td>Ketiga</td><td>tidak</td><td>tidak</td></tr>
+      <tr><td>Keempat</td><td>ya</td><td>ya</td></tr>
+    </tbody>
+  </table>
+  <p class="catat">Setiap kali, sutta menambahkan syarat yang sama: dilakukan <b>pada waktu yang tepat, sesuai kenyataan, dan
+    benar</b> (<i>kālena, bhūtam, taccham</i>). Pujian dan celaan bukan soal suka atau tidak suka, tetapi soal benar dan tepat.</p>
+  <table class="tb12" style="margin-top:1.2mm">
+    <thead><tr><th style="width:24mm"></th><th>Yang dipilih</th><th>Alasannya</th></tr></thead>
+    <tbody>
+      <tr><td>Potaliya</td><td>orang ketiga: tidak memuji dan tidak mencela</td><td>"Sikap netral (<i>upekkhā</i>) itulah yang terbaik."</td></tr>
+      <tr><td>Buddha</td><td>orang keempat: memuji dan mencela dengan benar</td><td>"Tahu waktu yang tepat (<i>kālaññutā</i>) itulah yang terbaik."</td></tr>
+    </tbody>
+  </table>
+  <div class="mini"><b>Pesan Raja Asoka pada batu yang lain</b> <span class="ins">(Edik Batu VII · sejarah, lapis 3)</span>
+    "Raja Piyadasi, kekasih para dewa, menginginkan agar semua aliran dapat tinggal di mana saja, sebab semuanya menginginkan
+    pengendalian diri dan kemurnian batin. Namun, keinginan manusia berbeda-beda; ada yang menjalankan seluruhnya, ada yang
+    sebagian. Orang yang sangat murah hati tetapi tidak punya pengendalian diri, kemurnian batin, rasa terima kasih, dan bakti
+    yang teguh, sungguh rendah."</div>
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Hitungan umur seratus tahun</b> <span class="ins">(AN 7.74 §10 · tambahan Buddha sesudah mengutip Araka)</span></p>
+  <table class="tb12">
+    <thead><tr><th>Tahun</th><th>Musim</th><th>Bulan</th><th>Setengah bulan</th><th>Hari</th><th>Kali makan</th></tr></thead>
+    <tbody><tr><td>100</td><td>300</td><td>1.200</td><td>2.400</td><td>36.000</td><td>72.000</td></tr></tbody>
+  </table>
+  <div class="run">MBS 6 · PAB Kelas 9 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 6 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Potaliya berubah pendapat <span class="lbl2">(AN 4.100 · diringkas)</span></h4>
+  <p>Pengembara Potaliya datang kepada Buddha. Buddha menjelaskan empat macam orang dalam hal memuji dan mencela (tabel
+  halaman 1), lalu bertanya, "Menurutmu, siapa yang terbaik?" Potaliya memilih orang yang tidak memuji dan tidak mencela
+  siapa pun. Alasannya, bersikap netral itulah yang paling baik. Buddha menjawab dengan tenang tanpa merendahkan
+  pilihannya: menurut Beliau, yang terbaik adalah orang yang mencela yang patut dicela dan memuji yang patut dipuji, pada waktu
+  yang tepat, sesuai kenyataan, dan benar, sebab mengetahui waktu yang tepat itulah yang terbaik. Mendengar penjelasan itu,
+  Potaliya mengubah jawabannya sendiri dan menyatakan berlindung kepada Buddha, Dhamma, dan Sangha.</p>
+  <h4>Guru Araka dari masa lampau <span class="lbl2">(AN 7.74 · diringkas)</span></h4>
+  <p>Buddha pernah menceritakan kepada para bhikkhu seorang guru yang hidup jauh sebelum zaman-Nya. Namanya Araka. Ia
+  bukan siswa Buddha, tetapi ia bebas dari nafsu indra dan mempunyai ratusan murid. Kepada murid-muridnya ia mengajarkan:
+  "Hidup manusia itu singkat dan penuh kesulitan. Renungkanlah dan sadarlah! Berbuatlah baik dan jalani hidup suci, sebab
+  tak seorang pun yang lahir dapat lolos dari kematian." Ia menjelaskannya dengan tujuh perumpamaan (lihat tabel). Buddha
+  menceritakan ajaran Araka dengan hormat, lalu menambahkan: pada zaman Araka manusia berumur sangat panjang, tetapi Araka
+  tetap mengajarkan bahwa hidup itu singkat; sekarang usia panjang hanya sekitar seratus tahun, yaitu sekitar 36.000 hari
+  dan 72.000 kali makan. Karena itu, "jangan lalai, agar tidak menyesal kemudian."</p>
+  <h4>Asoka dan banyak aliran <span class="lbl2">(sejarah · lapis 3)</span></h4>
+  <p>Raja Asoka memerintah sebagian besar India pada abad ke-3 SM. Selain Edik Batu XII yang kamu pelajari di materi, ia
+  memahatkan pesan tentang aliran-aliran keagamaan pada batu lain, Edik Batu VII (kotak di halaman 1). Pesan-pesan itu
+  dipahat dalam beberapa bahasa daerah dan aksara di berbagai tempat kerajaannya, antara lain di Girnar, Kalsi, Shahbazgarhi,
+  Mansehra, Dhauli, dan Jaugada, sehingga isinya dapat kita bandingkan dari salinan ke salinan. Sebagian besar ditulis dengan
+  aksara Brahmi; salinan di barat laut (Shahbazgarhi dan Mansehra) memakai aksara Kharosthi. Aksara Brahmi baru dapat dibaca
+  lagi pada tahun 1837 berkat penelitian James Prinsep, sehingga pesan Asoka yang lama terlupakan dapat dipahami kembali.</p>
+  </div>
+  <div class="duo r"><div>
+  <p class="q" style="margin:0 0 .6mm"><b>Tujuh perumpamaan guru Araka</b> <span class="ins">(AN 7.74 §2–8)</span></p>
+  <table class="tb12">
+    <tbody>
+      <tr><td style="width:6mm">1</td><td>Embun di ujung rumput, hilang saat matahari terbit</td></tr>
+      <tr><td>2</td><td>Gelembung air saat hujan deras</td></tr>
+      <tr><td>3</td><td>Garis yang digambar di atas air</td></tr>
+      <tr><td>4</td><td>Sungai gunung yang mengalir deras, tidak pernah kembali</td></tr>
+      <tr><td>5</td><td>Ludah di ujung lidah orang yang kuat, mudah diludahkan</td></tr>
+      <tr><td>6</td><td>Sepotong daging di kuali besi yang panas seharian</td></tr>
+      <tr><td>7</td><td>Sapi yang dituntun ke pejagalan: setiap langkah makin dekat</td></tr>
+    </tbody>
+  </table></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Kālaññutā</dt><dd>mengetahui waktu yang tepat; ukuran terbaik menurut AN 4.100</dd><dt>Upekkhā</dt><dd>di sini: sikap netral, tidak memuji dan tidak mencela (pendapat Potaliya)</dd><dt>Paribbājaka</dt><dd>pengembara; petapa yang hidup berpindah-pindah, dari berbagai aliran</dd><dt>Edik</dt><dd>pengumuman resmi raja; Asoka memahatkannya pada batu dan tiang</dd><dt>Piyadasi</dt><dd>"yang memandang dengan kasih"; gelar Raja Asoka dalam prasastinya</dd><dt>Appamāda</dt><dd>tidak lalai; tekun dan waspada dalam berbuat baik</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m4 0h1m1 0h4m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h3m3 0h2m1 0h2m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h4m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m4 0h1m4 0h3m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m1 0h1m1 0h3m1 0h2m-23 1h1m1 0h4m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-30 1h2m7 0h3m4 0h6m4 0h3m-29 1h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h5m-32 1h5m3 0h1m3 0h2m2 0h1m2 0h1m1 0h2m3 0h1m2 0h3m-32 1h3m2 0h1m1 0h2m1 0h2m2 0h4m1 0h1m2 0h4m-27 1h1m2 0h1m3 0h2m1 0h3m3 0h2m1 0h2m2 0h2m5 0h1m-31 1h1m2 0h1m1 0h2m3 0h2m4 0h2m1 0h3m2 0h1m1 0h1m1 0h3m-31 1h1m2 0h1m3 0h2m1 0h5m1 0h2m2 0h1m4 0h1m2 0h3m1 0h1m-32 1h3m1 0h2m1 0h5m7 0h1m1 0h2m1 0h5m-29 1h1m1 0h2m3 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-31 1h3m1 0h1m6 0h1m1 0h1m1 0h3m3 0h5m1 0h4m-26 1h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m2 0h2m1 0h5m-33 1h1m1 0h1m1 0h5m3 0h1m1 0h2m2 0h2m4 0h2m3 0h1m-30 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m1 0h3m4 0h2m-30 1h1m1 0h2m1 0h3m1 0h2m4 0h1m2 0h1m1 0h1m1 0h2m2 0h4m1 0h2m-33 1h1m2 0h1m4 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h6m1 0h4m-33 1h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h5m2 0h1m-24 1h2m5 0h1m2 0h1m3 0h3m3 0h1m1 0h1m-31 1h7m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h1m1 0h3m3 0h3m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h4m5 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h6m-33 1h1m5 0h1m1 0h2m1 0h3m2 0h5m6 0h2m1 0h3m-33 1h7m2 0h3m1 0h4m2 0h2m2 0h2m1 0h3"/></svg><div><b>AN 4.100</b><br>Potaliya Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.100/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h3m2 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h4m1 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m2 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m3 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h4m4 0h1m2 0h1m1 0h2m-29 1h1m3 0h2m1 0h2m1 0h2m5 0h3m1 0h4m3 0h1m-29 1h1m1 0h2m2 0h1m1 0h6m4 0h1m1 0h1m2 0h1m2 0h2m-27 1h5m5 0h4m3 0h6m4 0h1m-26 1h1m2 0h2m1 0h3m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h6m4 0h3m1 0h4m1 0h1m2 0h1m3 0h3m-26 1h2m1 0h2m1 0h2m1 0h2m5 0h2m1 0h1m3 0h3m-27 1h1m1 0h1m5 0h1m1 0h1m1 0h2m6 0h3m2 0h1m-27 1h2m1 0h4m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-27 1h2m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h2m1 0h1m3 0h2m1 0h1m1 0h3m5 0h2m1 0h1m-25 1h4m4 0h1m1 0h1m1 0h4m1 0h3m4 0h1m-26 1h4m1 0h1m1 0h2m2 0h1m1 0h4m1 0h8m-19 1h3m1 0h1m6 0h2m3 0h5m-29 1h7m1 0h1m5 0h1m3 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h4m3 0h1m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h1m5 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h7m2 0h2m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h3m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>AN 7.74</b><br>Guru Araka · bahasa Indonesia<br><span class="u">suttacentral.net/an7.74/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h2m2 0h2m2 0h2m2 0h7m-29 1h1m5 0h1m6 0h3m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h4m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h6m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h2m1 0h1m2 0h1m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h4m1 0h4m1 0h2m1 0h1m1 0h1m-21 1h2m2 0h1m3 0h4m1 0h1m4 0h2m2 0h1m2 0h1m-29 1h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h2m1 0h2m3 0h4m-28 1h1m1 0h3m2 0h1m2 0h1m2 0h3m2 0h2m3 0h1m2 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m2 0h3m2 0h2m1 0h5m1 0h1m1 0h2m-29 1h1m1 0h2m4 0h1m3 0h1m6 0h3m-22 1h5m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h7m-29 1h1m3 0h1m3 0h1m2 0h1m1 0h2m1 0h4m2 0h1m2 0h1m1 0h1m-27 1h4m1 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1m3 0h1m-26 1h3m3 0h2m2 0h3m2 0h1m3 0h3m1 0h1m2 0h1m-29 1h1m3 0h3m1 0h1m5 0h1m1 0h2m2 0h5m2 0h2m-24 1h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m4 0h2m-29 1h1m4 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h5m1 0h1m-19 1h5m3 0h3m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h3m4 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m3 0h4m-28 1h1m1 0h3m1 0h1m2 0h4m2 0h4m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h2m3 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m4 0h1m4 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m4 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>MN 56</b><br>Upāli Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn56/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 4.100 (Potaliya Sutta) dan 7.74 (Araka Sutta); Dīgha Nikāya 1; Majjhima Nikāya 56; sejarah: Edik Batu VII Raja Asoka (terjemahan E. Hultzsch, 1925).</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Raja Asoka, penguasa India yang menjadi pengikut Buddha, memahatkan pesan pada batu: siapa yang memuji agamanya sendiri dan
@@ -243,8 +390,12 @@
     adalah baik. <span class="lbl2">(Sejarah: Prasasti Batu XII Raja Asoka, bukan Tipitaka.)</span>
     <span class="ref">(Edik Batu XII)</span>
   </div>
+  <div class="run">MBS 6 · PAB Kelas 9 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 6 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Brahmajāla Sutta</div>
@@ -266,12 +417,7 @@
   <p class="q b2q"><span class="n">4.</span> Upāli semula adalah pengikut <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">5.</span> Menurut Prasasti Batu XII, mencela agama lain justru <span class="blank l"></span>.</p>
 
-  <div class="run">MBS 6 · PAB Kelas 9 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 6 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Di media sosial, Candra membaca komentar yang mengejek perayaan Waisak.
     <sup>(2)</sup> Ia marah dan ingin membalas dengan komentar yang mengejek agama lain.
@@ -284,8 +430,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Kalau keyakinan kita diejek, kita wajib membalas lebih keras."</i> Setujukah kamu? Beri alasan! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 6 · PAB Kelas 9 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 6 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -325,8 +475,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 6 · PAB Kelas 9 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 6 · PAB Kelas 9 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 7 · HALAMAN 1 ============================== -->

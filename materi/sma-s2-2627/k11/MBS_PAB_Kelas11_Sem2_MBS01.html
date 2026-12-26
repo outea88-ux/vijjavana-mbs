@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k11">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/11/sma-s2-2627">← Kembali</a><span class="ttl">MBS 1 · Penghormatan Sejati kepada Tathāgata · PAB Kelas 11</span><a class="pdf" href="MBS_PAB_Kelas11_Sem2_MBS01.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs1">
+<div class="page odd hal4" id="mbs1" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Penghormatan Sejati kepada Tathāgata</div>
       <div class="t3">Dhammānudhammappatipatti dalam Mahāparinibbāna Sutta (DN 16)</div>
-      <div class="meta"><span>Kelas 11 · Semester 2</span><span>Pertemuan 1</span><span>Topik 6.2b.1</span><span>Elemen Ritual · CP 6.2</span><span>45 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 11 · Semester 2</span><span>Pertemuan 1</span><span>Topik 6.2b.1</span><span>Elemen Ritual · CP 6.2</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>1</b></div>
   </div>
@@ -222,6 +293,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menceritakan peristiwa bunga sāla dan pesan Buddha tentang penghormatan tertinggi (DN 16);</li><li>menjelaskan makna dhammānudhammappatipatti dan kedudukan ritual dalam ajaran Buddha;</li><li>menilai praktik ritual yang disertai atau tidak disertai praktik Dhamma.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bagaimana caramu menunjukkan rasa hormat kepada orang yang paling kamu kagumi?</li><li>Jika waktu bersama gurumu tinggal sebentar lagi, apa yang akan kamu lakukan?</li><li>Pernahkah kamu melihat orang justru bertengkar saat menyiapkan acara untuk menghormati seseorang? Mengapa bisa terjadi?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Di Kusinārā, di antara dua pohon sāla, Buddha berbaring menjelang parinibbāna. Pohon sāla berbunga lebat di luar
@@ -244,7 +317,89 @@
           <td>"Jadikanlah dirimu pulau, jadikanlah dirimu pelindung; jadikanlah Dhamma pulau, Dhamma pelindung, bukan yang lain."</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta).</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Perjalanan terakhir Buddha</b> <span class="ins">(DN 16 · lapis 1 · dari Rājagaha sampai Kusinārā · diringkas)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(6, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Rājagaha</span>Nasihat tentang tujuh syarat kemajuan suku Vajji<span class="rf">(§1.1–1.5)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">Nālandā</span>Sāriputta menyatakan keyakinannya kepada Buddha<span class="rf">(§1.15–1.17)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Pātaligāma</span>Akibat sīla yang rusak dan yang terjaga; benteng mulai dibangun<span class="rf">(§1.19–1.28)</span></div>
+      <div class=""><span class="dot">4</span><span class="tm">Kotigāma</span>Khotbah empat kebenaran mulia<span class="rf">(§2.1–2.3)</span></div>
+      <div class=""><span class="dot">5</span><span class="tm">Nātika</span>"Cermin Dhamma": cara mengenali kemajuan diri<span class="rf">(§2.5–2.10)</span></div>
+      <div class=""><span class="dot">6</span><span class="tm">Vesālī</span>Menginap di hutan mangga milik Ambapālī<span class="rf">(§2.11–2.20)</span></div>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="gw" style="grid-template-columns: repeat(6, 1fr)">
+      <div class="key"><span class="dot">7</span><span class="tm">Beluva</span>Masa vassa terakhir; sakit berat: "jadikanlah dirimu pulau"<span class="rf">(§2.21–2.26)</span></div>
+      <div class=""><span class="dot">8</span><span class="tm">Cāpāla</span>Menyatakan parinibbāna tiga bulan lagi<span class="rf">(§3.1–3.10)</span></div>
+      <div class=""><span class="dot">9</span><span class="tm">Bhandagāma</span>Lalu ke Hatthigāma, Ambagāma, Jambugāma, Bhoganagara<span class="rf">(§4.1–4.12)</span></div>
+      <div class=""><span class="dot">10</span><span class="tm">Pāvā</span>Menerima hidangan Cunda; sakit kembali<span class="rf">(§4.13–4.20)</span></div>
+      <div class=""><span class="dot">11</span><span class="tm">S. Kakudhā</span>Mandi dan minum, lalu beristirahat di hutan mangga<span class="rf">(§4.38–4.41)</span></div>
+      <div class="key"><span class="dot">12</span><span class="tm">Kusinārā</span>Hutan sāla Upavattana: parinibbāna<span class="rf">(§5.1–6.10)</span></div>
+    </div>
+    <p class="catat"><b>Catatan.</b> Rute diringkas dari ajakan Buddha "Mari, Ānanda, kita pergi ke …" yang berulang dalam DN 16.
+      Sepanjang jalan, meski sudah lanjut usia dan sakit, Beliau tetap mengajar para bhikkhu dan umat awam.</p>
+  </div>
+  <div class="mini"><b>Empat tempat ziarah pada masa kini</b> <span class="ins">(lapis 3)</span>
+    Empat tempat yang disebut Buddha dalam DN 16 kini dikenal sebagai Lumbini (Nepal) untuk kelahiran, Bodh Gaya (India) untuk
+    pencerahan, Sarnath dekat Varanasi (India) untuk pembabaran Dhamma pertama, dan Kushinagar (India) untuk parinibbāna. Lumbini dan
+    Kompleks Kuil Mahabodhi di Bodh Gaya tercatat sebagai Warisan Dunia UNESCO.</div>
+  <div class="run">MBS 1 · PAB Kelas 11 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 1 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Bhikkhu yang tidak ikut berkerumun <span class="lbl2">(kisah komentar Dhammapada 364 · lapis 2 · diringkas)</span></h4>
+  <p>Ketika Buddha mengumumkan bahwa empat bulan lagi Beliau akan parinibbāna, ribuan bhikkhu berkerumun mengikuti Beliau.
+  Banyak yang menangis dan bertanya-tanya, "Apa yang harus kita lakukan?" Hanya seorang
+  bhikkhu bernama Dhammārāma yang tidak ikut berkumpul. Ia tinggal sendiri, merenungkan dan mengingat-ingat Dhamma yang telah
+  diajarkan. Para bhikkhu melapor, "Bhante, Dhammārāma sama sekali tidak menyayangi Bhante. Ia bahkan tidak mau berembuk dengan
+  kami." Ia menjawab, "Bhante akan parinibbāna empat bulan lagi, sedangkan
+  hamba belum bebas dari nafsu. Selagi Bhante masih ada, hamba ingin berjuang sampai mencapai kesucian." Buddha memujinya,
+  "Bagus, bagus!" lalu berkata kepada para bhikkhu, "Siapa pun yang menyayangi-Ku hendaknya seperti Dhammārāma. Bukan dengan
+  mempersembahkan untaian bunga dan wewangian seseorang disebut memuja-Ku; mereka yang mempraktikkan Dhamma sesuai Dhamma, merekalah
+  yang memuja-Ku." Lalu Beliau mengucapkan Dhp 364: <i>"Bhikkhu yang berdiam dalam Dhamma, bersukacita dalam Dhamma, merenungkan dan
+  mengingat Dhamma, tidak akan merosot dari Dhamma sejati."</i> Di akhir khotbah itu Dhammārāma mencapai kesucian Arahat.</p>
+  <h4>Murid langsung yang terakhir <span class="lbl2">(DN 16 §5.23–5.30 · lapis 1 · diringkas)</span></h4>
+  <p>Pada malam terakhir, seorang pengembara bernama Subhadda datang ke hutan sāla. Ia punya keraguan dan yakin Buddha mampu
+  menjernihkannya. Tiga kali ia memohon, tiga kali Ānanda menolak: "Cukup, Subhadda, jangan mengganggu Tathāgata. Beliau
+  lelah." Buddha mendengar percakapan itu dan berkata, "Jangan halangi dia, Ānanda. Apa pun yang ia tanyakan, ia bertanya untuk
+  memahami, bukan untuk menyusahkan." Subhadda bertanya apakah enam guru terkenal masa itu semuanya tahu, tidak ada
+  yang tahu, atau sebagian. Buddha menjawab, "Cukup, Subhadda, biarkan itu. Aku akan mengajarkan Dhamma kepadamu." Lalu
+  Beliau menjelaskan: di ajaran mana pun yang tidak memuat Jalan Mulia Berunsur Delapan, di sana tidak ditemukan petapa tingkat
+  pertama sampai keempat (menurut kitab komentar: empat tingkat kesucian); ajaran ini memuat Jalan itu; "ajaran-ajaran
+  lain kosong dari petapa sejati." Ini keyakinan Buddhis; penganut ajaran lain berkeyakinan berbeda dan tetap dihormati.
+  "Bila para bhikkhu ini hidup dengan benar, dunia tidak akan kosong dari para Arahat." Subhadda berlindung kepada
+  Tiratana dan memohon penahbisan. Bagi bekas pengikut aliran lain berlaku masa percobaan empat bulan; Subhadda siap
+  menjalani empat tahun. Buddha meminta Ānanda langsung menahbiskannya. Ia berlatih menyendiri dan menjadi Arahat.
+  Dialah murid terakhir yang ditahbiskan di hadapan Buddha sendiri.</p>
+  <h4>Bertengkar demi relik? <span class="lbl2">(DN 16 §6.24–6.27 · lapis 1 · diringkas)</span></h4>
+  <p>Sesudah kremasi di Kusinārā, tujuh pihak mengirim utusan untuk meminta bagian relik Buddha. Suku Malla di Kusinārā menolak:
+  "Buddha parinibbāna di wilayah kami; kami tidak akan memberikan bagian relik." Brahmana Dona lalu berseru,
+  <i>"Dengarlah satu kata dariku. Buddha kita mengajarkan kesabaran. Tidaklah baik bertikai memperebutkan bagian relik manusia utama.
+  Mari kita bagi menjadi delapan dengan rukun dan bersatu. Biarlah stupa-stupa berdiri di banyak penjuru agar banyak orang
+  tumbuh keyakinannya kepada Sang Pemilik Mata."</i> Semua setuju dan meminta Dona membaginya dengan adil.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <p class="q" style="margin:0 0 .8mm"><b>Sepuluh stupa sesudah parinibbāna</b> <span class="ins">(DN 16 §6.24–6.27 · lapis 1)</span></p>
+  <table class="tb12"><thead><tr><th style="width:50mm">Penerima</th><th>Yang disimpan</th></tr></thead><tbody>
+    <tr><td style="width:50mm">Raja Ajātasattu (Magadha)</td><td rowspan="8">bagian relik (delapan bagian sama besar)</td></tr>
+    <tr><td style="width:50mm">Suku Licchavi (Vesālī)</td></tr>
+    <tr><td style="width:50mm">Suku Sakya (Kapilavatthu)</td></tr>
+    <tr><td style="width:50mm">Suku Buli (Allakappa)</td></tr>
+    <tr><td style="width:50mm">Suku Koliya (Rāmagāma)</td></tr>
+    <tr><td style="width:50mm">Brahmana dari Vethadīpa</td></tr>
+    <tr><td style="width:50mm">Suku Malla (Pāvā)</td></tr>
+    <tr><td style="width:50mm">Suku Malla (Kusinārā)</td></tr>
+    <tr><td style="width:50mm">Brahmana Dona</td><td>guci tempat relik</td></tr>
+    <tr><td style="width:50mm">Suku Moriya (Pipphalivana)</td><td>bara sisa kremasi (datang terlambat)</td></tr>
+  </tbody></table>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Sālavana</dt><dd>hutan pohon sāla; tempat parinibbāna di Kusinārā</dd><dt>Paribbājaka</dt><dd>pengembara; petapa yang hidup berkelana dari satu tempat ke tempat lain</dd><dt>Sakkhisāvaka</dt><dd>murid langsung, yang menerima ajaran di hadapan Buddha sendiri</dd><dt>Khantivāda</dt><dd>"yang mengajarkan kesabaran": sebutan Dona untuk Buddha</dd><dt>Thūpa</dt><dd>stupa; bangunan peringatan tempat menyimpan relik</dd><dt>Sarīra</dt><dd>relik; sisa jasmani sesudah kremasi</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m2 0h2m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m10 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h2m2 0h3m-28 1h2m1 0h1m3 0h3m1 0h1m3 0h1m1 0h4m2 0h2m1 0h2m-27 1h1m3 0h2m2 0h1m3 0h1m1 0h3m3 0h1m2 0h1m-25 1h3m1 0h2m5 0h2m7 0h2m1 0h3m-25 1h2m2 0h2m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m2 0h1m5 0h1m1 0h2m2 0h2m1 0h3m1 0h3m2 0h2m-26 1h1m1 0h5m5 0h2m3 0h2m2 0h3m-26 1h2m1 0h1m3 0h2m5 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-29 1h2m2 0h3m1 0h1m3 0h1m4 0h1m5 0h1m1 0h2m-27 1h1m7 0h1m2 0h2m2 0h1m1 0h4m1 0h3m1 0h3m-29 1h4m1 0h2m2 0h1m1 0h1m1 0h4m2 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h5m1 0h3m-21 1h2m2 0h4m3 0h2m3 0h2m-26 1h7m3 0h7m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m5 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h4m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h3m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m2 0h1m5 0h3m1 0h2m1 0h3"/></svg><div><b>DN 16</b><br>Mahāparinibbāna Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/dn16/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h3m2 0h4m2 0h2m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h3m3 0h2m1 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h2m2 0h1m4 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h4m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h4m1 0h2m2 0h2m3 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h2m2 0h2m1 0h4m1 0h1m-24 1h2m1 0h1m1 0h2m1 0h4m2 0h3m2 0h2m1 0h2m1 0h1m1 0h5m-33 1h2m3 0h1m1 0h1m1 0h1m1 0h1m5 0h1m6 0h4m3 0h2m-32 1h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-33 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h3m2 0h1m3 0h1m-33 1h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-32 1h2m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m3 0h2m3 0h3m4 0h1m-33 1h2m4 0h1m1 0h1m5 0h3m1 0h1m5 0h2m4 0h3m-31 1h3m6 0h1m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m4 0h1m-32 1h1m2 0h4m1 0h1m1 0h5m3 0h1m1 0h2m3 0h2m-27 1h1m1 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h2m-33 1h2m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m3 0h1m2 0h2m4 0h1m1 0h1m-32 1h1m2 0h2m1 0h1m1 0h1m4 0h4m1 0h1m1 0h4m2 0h2m2 0h1m-31 1h1m1 0h1m2 0h1m1 0h1m4 0h2m3 0h1m1 0h2m4 0h2m1 0h1m1 0h2m-31 1h1m1 0h2m1 0h1m3 0h2m2 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h4m-33 1h1m2 0h1m2 0h1m3 0h4m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-32 1h1m1 0h1m1 0h1m1 0h4m2 0h1m4 0h1m2 0h1m1 0h1m2 0h2m-28 1h1m2 0h1m1 0h3m1 0h3m4 0h1m2 0h3m1 0h7m1 0h1m-24 1h1m1 0h2m3 0h4m1 0h3m1 0h1m3 0h2m2 0h1m-33 1h7m1 0h2m1 0h2m4 0h2m1 0h5m1 0h1m1 0h1m1 0h3m-33 1h1m5 0h1m2 0h3m2 0h1m1 0h1m4 0h2m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m6 0h2m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h7m1 0h3m5 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h2m8 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m1 0h5m3 0h6m2 0h2m2 0h2m1 0h1m-32 1h7m2 0h1m6 0h1m1 0h1m2 0h1m2 0h2m2 0h2m1 0h2"/></svg><div><b>Dhp 360–382</b><br>Bhikkhuvagga (memuat Dhp 364) · bahasa Inggris<br><span class="u">suttacentral.net/dhp360-382/en/sujato</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Dhammapada 364. Kisah Dhammārāma: kitab komentar Dhammapada.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Ketika Ānanda bertanya bagaimana memperlakukan jenazah Tathāgata, Buddha menjawab: "Jangan kalian sibuk dengan
@@ -252,8 +407,12 @@
     yang bijak dan berbakti. Para bhikkhu diminta mengutamakan praktik.
     <span class="ref">(DN 16)</span>
   </div>
+  <div class="run">MBS 1 · PAB Kelas 11 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 1 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak. Dua pilihan tidak dipakai.</span> <span class="pt">(3 × 2 = 6)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Dhammānudhammappatipatti</div>
@@ -277,12 +436,7 @@
   <p class="q b2q"><span class="n">6.</span> Tathāgata tidak memiliki ajaran rahasia atau <span class="blank"></span> guru.</p>
   <p class="q b2q"><span class="n">7.</span> Buddha meminta para bhikkhu tidak sibuk dengan penghormatan <span class="blank"></span>, tetapi berjuang demi tujuan tertinggi.</p>
 
-  <div class="run">MBS 1 · PAB Kelas 11 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 1 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Saat Waisak, Vimala membawa bunga persembahan terindah ke vihara.
     <sup>(2)</sup> Sepulang dari vihara, ia membentak adiknya karena hal kecil.
@@ -295,8 +449,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berkata: <i>"Kalau praktik lebih utama, persembahan bunga tidak perlu lagi."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 1 · PAB Kelas 11 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 1 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -336,8 +494,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 1 · PAB Kelas 11 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 1 · PAB Kelas 11 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 2 · HALAMAN 1 ============================== -->

@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k8">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/8/smp-s1-2728">← Kembali</a><span class="ttl">MBS 8 · Mengunjungi Tempat Ibadah Lain · PAB Kelas 8</span><a class="pdf" href="MBS_PAB_Kelas8_Sem1_MBS08.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs8">
+<div class="page odd hal4" id="mbs8" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Mengunjungi Tempat Ibadah Lain</div>
       <div class="t3">Toleransi Aktif dalam Perspektif Buddhis</div>
-      <div class="meta"><span>Kelas 8 · Semester 1</span><span>Pertemuan 8</span><span>Topik 8.3.1</span><span>Elemen Ritual · CP 4.2f, 4.2h</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 8 · Semester 1</span><span>Pertemuan 8</span><span>Topik 8.3.1</span><span>Elemen Ritual · CP 4.2f, 4.2h</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>8</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan makna kunjungan ke tempat ibadah agama lain menurut ajaran Buddha;</li><li>membedakan toleransi pasif dan toleransi aktif;</li><li>menilai pandangan keliru tentang kunjungan lintas agama.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bagaimana rasanya menjadi tamu di rumah orang yang kebiasaannya berbeda dari keluargamu?</li><li>Bila temanmu berbeda pendapat denganmu, apakah kalian harus sepakat agar tetap berteman?</li><li>Apa yang kamu ketahui tentang hari raya teman-temanmu yang berbeda agama?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Indonesia adalah rumah bagi beragam agama dan kepercayaan. Mengunjungi tempat ibadah agama lain dengan hormat adalah
@@ -239,7 +312,94 @@
           sembarangan · datang untuk belajar, bukan menilai.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 3.65 (Kālāma Sutta); Majjhima Nikāya 56 (Upāli Sutta).</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Kebebasan beragama di Indonesia</b> <span class="ins">(lapis 3: sejarah dan hukum)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(5, 1fr)">
+      <div class="key"><span class="dot">1</span><span class="tm">1945</span>UUD 1945 Pasal 29: negara menjamin kemerdekaan tiap penduduk untuk memeluk agama dan beribadat<span class="rf">(UUD 1945)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">1965</span>Penjelasan UU PNPS 1/1965 menyebut enam agama yang dipeluk penduduk Indonesia<span class="rf">(undang-undang)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">1967</span>Inpres 14/1967 membatasi upacara agama dan adat Tionghoa hanya di lingkungan keluarga<span class="rf">(inpres)</span></div>
+      <div class=""><span class="dot">4</span><span class="tm">2000–2002</span>Inpres itu dicabut (2000); Tahun Baru Imlek menjadi hari libur nasional (2002)<span class="rf">(keppres)</span></div>
+      <div class="key"><span class="dot">5</span><span class="tm">2017</span>Putusan Mahkamah Konstitusi: penghayat kepercayaan dapat dicantumkan pada KTP<span class="rf">(putusan MK)</span></div>
+    </div>
+    <p class="catat"><b>Catatan.</b> Pada masa pembatasan 1967–2000, banyak kelenteng berganti nama menjadi vihara atau tempat
+      ibadah Tridharma. Itulah sebabnya sebagian kelenteng hingga kini juga bernama vihara. <span class="lbl2">(lapis 3)</span></p>
+  </div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Enam guru terkenal pada zaman Buddha</b> <span class="ins">(DN 2 · pandangan mereka
+      menurut catatan Tipitaka)</span></p>
+    <table class="tb12"><tbody>
+      <tr><th>Pūrana Kassapa</th><td>Perbuatan baik dan buruk tidak membawa akibat apa pun.</td></tr>
+      <tr><th>Makkhali Gosāla</th><td>Tidak ada sebab; nasib makhluk sudah ditentukan dan akan murni sendiri setelah sekian kelahiran.</td></tr>
+      <tr><th>Ajita Kesakambalī</th><td>Tidak ada kehidupan sesudah mati dan tidak ada buah perbuatan.</td></tr>
+      <tr><th>Pakudha Kaccāyana</th><td>Ada tujuh unsur tetap yang tidak dapat dirusak, termasuk jiwa.</td></tr>
+      <tr><th>Nigantha Nātaputta</th><td>Petapa harus mengendalikan diri dalam empat lapis pengekangan.</td></tr>
+      <tr><th>Sañjaya Belatthaputta</th><td>Tidak mau memastikan jawaban apa pun: "Bila aku yakin, aku akan mengatakannya."</td></tr>
+    </tbody></table>
+    <p class="catat"><b>Jujur tentang perbedaan.</b> Buddha tidak sependapat dengan keenam guru itu, dan Tipitaka mencatat
+      pandangan mereka apa adanya. Ajaran Nigantha Nātaputta masih hidup sampai sekarang sebagai agama Jaina di India
+      <span class="lbl2">(lapis 3)</span>.</p>
+  </div>
+  <div class="run">MBS 8 · PAB Kelas 8 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Buddha bertamu ke vihara para pengembara <span class="lbl2">(MN 79 · diringkas)</span></h4>
+  <p>Suatu pagi Buddha berangkat menerima dana makanan di kota Rājagaha. Beliau berpikir, "Masih terlalu pagi. Bagaimana bila
+  aku mengunjungi Sakuludāyī di vihara para pengembara?" Saat itu Sakuludāyī sedang duduk bersama banyak pengikutnya. Mereka
+  ribut membicarakan raja, perampok, perang, makanan, pakaian, dan gosip lainnya. Melihat Buddha datang dari kejauhan, Sakuludāyī
+  menenangkan kelompoknya, "Tenanglah, Saudara-saudara. Petapa itu menyukai ketenangan." Mereka pun diam. Sakuludāyī menyambut,
+  "Selamat datang, Bhante! Sudah lama Bhante tidak menyempatkan diri datang ke sini. Silakan duduk; tempat duduk sudah
+  disiapkan." Buddha duduk, lalu bertanya, "Udāyī, apa yang sedang kalian bicarakan tadi?" Sakuludāyī lalu bercerita tentang
+  seorang guru yang mengaku tahu segala hal, tetapi menghindar dan marah ketika ditanya tentang awal mula dunia. Buddha
+  menjawab, "Kesampingkan dulu soal awal dan akhir dunia, Udāyī. Aku akan mengajarkan Dhamma: bila ini ada, itu pun ada;
+  dengan munculnya ini, muncullah itu. Bila ini tidak ada, itu pun tidak ada; dengan lenyapnya ini, lenyaplah itu."</p>
+  <h4>Raja yang bertanya kepada banyak guru <span class="lbl2">(DN 2 · diringkas)</span></h4>
+  <p>Pada suatu malam purnama, Raja Ajātasattu bertanya kepada para menterinya, "Petapa mana yang sebaiknya kukunjungi malam
+  ini agar batinku tenang?" Para menteri menyebut enam guru terkenal. Tabib Jīvaka menyarankan Buddha. Raja pun datang kepada
+  Buddha dan bertanya, "Para tukang, prajurit, dan pedagang menikmati hasil pekerjaannya dalam hidup ini. Adakah hasil hidup
+  sebagai petapa yang dapat dilihat dalam hidup ini juga?" Raja bercerita bahwa ia sudah menanyakan hal yang sama kepada keenam
+  guru itu, tetapi jawaban mereka tidak sesuai pertanyaan, <i>"seperti orang yang ditanya tentang mangga, tetapi menjawab
+  tentang sukun."</i> Buddha menjawab dengan sebuah perumpamaan: "Bila seorang pelayan istana meninggalkan rumah, menjadi petapa,
+  dan hidup terkendali, apakah Baginda akan menyuruhnya kembali menjadi pelayan?" Raja menjawab, "Tidak, Bhante. Aku justru
+  akan memberi hormat dan melindunginya." "Itulah hasil pertama hidup sebagai petapa yang terlihat dalam hidup ini," kata Buddha.</p>
+  <h4>Berbeda pendapat dengan jujur <span class="lbl2">(MN 56 §2–4 · diringkas)</span></h4>
+  <p>Seorang petapa Nigantha bernama Dīgha Tapassī datang menemui Buddha. Buddha mempersilakannya duduk dan bertanya, "Menurut
+  gurumu, Nigantha Nātaputta, perbuatan mana yang paling berat akibat buruknya?" Tapassī menjawab, "Guru kami mengajarkan tiga
+  jenis 'tongkat': tongkat jasmani, tongkat ucapan, dan tongkat pikiran. Yang paling berat adalah tongkat jasmani." Buddha
+  menegaskan, "Engkau berkata tongkat jasmani, Tapassī?" Tapassī meneguhkannya sampai tiga kali. Lalu Tapassī balik bertanya,
+  "Menurut Bhante sendiri?" Buddha menjawab, "Tathāgata tidak menyebutnya tongkat, tetapi perbuatan: perbuatan jasmani, ucapan,
+  dan pikiran. Yang paling berat akibat buruknya adalah perbuatan pikiran." Tapassī pun menegaskan jawaban Buddha sampai tiga
+  kali. Setelah itu ia bangkit dan pulang menemui gurunya. Kedua pihak menyatakan pendapatnya dengan jelas dan tidak berpura-pura
+  sependapat.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .ag8 { font-size: 8pt; line-height: 1.22; }
+    .ag8 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .ag8 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .ag8 table { width: 100%; border-collapse: collapse; }
+    .ag8 th, .ag8 td { border: .8pt solid var(--ink); padding: .4mm 1.1mm; text-align: left; }
+    .ag8 th { background: var(--navy, #000); color: #fff; font-size: 7.6pt; }
+  </style>
+  <div class="ag8" role="figure" aria-label="Kitab suci dan salah satu hari raya enam agama di Indonesia">
+    <div class="jd">Enam agama, enam kitab suci <small>(lapis 3)</small></div>
+    <table>
+      <tr><th>Agama</th><th>Kitab suci</th><th>Salah satu hari raya</th></tr>
+      <tr><td>Islam</td><td>Al-Qur'an</td><td>Idulfitri</td></tr>
+      <tr><td>Kristen Protestan</td><td>Alkitab</td><td>Paskah</td></tr>
+      <tr><td>Katolik</td><td>Alkitab</td><td>Natal</td></tr>
+      <tr><td>Hindu</td><td>Weda</td><td>Nyepi</td></tr>
+      <tr><td>Buddha</td><td>Tipitaka / Tripitaka</td><td>Waisak</td></tr>
+      <tr><td>Khonghucu</td><td>Sishu dan Wujing</td><td>Tahun Baru Imlek</td></tr>
+    </table>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Paribbājaka</dt><dd>pengembara; petapa dari aliran lain pada zaman Buddha</dd><dt>Nigantha</dt><dd>petapa aliran Jaina pada zaman Buddha</dd><dt>Penghayat kepercayaan</dt><dd>penganut kepercayaan asli Nusantara</dd><dt>Kelenteng</dt><dd>tempat ibadah tradisi Tionghoa</dd><dt>Konstitusi</dt><dd>undang-undang dasar suatu negara</dd><dt>Kemerdekaan beragama</dt><dd>hak memeluk dan menjalankan agama tanpa paksaan</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h1m2 0h2m2 0h2m2 0h7m-29 1h1m5 0h1m3 0h2m1 0h3m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h4m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h5m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m2 0h1m2 0h1m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h4m1 0h4m1 0h2m1 0h1m1 0h1m-24 1h5m3 0h2m3 0h2m1 0h1m4 0h2m2 0h1m2 0h1m-28 1h4m1 0h2m3 0h1m2 0h1m1 0h2m1 0h2m3 0h4m-26 1h4m3 0h1m2 0h4m2 0h2m3 0h1m2 0h2m-26 1h3m1 0h1m1 0h3m1 0h2m2 0h2m1 0h5m1 0h1m1 0h2m-28 1h2m1 0h2m2 0h2m9 0h3m-22 1h2m1 0h2m1 0h3m1 0h2m5 0h1m2 0h1m1 0h7m-28 1h2m2 0h1m1 0h1m1 0h2m2 0h2m1 0h4m2 0h1m2 0h1m1 0h1m-28 1h2m4 0h3m1 0h6m1 0h1m1 0h3m1 0h1m3 0h1m-25 1h1m3 0h4m2 0h2m2 0h1m3 0h3m1 0h1m2 0h1m-29 1h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h2m2 0h5m2 0h2m-27 1h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m4 0h2m-29 1h1m1 0h1m3 0h2m8 0h1m1 0h1m1 0h5m1 0h1m-19 1h5m3 0h3m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h2m5 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h4m2 0h2m2 0h1m1 0h1m3 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m5 0h4m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m5 0h3m2 0h3m4 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h3m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>MN 79</b><br>Cūlasakuludāyi Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn79/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h2m2 0h2m2 0h2m2 0h7m-29 1h1m5 0h1m6 0h3m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h4m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h6m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h2m1 0h1m2 0h1m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h4m1 0h4m1 0h2m1 0h1m1 0h1m-21 1h2m2 0h1m3 0h4m1 0h1m4 0h2m2 0h1m2 0h1m-29 1h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h2m1 0h2m3 0h4m-28 1h1m1 0h3m2 0h1m2 0h1m2 0h3m2 0h2m3 0h1m2 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m2 0h3m2 0h2m1 0h5m1 0h1m1 0h2m-29 1h1m1 0h2m4 0h1m3 0h1m6 0h3m-22 1h5m1 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h7m-29 1h1m3 0h1m3 0h1m2 0h1m1 0h2m1 0h4m2 0h1m2 0h1m1 0h1m-27 1h4m1 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1m3 0h1m-26 1h3m3 0h2m2 0h3m2 0h1m3 0h3m1 0h1m2 0h1m-29 1h1m3 0h3m1 0h1m5 0h1m1 0h2m2 0h5m2 0h2m-24 1h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m4 0h2m-29 1h1m4 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h5m1 0h1m-19 1h5m3 0h3m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h3m4 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m3 0h4m-28 1h1m1 0h3m1 0h1m2 0h4m2 0h4m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h2m3 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m4 0h1m4 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m4 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>MN 56</b><br>Upāli Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn56/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m2 0h1m2 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h4m4 0h1m2 0h1m1 0h2m-29 1h1m1 0h2m3 0h1m9 0h3m1 0h4m3 0h1m-28 1h1m1 0h2m1 0h5m1 0h2m4 0h1m1 0h1m2 0h1m2 0h2m-26 1h1m9 0h3m3 0h6m4 0h1m-28 1h2m1 0h1m1 0h2m2 0h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-26 1h1m1 0h1m4 0h2m2 0h1m1 0h4m1 0h1m2 0h1m3 0h3m-28 1h2m2 0h2m1 0h2m1 0h1m1 0h1m5 0h2m1 0h1m3 0h3m-27 1h3m2 0h3m2 0h1m1 0h2m6 0h3m2 0h1m-28 1h1m3 0h5m4 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-27 1h5m1 0h2m4 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h2m1 0h4m1 0h4m1 0h3m5 0h2m1 0h1m-24 1h1m4 0h2m2 0h1m1 0h4m1 0h3m4 0h1m-26 1h2m1 0h1m1 0h3m3 0h1m1 0h4m1 0h8m-19 1h1m10 0h2m3 0h5m-29 1h7m1 0h3m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h3m1 0h3m3 0h1m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h1m5 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h5m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h3m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h3m3 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>AN 3.65</b><br>Kālāma Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an3.65/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 3.65 (Kālāma Sutta); Majjhima Nikāya 56 (Upāli Sutta) dan 79 (Cūlasakuludāyi Sutta). Kebebasan beragama di Indonesia: UUD 1945, peraturan perundang-undangan, dan catatan sejarah.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Upāli, perumah tangga kaya pengikut para petapa Nigantha, memutuskan menjadi umat Buddha. Buddha justru berpesan:
@@ -247,8 +407,12 @@
     Berbeda keyakinan tidak berarti berhenti menghormati.
     <span class="ref">(MN 56)</span>
   </div>
+  <div class="run">MBS 8 · PAB Kelas 8 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 8 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Kālāma</div>
@@ -270,12 +434,7 @@
   <p class="q b2q"><span class="n">4.</span> Sebelum berkunjung, kita perlu meminta <span class="blank"></span> dan berpakaian sopan.</p>
   <p class="q b2q"><span class="n">5.</span> Buddha berpesan agar Upāli tetap memberi dana kepada para petapa <span class="blank"></span>.</p>
 
-  <div class="run">MBS 8 · PAB Kelas 8 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Ketut mengundang Viriya, sahabatnya, ke upacara odalan di pura dekat rumahnya.
     <sup>(2)</sup> Viriya ragu karena seorang kerabat pernah berkata, "Nanti kamu dianggap pindah agama."
@@ -288,8 +447,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Apakah kekhawatiran kerabat pada kalimat (2) terbukti? Beri alasan dari bacaan dan MN 56! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 8 · PAB Kelas 8 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 8 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -329,8 +492,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 8 · PAB Kelas 8 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 8 · PAB Kelas 8 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 9 · HALAMAN 1 ============================== -->

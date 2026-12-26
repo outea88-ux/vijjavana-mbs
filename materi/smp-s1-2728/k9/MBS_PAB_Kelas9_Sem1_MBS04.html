@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k9">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 4 · Adil Gender Sehari-hari · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS04.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs4">
+<div class="page odd hal4" id="mbs4" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Adil Gender Sehari-hari</div>
       <div class="t3">Menjadi Agen Perubahan Kecil</div>
-      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 4</span><span>Topik 9.1.4</span><span>Elemen Etika · CP 4.3e</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 4</span><span>Topik 9.1.4</span><span>Elemen Etika · CP 4.3e</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>4</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>mengidentifikasi ketidakadilan gender dalam kehidupan remaja;</li><li>merencanakan tindakan adil gender yang konkret dengan empat usaha benar;</li><li>merefleksikan caramu memperlakukan teman yang berbeda gender.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah kamu melihat seseorang diperlakukan tidak adil karena jenis kelaminnya, lalu tak ada yang berkata apa-apa?</li><li>Punnikā hanya seorang pengangkut air, tetapi berani bertanya kepada brahmana. Dari mana keberanian itu datang?</li><li>Apa bedanya tahu bahwa sesuatu itu adil dengan sungguh-sungguh melakukannya?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Kesetaraan gender tidak cukup dipahami; ia perlu diwujudkan dalam keseharian. Perhatikan situasi yang sering terjadi
@@ -237,7 +310,94 @@
           belum ada · ④ mengembangkan kebaikan yang sudah ada (AN 4.13).</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 4.13 (Padhāna Sutta); Samyutta Nikāya 45.2; Therīgāthā 12.1.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Punnikā bertanya kepada seorang brahmana</b> <span class="ins">(urutan menurut Thig 12.1 · lingkaran emas = pertanyaan kunci)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(6, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Pengangkut air</span>Dulu Punnikā masuk ke air dingin setiap hari karena takut dipukul majikannya<span class="rf">(§1)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">Bertanya</span>"Brahmana, apa yang kautakuti sampai menggigil di air sedingin ini?"<span class="rf">(§2)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Keyakinan</span>Brahmana: mandi di sungai membebaskan orang dari perbuatan jahatnya<span class="rf">(§3–4)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">Pertanyaan balik</span>Bila begitu, katak, kura-kura, dan makhluk air lain masuk surga; penjagal dan pencuri pun bebas?<span class="rf">(§5–7)</span></div>
+      <div class=""><span class="dot">5</span><span class="tm">Logika sungai</span>Bila sungai menghanyutkan perbuatan buruk, perbuatan baik pun ikut hanyut<span class="rf">(§8)</span></div>
+      <div class=""><span class="dot">6</span><span class="tm">Berubah</span>Brahmana berlindung kepada Buddha, Dhamma, Sangha, dan menjalankan sīla<span class="rf">(§14–15)</span></div>
+    </div>
+  </div>
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Nama dan contoh keempat usaha</b> <span class="ins">(AN 4.14 Samvara Sutta · lapis 1; contohnya untuk para bhikkhu)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:34mm">Usaha</th><th>Contoh dalam sutta</th></tr></thead>
+    <tbody>
+      <tr><td>① Mengendalikan (<i>samvara</i>)</td><td>Saat melihat dengan mata, mendengar dengan telinga, sampai mengenali dengan pikiran, ia
+          tidak terpikat pada ciri dan rinciannya. Ia menjaga indranya agar keserakahan dan ketidaksenangan tidak menguasainya.</td></tr>
+      <tr><td>② Meninggalkan (<i>pahāna</i>)</td><td>Ia tidak membiarkan pikiran penuh nafsu, niat jahat, atau kekejaman yang sudah
+          muncul; ia mengusir dan melenyapkannya.</td></tr>
+      <tr><td>③ Membangkitkan (<i>bhāvanā</i>)</td><td>Ia membangkitkan tujuh faktor pencerahan: perhatian, penyelidikan, semangat,
+          kegiuran, ketenangan, konsentrasi, dan keseimbangan batin.</td></tr>
+      <tr><td>④ Merawat (<i>anurakkhanā</i>)</td><td>Ia menjaga objek meditasi yang baik agar tidak hilang, misalnya perenungan kerangka tulang.</td></tr>
+    </tbody>
+  </table>
+  <div class="mini"><b>Bergegaslah berbuat baik</b> <span class="ins">(Dhp 116–118 · terjemahan bebas)</span>
+    "Bergegaslah berbuat baik, lindungi pikiranmu dari kejahatan; bila lamban berbuat baik, pikiran akan senang pada kejahatan.
+    Bila berbuat buruk, jangan mengulanginya dan jangan menyenanginya, sebab timbunan kejahatan membawa penderitaan. Bila
+    berbuat baik, ulangilah dan senangilah, sebab timbunan kebaikan membawa kebahagiaan."</div>
+  <div class="run">MBS 4 · PAB Kelas 9 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 4 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Pantang mundur <span class="lbl2">(AN 2.5 Upaññāta Sutta · terjemahan bebas)</span></h4>
+  <p>Buddha menceritakan pengalaman-Nya sendiri: "Para bhikkhu, ada dua hal yang Kupelajari sendiri: tidak cepat puas dengan
+  hal-hal baik, dan tidak pernah mundur dalam berusaha. Aku berusaha tanpa mundur sambil bertekad:</p>
+  <blockquote><p><i>'Biarlah hanya kulit, urat, dan tulang yang tersisa, biarlah daging dan darah di tubuhku mengering; aku
+    tidak akan mengendurkan semangat sebelum mencapai apa yang dapat dicapai dengan kekuatan, semangat, dan usaha manusia.'</i></p></blockquote>
+  <p>Berkat ketekunan itulah Aku mencapai pencerahan. Bila kalian juga berusaha tanpa mundur seperti itu, tidak lama lagi kalian
+  akan mencapai tujuan tertinggi kehidupan suci. Karena itu, berlatihlah: 'Kami akan berusaha tanpa mundur.'"</p>
+  <h4>Empat usaha benar <span class="lbl2">(AN 4.13 Padhāna Sutta · terjemahan bebas)</span></h4>
+  <p>"Para bhikkhu, ada empat usaha benar. Seorang bhikkhu membangkitkan kemauan, berusaha, mengerahkan semangat, mengarahkan
+  batin, dan berjuang: (1) agar hal buruk yang belum muncul tidak muncul; (2) agar hal buruk yang sudah muncul ditinggalkan;
+  (3) agar hal baik yang belum muncul dapat muncul; (4) agar hal baik yang sudah muncul bertahan, tidak hilang, bertambah,
+  matang, dan berkembang penuh."</p>
+  <blockquote><p><i>"Dengan berusaha benar, mereka mematahkan kuasa Māra. … Puas dan tak tergoyahkan, mereka telah
+    mengalahkan Māra beserta bala tentaranya; kini mereka melampaui semua pasukan Namuci, dan mereka bahagia."</i>
+    <span class="lbl2">(syair penutup)</span></p></blockquote>
+  <h4>Pertanyaan Punnikā <span class="lbl2">(Thig 12.1 §5–8 · terjemahan bebas)</span></h4>
+  <blockquote><p><i>"Siapa yang mengatakan ini kepadamu, orang yang tidak tahu kepada orang yang tidak tahu: bahwa dengan mandi di
+    air orang terbebas dari perbuatan jahat? Kalau begitu, semua katak dan kura-kura, naga, dan makhluk air lainnya akan masuk
+    surga. Para penjagal domba dan babi, nelayan, pemburu, pencuri, dan algojo pun akan terbebas dari perbuatan jahatnya dengan
+    mandi di air. Bila sungai-sungai ini menghanyutkan perbuatan burukmu, perbuatan baikmu pun akan ikut terhanyut."</i></p></blockquote>
+  <h4>Akhir dialog di tepi sungai <span class="lbl2">(Thig 12.1 §9–16 · terjemahan bebas)</span></h4>
+  <p>Punnikā menutup nasihatnya: "Brahmana, hal yang kautakuti sampai kau masuk ke air setiap hari, jangan lakukan hal itu;
+  jangan biarkan dingin merusak kulitmu." Brahmana itu menjawab, "Aku telah menempuh jalan yang salah, dan engkau menuntunku ke
+  jalan mulia," lalu ingin memberikan kain mandinya. Punnikā menolak: "Bila kamu takut penderitaan, jangan berbuat jahat,
+  terang-terangan maupun diam-diam; berlindunglah kepada Buddha, Dhamma, dan Sangha." Setelah berlindung, brahmana itu berseru, <i>"Dahulu aku brahmana hanya karena keturunan; hari ini aku sungguh seorang
+  brahmana."</i> Bandingkan dengan Vasala Sutta di MBS 1: mulia karena perbuatan.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .usaha { font-size: 8.3pt; line-height: 1.26; }
+    .usaha .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .usaha .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .usaha table { width: 100%; border-collapse: collapse; text-align: center; }
+    .usaha th, .usaha td { border: .8pt solid var(--ink); padding: 1mm 1.2mm; }
+    .usaha th { font-size: 7.8pt; color: var(--navy, #000); }
+    .usaha td b { display: block; color: var(--navy, #000); font-size: 9pt; }
+    .usaha .em { background: #FDF3D6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .usaha .kaki { margin-top: .8mm; font-size: 7.9pt; }
+  </style>
+  <div class="usaha" role="figure" aria-label="Peta empat usaha benar: keburukan dan kebaikan, yang belum dan sudah muncul">
+    <div class="jd">Peta empat usaha benar <small>(AN 4.13 · disusun ulang menjadi kisi)</small></div>
+    <table>
+      <tr><th></th><th>belum muncul</th><th>sudah muncul</th></tr>
+      <tr><th>hal buruk</th><td>① <b>cegah</b>agar tidak muncul</td><td>② <b>tinggalkan</b>agar lenyap</td></tr>
+      <tr><th>hal baik</th><td class="em">③ <b>bangkitkan</b>agar muncul</td><td class="em">④ <b>rawat</b>agar bertahan dan berkembang</td></tr>
+    </table>
+    <div class="kaki">Di setiap kotak, caranya sama: membangkitkan kemauan, berusaha, mengerahkan semangat, mengarahkan batin,
+      dan berjuang.</div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Appativāna</dt><dd>pantang mundur dalam berusaha (AN 2.5)</dd><dt>Chanda</dt><dd>kemauan baik; langkah pertama setiap usaha benar</dd><dt>Brahmacariya</dt><dd>kehidupan suci; jalan latihan menuju pembebasan</dd><dt>Kusala</dt><dd>baik dan bermanfaat; AN 2.5 mengajak tidak cepat puas dengan hal baik</dd><dt>Namuci</dt><dd>nama lain Māra dalam syair (AN 4.13)</dd><dt>Sambodhi</dt><dd>pencerahan sempurna, yang dicapai Buddha berkat ketekunan (AN 2.5)</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h3m1 0h2m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m1 0h1m5 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m3 0h3m2 0h1m2 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h3m1 0h2m1 0h1m1 0h1m2 0h2m-22 1h7m1 0h3m4 0h2m4 0h1m1 0h1m2 0h2m3 0h1m-30 1h1m3 0h3m2 0h2m1 0h5m1 0h1m1 0h1m2 0h2m1 0h4m-31 1h1m3 0h1m3 0h2m1 0h3m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-30 1h1m1 0h2m2 0h1m1 0h9m1 0h3m3 0h1m1 0h5m-33 1h1m2 0h5m2 0h2m1 0h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h2m-32 1h5m2 0h2m2 0h3m2 0h5m1 0h1m2 0h2m1 0h4m-32 1h1m1 0h4m1 0h1m1 0h1m7 0h1m2 0h2m2 0h2m3 0h2m-29 1h1m7 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h4m1 0h2m-31 1h1m1 0h1m3 0h3m3 0h4m6 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m3 0h1m2 0h2m1 0h1m1 0h2m4 0h3m2 0h1m1 0h3m1 0h2m1 0h1m-30 1h2m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h1m-30 1h1m3 0h1m3 0h2m7 0h1m2 0h1m4 0h5m-31 1h1m2 0h1m2 0h1m3 0h9m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m-32 1h1m1 0h4m1 0h2m1 0h1m3 0h7m2 0h1m1 0h3m4 0h1m-33 1h1m1 0h1m2 0h2m3 0h3m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m1 0h2m-32 1h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m3 0h1m2 0h1m1 0h1m1 0h2m2 0h2m-31 1h1m3 0h4m1 0h1m1 0h2m3 0h1m5 0h7m2 0h2m-25 1h1m1 0h2m1 0h1m4 0h7m3 0h1m1 0h3m-33 1h7m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h8m1 0h1m1 0h1m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h6m4 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h3m1 0h3m2 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m4 0h1m2 0h8m1 0h2m-31 1h1m5 0h1m1 0h1m2 0h3m1 0h1m1 0h5m6 0h3m-31 1h7m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1"/></svg><div><b>Thig 12.1</b><br>Syair Punnikā · bahasa Indonesia<br><span class="u">suttacentral.net/thig12.1/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h1m2 0h3m1 0h1m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h2m3 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h8m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h1m5 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h6m2 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h4m2 0h3m3 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h2m2 0h1m1 0h1m3 0h2m-23 1h1m4 0h3m2 0h1m1 0h1m1 0h3m4 0h4m5 0h2m-33 1h1m1 0h3m4 0h1m1 0h3m4 0h3m1 0h2m4 0h3m-31 1h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m2 0h1m5 0h3m1 0h1m1 0h2m-32 1h5m6 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h6m-33 1h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h4m1 0h1m2 0h5m-28 1h4m4 0h1m1 0h1m1 0h3m1 0h2m4 0h2m1 0h2m3 0h3m-33 1h7m1 0h1m2 0h3m1 0h1m1 0h1m2 0h3m2 0h2m2 0h3m-32 1h1m2 0h1m6 0h1m2 0h2m2 0h1m1 0h1m5 0h1m2 0h3m1 0h1m-32 1h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h1m-33 1h2m1 0h1m1 0h1m2 0h7m1 0h2m1 0h2m2 0h1m1 0h2m2 0h2m1 0h1m-33 1h5m1 0h1m2 0h1m5 0h1m2 0h2m1 0h1m1 0h5m1 0h4m-31 1h1m1 0h1m3 0h1m3 0h2m1 0h4m3 0h1m2 0h1m2 0h3m-29 1h1m1 0h3m6 0h3m1 0h2m3 0h1m1 0h1m3 0h2m1 0h1m-32 1h2m3 0h1m3 0h2m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m2 0h2m-30 1h1m2 0h1m2 0h2m1 0h4m1 0h1m2 0h2m3 0h1m4 0h2m2 0h1m-32 1h1m1 0h4m7 0h1m2 0h3m1 0h1m2 0h1m1 0h4m1 0h3m-33 1h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m3 0h5m2 0h1m-24 1h2m3 0h3m2 0h7m3 0h1m1 0h3m-33 1h7m1 0h2m1 0h1m1 0h2m1 0h1m6 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h2m1 0h3m2 0h4m1 0h3m3 0h5m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h4m1 0h1m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m5 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h2m-33 1h1m5 0h1m1 0h2m4 0h5m8 0h2m1 0h1m-31 1h7m2 0h1m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m2 0h1m3 0h1"/></svg><div><b>AN 2.5</b><br>Upaññāta Sutta · bahasa Inggris<br><span class="u">suttacentral.net/an2.1-10/en/sujato</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m2 0h4m2 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h6m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m3 0h6m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m2 0h3m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h6m3 0h1m2 0h1m-27 1h1m3 0h1m2 0h2m1 0h3m7 0h2m2 0h1m2 0h1m-27 1h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m1 0h1m4 0h1m2 0h1m1 0h9m6 0h1m-28 1h2m4 0h1m1 0h2m3 0h1m2 0h2m1 0h5m1 0h1m1 0h2m-28 1h1m3 0h1m1 0h3m1 0h3m2 0h2m2 0h3m2 0h1m2 0h1m-27 1h1m2 0h2m2 0h2m3 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-28 1h4m3 0h1m4 0h3m1 0h3m2 0h1m2 0h1m1 0h1m-26 1h2m2 0h2m1 0h1m1 0h3m1 0h3m2 0h4m1 0h1m1 0h2m-28 1h2m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m3 0h3m4 0h1m1 0h2m2 0h1m2 0h5m2 0h2m-28 1h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m7 0h1m1 0h1m-28 1h1m4 0h5m1 0h1m1 0h1m1 0h4m1 0h5m-17 1h1m2 0h3m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h1m4 0h1m4 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m3 0h1m1 0h3m2 0h1m2 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h6m3 0h4m3 0h2m1 0h2"/></svg><div><b>AN 4.13</b><br>Padhāna Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.13/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 2.5 (Upaññāta Sutta), 4.13 (Padhāna Sutta), dan 4.14; Dhammapada 116–118; Therīgāthā 12.1 (Punnikā).</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Punnikā, seorang pelayan perempuan, setiap hari mengambil air di sungai yang dingin. Ia melihat seorang brahmana
@@ -245,8 +405,12 @@
     dan ikan akan masuk surga? Brahmana itu pun tersadar.
     <span class="ref">(Thig 12.1)</span>
   </div>
+  <div class="run">MBS 4 · PAB Kelas 9 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 4 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Sammappadhāna</div>
@@ -268,12 +432,7 @@
   <p class="q b2q"><span class="n">4.</span> Usaha benar ketiga adalah <span class="blank l"></span> yang belum ada.</p>
   <p class="q b2q"><span class="n">5.</span> Punnikā bertanya: kalau air mencuci kejahatan, katak dan kura-kura akan masuk <span class="blank"></span>.</p>
 
-  <div class="run">MBS 4 · PAB Kelas 9 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 4 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Saat memilih pengurus kelas, Suvanna langsung ditulis sebagai sekretaris "karena dia perempuan".
     <sup>(2)</sup> Padahal Suvanna pernah memimpin regu pramuka dan ingin menjadi ketua.
@@ -286,8 +445,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Apakah gerutuan pada kalimat (4) membuat usul Khanti salah? Berikan alasanmu! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 4 · PAB Kelas 9 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 4 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -327,8 +490,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 4 · PAB Kelas 9 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 4 · PAB Kelas 9 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 5 · HALAMAN 1 ============================== -->

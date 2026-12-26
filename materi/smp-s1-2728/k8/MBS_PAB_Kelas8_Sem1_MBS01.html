@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k8">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/8/smp-s1-2728">← Kembali</a><span class="ttl">MBS 1 · Waisak · PAB Kelas 8</span><a class="pdf" href="MBS_PAB_Kelas8_Sem1_MBS01.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs1">
+<div class="page odd hal4" id="mbs1" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Waisak</div>
       <div class="t3">Tiga Peristiwa Agung dan Ragam Perayaannya</div>
-      <div class="meta"><span>Kelas 8 · Semester 1</span><span>Pertemuan 1</span><span>Topik 8.1.1</span><span>Elemen Ritual · CP 4.2c, 4.2g</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 8 · Semester 1</span><span>Pertemuan 1</span><span>Topik 8.1.1</span><span>Elemen Ritual · CP 4.2c, 4.2g</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>1</b></div>
   </div>
@@ -222,6 +293,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan tiga peristiwa agung yang diperingati pada hari Waisak;</li><li>mengidentifikasi ragam perayaan Waisak di Indonesia dan di negara lain;</li><li>menilai dan menerapkan cara merayakan Waisak yang bermakna.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bila kamu menulis riwayat hidupmu, tiga peristiwa apa yang paling penting? Mengapa?</li><li>Mengapa kelahiran, Pencerahan, dan wafat Buddha diperingati pada satu hari yang sama?</li><li>Pesan terakhir Buddha hanya dua kalimat. Mengapa pesan terakhir biasanya singkat?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p><b>Waisak</b> adalah hari raya terbesar umat Buddha. Menurut tradisi Theravāda, kelahiran, Pencerahan, dan Parinibbāna
@@ -245,7 +318,88 @@
           Sejak 1999, PBB mengakui Waisak sebagai hari peringatan internasional. <span class="lbl2">(sejarah modern)</span></td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Majjhima Nikāya 26 dan 123; Vinaya, Mahāvagga I.1. Tanggal Waisak: tradisi Theravāda.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Dari Lumbinī sampai Kusinārā</b> <span class="ins">(lapis 1: Tipitaka · lingkaran emas = tiga peristiwa yang diperingati saat Waisak)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(6, 1fr)">
+      <div class="key"><span class="dot">1</span><span class="tm">Lumbinī</span>Lahir di desa Lumbinī, di negeri Sakya<span class="rf">(Snp 3.11)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">Meninggalkan rumah</span>Pergi saat masih muda walau ayah-ibunya menangis, mencari yang bebas dari usia tua dan kematian<span class="rf">(MN 26 §13–14)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Uruvelā</span>Menemukan hutan yang tenang di tepi sungai jernih: "Tempat ini cukup untuk berjuang"<span class="rf">(MN 26 §17)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">Pencerahan</span>"Kebebasanku tak tergoyahkan; inilah kelahiran terakhir"<span class="rf">(MN 26 §18)</span></div>
+      <div class=""><span class="dot">5</span><span class="tm">Tujuh hari</span>Duduk di bawah pohon Bodhi di tepi Sungai Nerañjarā, merenungkan sebab-akibat<span class="rf">(Vin Mv I.1)</span></div>
+      <div class="key"><span class="dot">6</span><span class="tm">Kusinārā</span>Berbaring di antara dua pohon sala, lalu Parinibbāna pada usia 80 tahun<span class="rf">(DN 16 §5.1, 6.7)</span></div>
+    </div>
+    <p class="catat"><b>Dari mana tanggal Waisak?</b> Tipitaka mencatat tempat dan peristiwanya, tetapi tidak menyebut
+      tanggalnya. Kitab komentar Sumangalavilāsinī <span class="lbl2">(lapis 2 · komentar DN 14)</span> menulis bahwa Bodhisatta
+      lahir, mencapai Pencerahan, dan Parinibbāna di bawah rasi bulan Visākhā. Dari sinilah tradisi memperingati ketiganya
+      pada purnama bulan Vesākha.</p>
+  </div>
+  <div class="mini"><b>Pesan terakhir</b> <span class="ins">(DN 16 §6.7 · terjemahan bebas)</span>
+    "Para bhikkhu, Aku berkata kepada kalian: segala yang terbentuk akan hancur. Berjuanglah dengan tekun." Itulah kata-kata
+    terakhir Tathāgata.</div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Waisak pada zaman modern</b> <span class="ins">(lapis 3: sejarah, bukan isi Tipitaka)</span></p>
+    <table class="tb12"><tbody>
+      <tr><th style="width:14mm">1950</th><td>Konferensi pertama World Fellowship of Buddhists di Sri Lanka meresmikan Waisak sebagai hari raya bersama.</td></tr>
+      <tr><th style="width:14mm">1983</th><td>Waisak menjadi hari libur nasional Indonesia (Keputusan Presiden No. 3/1983); pertama kali libur 27 Mei 1983.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="run">MBS 1 · PAB Kelas 8 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 1 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Kelahiran yang menakjubkan <span class="lbl2">(MN 123 · diringkas)</span></h4>
+  <p>Di hadapan Buddha, Ānanda menceritakan hal-hal menakjubkan yang pernah ia dengar langsung dari Beliau. Ibu Bodhisatta
+  melahirkan sambil berdiri, dan bayinya lahir bersih. Begitu lahir, Bodhisatta berdiri tegak, menghadap utara, melangkah tujuh
+  langkah, memandang ke segala penjuru, lalu berkata, "Akulah yang utama di dunia … Inilah kelahiran terakhir; tidak ada lagi
+  kelahiran baru." Tujuh hari kemudian ibunya meninggal dan terlahir di alam dewa Tusita. Setelah mendengar semua itu, Buddha
+  menambahkan, "Ānanda, ingatlah juga hal menakjubkan ini: Tathāgata mengetahui perasaan, pencerapan, dan pikiran ketika
+  muncul, ketika bertahan, dan ketika lenyap."</p>
+  <h4>Malam Pencerahan <span class="lbl2">(MN 26 §13–18; Vin Mv I.1 · diringkas)</span></h4>
+  <p>Buddha mengenang, "Sebelum Pencerahan aku berpikir: mengapa aku, yang dapat lahir, menua, sakit, mati, dan berduka,
+  mencari hal-hal yang juga demikian? Mengapa tidak mencari yang bebas dari semua itu, yaitu Nibbāna? Aku pun mencarinya, dan
+  aku menemukannya. Pengetahuan dan penglihatan muncul: kebebasanku tak tergoyahkan; inilah kelahiran terakhir." Menurut Vinaya,
+  Beliau lalu duduk tujuh hari di bawah pohon Bodhi. Pada bagian pertama malam Beliau merenungkan sebab-akibat yang saling
+  bergantungan: karena ketidaktahuan muncul bentukan kehendak, dan seterusnya; demikianlah asal seluruh penderitaan. Dengan
+  lenyapnya ketidaktahuan, lenyaplah seluruh penderitaan. Beliau bersabda: <i>"Ketika segala sesuatu menjadi jelas bagi orang
+  yang tekun bermeditasi, ia mengalahkan pasukan Māra, seperti matahari menerangi langit."</i></p>
+  <h4>Saat-saat terakhir di Kusinārā <span class="lbl2">(DN 16 §5.13–14, 6.1 · diringkas)</span></h4>
+  <p>Ānanda masuk ke sebuah bangunan, bersandar di ambang pintu, dan menangis, "Aku masih harus banyak berlatih, sedangkan Guruku
+  yang begitu baik kepadaku akan segera wafat." Buddha memanggilnya dan berkata, "Cukup, Ānanda. Jangan bersedih, jangan
+  meratap. Bukankah sudah Kukatakan bahwa kita akan berpisah dari semua yang kita sayangi? Bagaimana mungkin sesuatu yang
+  lahir dan terbentuk tidak hancur? Sudah lama engkau melayani Tathāgata dengan perbuatan, ucapan, dan pikiran yang penuh cinta
+  kasih. Engkau telah berbuat baik, Ānanda. Tekunlah berlatih, dan engkau akan segera bebas." Kepada para bhikkhu Beliau berpesan,
+  "Dhamma dan Vinaya yang telah Kuajarkan akan menjadi guru kalian setelah Aku tiada."</p>
+  <p>Sebelum wafat, Buddha bertanya kepada para bhikkhu, "Mungkin ada di antara kalian yang masih ragu tentang Buddha, Dhamma,
+  Sangha, jalan, atau cara berlatih. Bertanyalah sekarang, supaya kelak kalian tidak menyesal: 'Guru ada di hadapan kami, tetapi
+  kami tidak bertanya.'" Semua diam. Beliau bertanya sampai tiga kali, lalu menambahkan, "Kalau segan bertanya langsung kepada
+  Guru, sampaikanlah lewat teman." Tetap tidak ada yang bertanya. Buddha menjelaskan bahwa di antara lima ratus bhikkhu itu,
+  bahkan yang paling akhir kemajuannya sudah memasuki arus <span class="lbl2">(DN 16 §6.5–6.6)</span>.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .mg1 { font-size: 8.1pt; line-height: 1.23; }
+    .mg1 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .mg1 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .mg1 .empat { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; }
+    .mg1 .empat > div { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .6mm 1.2mm .8mm; }
+    .mg1 .empat b { display: block; color: var(--navy, #000); }
+  </style>
+  <div class="mg1" role="figure" aria-label="Empat minggu pertama setelah Pencerahan menurut Vinaya Mahāvagga I.1–4">
+    <div class="jd">Empat minggu pertama <small>(Vin Mv I.1–4 · tiap minggu duduk tujuh hari)</small></div>
+    <div class="empat">
+      <div><b>1 · Pohon Bodhi</b>menikmati kebahagiaan kebebasan; merenungkan sebab-akibat</div>
+      <div><b>2 · Pohon beringin</b>menjawab brahmana: yang membuat orang mulia adalah batin yang bersih</div>
+      <div><b>3 · Pohon Mucalinda</b>badai tujuh hari; raja naga Mucalinda melindungi Buddha</div>
+      <div><b>4 · Pohon Rājāyatana</b>pedagang Tapussa dan Bhallika memberi kue dan madu, lalu menjadi umat awam pertama</div>
+    </div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Bodhisatta</dt><dd>calon Buddha; sebutan Siddhattha sebelum Pencerahan</dd><dt>Tathāgata</dt><dd>sebutan Buddha bagi diri-Nya sendiri</dd><dt>Nerañjarā</dt><dd>sungai di dekat pohon Bodhi (Vin Mv I.1)</dd><dt>Paticcasamuppāda</dt><dd>sebab-akibat yang saling bergantungan</dd><dt>Nakkhatta</dt><dd>rasi bulan; dipakai kitab komentar untuk menandai waktu</dd><dt>Appamāda</dt><dd>tekun dan waspada; isi pesan terakhir Buddha</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m1 0h3m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h2m1 0h4m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m9 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m9 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m2 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m2 0h4m2 0h3m1 0h2m2 0h3m-28 1h4m1 0h1m2 0h1m3 0h1m2 0h1m1 0h4m2 0h2m1 0h2m-28 1h4m2 0h1m1 0h3m1 0h2m1 0h3m3 0h1m2 0h1m-24 1h1m1 0h2m3 0h1m1 0h2m8 0h2m1 0h3m-26 1h1m1 0h2m1 0h6m4 0h2m3 0h1m1 0h1m5 0h1m-29 1h2m3 0h1m1 0h1m4 0h1m2 0h6m1 0h3m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h3m3 0h2m3 0h2m2 0h3m-27 1h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m4 0h2m1 0h2m1 0h1m1 0h1m-27 1h1m2 0h2m5 0h1m4 0h1m5 0h1m1 0h2m-27 1h1m2 0h3m1 0h2m1 0h1m4 0h1m1 0h4m1 0h3m1 0h3m-29 1h2m1 0h2m1 0h1m1 0h1m1 0h7m2 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h2m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m1 0h2m1 0h5m1 0h3m-21 1h3m1 0h4m3 0h2m3 0h2m-26 1h7m4 0h1m1 0h8m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h2m1 0h2m4 0h3m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h4m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h3m2 0h1m3 0h3m1 0h2m1 0h3"/></svg><div><b>MN 26</b><br>Ariyapariyesanā Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn26/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m1 0h1m1 0h2m2 0h2m3 0h7m-29 1h1m5 0h1m2 0h1m1 0h4m3 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m3 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m5 0h4m1 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h1m4 0h2m-21 1h1m1 0h1m3 0h2m2 0h1m4 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-28 1h3m3 0h1m3 0h2m2 0h3m1 0h1m2 0h2m3 0h2m-28 1h1m1 0h1m1 0h2m2 0h2m1 0h4m3 0h8m1 0h1m-24 1h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m-26 1h1m4 0h2m1 0h1m1 0h3m3 0h1m3 0h1m1 0h1m5 0h1m-25 1h1m2 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m3 0h2m-29 1h5m1 0h1m2 0h1m2 0h1m1 0h4m1 0h1m1 0h4m3 0h1m-28 1h2m1 0h2m2 0h1m1 0h1m5 0h1m1 0h1m2 0h3m-23 1h2m2 0h2m5 0h1m2 0h2m2 0h2m1 0h1m5 0h1m-28 1h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h2m1 0h2m2 0h3m-29 1h2m1 0h2m1 0h2m4 0h4m3 0h2m1 0h1m1 0h2m2 0h1m-27 1h1m1 0h2m4 0h3m1 0h1m4 0h1m1 0h1m1 0h1m-24 1h2m1 0h2m1 0h2m1 0h1m2 0h3m1 0h1m1 0h8m1 0h1m-20 1h2m1 0h1m3 0h2m1 0h3m3 0h3m1 0h1m-29 1h7m1 0h2m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m3 0h2m3 0h2m1 0h3m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h2m2 0h1m2 0h2m-29 1h1m5 0h1m7 0h2m3 0h7m-26 1h7m1 0h2m3 0h3m2 0h1m1 0h2m1 0h2m3 0h1"/></svg><div><b>MN 123</b><br>Acchariyabbhuta Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn123/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m2 0h2m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m10 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h2m2 0h3m-28 1h2m1 0h1m3 0h3m1 0h1m3 0h1m1 0h4m2 0h2m1 0h2m-27 1h1m3 0h2m2 0h1m3 0h1m1 0h3m3 0h1m2 0h1m-25 1h3m1 0h2m5 0h2m7 0h2m1 0h3m-25 1h2m2 0h2m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m2 0h1m5 0h1m1 0h2m2 0h2m1 0h3m1 0h3m2 0h2m-26 1h1m1 0h5m5 0h2m3 0h2m2 0h3m-26 1h2m1 0h1m3 0h2m5 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-29 1h2m2 0h3m1 0h1m3 0h1m4 0h1m5 0h1m1 0h2m-27 1h1m7 0h1m2 0h2m2 0h1m1 0h4m1 0h3m1 0h3m-29 1h4m1 0h2m2 0h1m1 0h1m1 0h4m2 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h5m1 0h3m-21 1h2m2 0h4m3 0h2m3 0h2m-26 1h7m3 0h7m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m5 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h4m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h3m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m2 0h1m5 0h3m1 0h2m1 0h3"/></svg><div><b>DN 16</b><br>Mahāparinibbāna Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/dn16/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Majjhima Nikāya 26 (Ariyapariyesanā Sutta) dan 123 (Acchariyabbhuta Sutta); Sutta Nipāta 3.11; Vinaya, Mahāvagga I.1–4. Tanggal Waisak: kitab komentar Sumangalavilāsinī dan tradisi Theravāda.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Menjelang Parinibbāna, Buddha bersabda kepada Ānanda: "Aku kini sudah tua, usia-Ku delapan puluh tahun. Seperti kereta
@@ -253,8 +407,12 @@
     dirimu sendiri dan Dhamma sebagai pulau dan pelindung.
     <span class="ref">(DN 16)</span>
   </div>
+  <div class="run">MBS 1 · PAB Kelas 8 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 1 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Lumbinī</div>
@@ -276,12 +434,7 @@
   <p class="q b2q"><span class="n">4.</span> Prosesi Waisak nasional berjalan dari Candi Mendut melewati Candi Pawon menuju Candi <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">5.</span> Menjelang Parinibbāna, Buddha mengumpamakan tubuh-Nya seperti kereta <span class="blank"></span>.</p>
 
-  <div class="run">MBS 1 · PAB Kelas 8 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 1 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Sehari sebelum Waisak, Karuna kecewa karena lampion incarannya habis terjual.
     <sup>(2)</sup> "Waisak tahun ini pasti tidak seru," keluhnya kepada nenek.
@@ -294,8 +447,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Waisak tanpa lampion dan keramaian tidak ada artinya."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 1 · PAB Kelas 8 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 1 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -335,8 +492,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 1 · PAB Kelas 8 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 1 · PAB Kelas 8 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 2 · HALAMAN 1 ============================== -->

@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k8">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/8/smp-s1-2728">← Kembali</a><span class="ttl">MBS 5 · Makna Ziarah · PAB Kelas 8</span><a class="pdf" href="MBS_PAB_Kelas8_Sem1_MBS05.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs5">
+<div class="page odd hal4" id="mbs5" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Makna Ziarah</div>
       <div class="t3">Ziarah dalam Perspektif Buddhis</div>
-      <div class="meta"><span>Kelas 8 · Semester 1</span><span>Pertemuan 5</span><span>Topik 8.2.1</span><span>Elemen Ritual · CP 4.2d, 4.2e</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 8 · Semester 1</span><span>Pertemuan 5</span><span>Topik 8.2.1</span><span>Elemen Ritual · CP 4.2d, 4.2e</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>5</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan makna dan tujuan ziarah menurut Mahāparinibbāna Sutta;</li><li>membedakan ziarah yang bermakna dari sekadar wisata;</li><li>merencanakan ziarah, nyata atau batin, yang menguatkan latihan Dhamma.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah kamu menempuh perjalanan jauh hanya untuk bertemu seseorang? Apa yang kamu rasakan saat tiba?</li><li>Bila kamu bisa bertanya satu hal kepada Buddha, apa yang akan kamu tanyakan?</li><li>Mengapa catatan perjalanan orang zaman dulu berharga bagi kita sekarang?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p><b>Ziarah</b> berarti kunjungan ke tempat suci. Dalam agama Buddha, ziarah adalah kunjungan ke tempat yang berkaitan
@@ -238,7 +311,96 @@
           perubahan batin, bukan tempatnya. <span class="lbl2">(tradisi)</span></td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Anguttara Nikāya 4.118 (Samvejaniya Sutta).</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Para peziarah dari masa ke masa</b> <span class="ins">(langkah 1: Tipitaka · langkah 2–4: sejarah (lapis 3))</span></p>
+    <div class="gw" style="grid-template-columns: repeat(4, 1fr)">
+      <div class="key"><span class="dot">1</span><span class="tm">Zaman Buddha</span>Enam belas murid Bāvarī berjalan jauh dari tepi Sungai Godāvarī untuk bertanya kepada Buddha<span class="rf">(Snp 5.1)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">399–412 M</span>Faxian dari Tiongkok ke India dan Sri Lanka; pulang lewat laut, terdampar ± 5 bulan di Nusantara<span class="rf">(sejarah)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">629–645 M</span>Xuanzang berjalan ke India, belajar di Nālandā, lalu membawa pulang ratusan naskah<span class="rf">(sejarah)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">1891</span>Anagārika Dharmapāla mendapati Kuil Mahābodhi terlantar, lalu mendirikan Maha Bodhi Society<span class="rf">(sejarah)</span></div>
+    </div>
+    <p class="catat"><b>Catatan.</b> Para sejarawan berbeda pendapat tentang pulau tempat Faxian terdampar: Jawa atau Sumatra.
+      Catatan perjalanan Faxian dan Xuanzang kini dipakai para arkeolog untuk menemukan kembali tempat-tempat suci di India.</p>
+  </div>
+  <div class="mini"><b>Sebelum Buddha wafat</b> <span class="ins">(DN 16 §5.7 · diringkas)</span>
+    Ānanda berkata, "Bhante, dahulu setelah vassa para bhikkhu dari berbagai daerah datang menjumpai Tathāgata. Kami pun dapat
+    bertemu dan menghormat para bhikkhu terhormat itu. Setelah Bhagavā wafat, kami tidak akan dapat lagi bertemu dengan mereka."
+    Untuk menjawab kegelisahan itulah Buddha menyebut empat tempat yang menggugah batin.</div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Pertanyaan yang dibawa dari jauh</b> <span class="ins">(Snp 5 · Pārāyana Vagga, "Jalan ke Seberang")</span></p>
+    <table class="tb12"><tbody>
+      <tr><th>Ajita</th><td>"Apa yang menyelubungi dunia?" → "Dunia diselubungi ketidaktahuan." (Snp 5.2)</td></tr>
+      <tr><th>Mettagū</th><td>"Dari mana datangnya penderitaan yang begitu beragam?" → "Kemelekatan adalah sumber penderitaan."
+        (Snp 5.5)</td></tr>
+      <tr><th>Mogharāja</th><td>Bertanya sampai tiga kali: "Bagaimana memandang dunia agar Raja Kematian tidak melihatku?" →
+        "Pandanglah dunia sebagai kosong, selalu penuh perhatian, dan cabutlah pandangan tentang diri." (Snp 5.16)</td></tr>
+    </tbody></table>
+    <p class="catat">Keenam belas murid itu masing-masing mengajukan pertanyaannya. Semua tanya-jawab itu dihimpun menjadi bab
+      kelima Sutta Nipāta.</p>
+  </div>
+  <div class="run">MBS 5 · PAB Kelas 8 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 5 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Bāvarī dan kutukan kepala pecah <span class="lbl2">(Snp 5.1 · diringkas)</span></h4>
+  <p>Bāvarī, seorang guru brahmana berusia 120 tahun, tinggal di tepi Sungai Godāvarī di India selatan. Ia telah membagikan
+  seluruh hartanya dalam sebuah upacara besar. Lalu datang seorang brahmana lain yang kakinya bengkak dan kepalanya berdebu,
+  meminta lima ratus keping uang. Bāvarī menjawab bahwa ia tidak punya apa-apa lagi. Brahmana itu mengutuk, "Tujuh hari lagi
+  kepalamu akan pecah menjadi tujuh!" Bāvarī sangat gelisah; ia tidak mau makan dan tidak dapat bermeditasi. Seorang dewi
+  menghiburnya, "Orang itu hanya menginginkan uang; ia tidak tahu apa-apa tentang kepala. Yang tahu hanyalah Buddha. Pergilah
+  bertanya kepada-Nya." Mendengar kata "Buddha", hati Bāvarī dipenuhi sukacita.</p>
+  <p>Bāvarī mengutus enam belas muridnya, antara lain Ajita, Mogharāja, dan Pingiya. "Tanyakan dalam batin saja," pesannya.
+  "Bila Beliau sungguh Buddha, Beliau akan menjawab pertanyaan yang tak diucapkan." Mereka berjalan ke utara, melewati belasan
+  kota, hingga tiba di bukit Pāsānaka. Mereka bergegas mendaki, <i>"seperti orang haus menuju air sejuk, seperti pedagang menuju
+  untung besar, seperti orang kepanasan menuju tempat teduh."</i> Ajita bertanya dalam batin, dan Buddha menjawab dengan suara.
+  Orang-orang heran: siapa yang bertanya? Akhirnya Ajita mengucapkan pertanyaan gurunya tentang "kepala" dan "pecahnya kepala".
+  Buddha menjawab, <i>"Ketahuilah, ketidaktahuan itulah kepala. Pengetahuan yang memecahkannya, bila disertai keyakinan,
+  perhatian, konsentrasi, kemauan, dan semangat."</i></p>
+  <h4>Bāhiya tidak mau menunda <span class="lbl2">(Ud 1.10 · diringkas)</span></h4>
+  <p>Bāhiya, petapa berpakaian kulit kayu, tinggal di Suppāraka di tepi laut. Ia dihormati banyak orang dan mengira dirinya sudah
+  suci. Seorang dewa yang dahulu kerabatnya menegur, "Engkau belum suci, Bāhiya. Di utara, di kota Sāvatthī, ada Buddha." Bāhiya
+  segera berangkat dan tidak pernah bermalam lebih dari satu malam di satu tempat. Setibanya di Jetavana, ia mendengar Buddha
+  sedang menerima dana makanan di kota. Ia bergegas menyusul dan bersujud: "Ajarilah aku Dhamma!" Buddha menjawab, "Ini bukan
+  waktunya, Bāhiya." Bāhiya memohon sampai tiga kali: "Tak ada yang tahu kapan hidup berakhir, hidup Bhagavā ataupun hidupku."
+  Buddha pun mengajarnya singkat: <i>"Dalam yang dilihat, hanya ada yang dilihat; dalam yang didengar, hanya ada yang didengar."</i>
+  Saat itu juga batin Bāhiya terbebas. Tak lama kemudian ia tewas diseruduk seekor sapi yang sedang melindungi anaknya. Buddha
+  meminta para bhikkhu mengkremasinya dan membangun sebuah stupa (<i>thūpa</i>) untuknya.</p>
+  <h4>Peziarah yang menulis <span class="lbl2">(lapis 3 · sejarah)</span></h4>
+  <p>Faxian berangkat dari Tiongkok pada tahun 399 dalam usia lanjut. Ia menyeberangi gurun dan pegunungan, mengunjungi
+  tempat-tempat yang berkaitan dengan Buddha, menyalin naskah Vinaya, lalu tinggal dua tahun di Sri Lanka. Dalam pelayaran
+  pulang, kapalnya dihantam badai dan terdampar sekitar lima bulan di sebuah pulau di Nusantara sebelum akhirnya tiba di Tiongkok
+  pada tahun 412. Dua abad kemudian Xuanzang menempuh perjalanan serupa dan belajar bertahun-tahun di Nālandā. Keduanya menulis
+  catatan perjalanan yang teliti. Lebih dari seribu tahun kemudian, catatan itu membantu para peneliti menemukan kembali
+  reruntuhan tempat-tempat suci yang telah lama terlupakan.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .rt5 { font-size: 8pt; line-height: 1.2; }
+    .rt5 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .8mm; }
+    .rt5 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .rt5 .rute { display: flex; flex-wrap: wrap; gap: .8mm .6mm; align-items: center; }
+    .rt5 .rute span { border: .8pt solid var(--ink); padding: .3mm 1.1mm; border-radius: 1.2mm; }
+    .rt5 .rute span.uj { border: 1.6pt solid var(--navy, #000); font-weight: 800; color: var(--navy, #000); }
+    .rt5 .rute i { font-style: normal; color: var(--ink); }
+    .rt5 .ket { margin-top: 1mm; font-size: 7.6pt; }
+  </style>
+  <div class="rt5" role="figure" aria-label="Rute perjalanan enam belas murid Bāvarī menurut Sutta Nipāta 5.1">
+    <div class="jd">Rute murid Bāvarī <small>(Snp 5.1 §36–38)</small></div>
+    <div class="rute">
+      <span class="uj">Sungai Godāvarī</span><i>→</i><span>Patitthāna</span><i>→</i><span>Māhissatī</span><i>→</i><span>Ujjenī</span><i>→</i>
+      <span>Gonaddhā</span><i>→</i><span>Vedisa</span><i>→</i><span>Vanasa</span><i>→</i><span>Kosambī</span><i>→</i><span>Sāketa</span><i>→</i>
+      <span>Sāvatthī</span><i>→</i><span>Setavyā</span><i>→</i><span>Kapilavatthu</span><i>→</i><span>Kusinārā</span><i>→</i><span>Pāvā</span><i>→</i>
+      <span>Bhoganagara</span><i>→</i><span>Vesālī</span><i>→</i><span>kota Magadha</span><i>→</i><span class="uj">Bukit Pāsānaka</span>
+    </div>
+    <div class="ket">Delapan belas nama tempat, dari India selatan sampai ke kerajaan Magadha di utara.</div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Pārāyana</dt><dd>"jalan ke seberang"; nama bagian akhir Sutta Nipāta</dd><dt>Pasāda</dt><dd>rasa tenang dan yakin di dalam hati</dd><dt>Avijjā</dt><dd>ketidaktahuan tentang kebenaran</dd><dt>Vijjā</dt><dd>pengetahuan benar yang membebaskan</dd><dt>Godāvarī</dt><dd>sungai di India selatan, tempat tinggal Bāvarī</dd><dt>Nālandā</dt><dd>pusat belajar Buddhis kuno di India</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m2 0h2m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m10 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h2m2 0h3m-28 1h2m1 0h1m3 0h3m1 0h1m3 0h1m1 0h4m2 0h2m1 0h2m-27 1h1m3 0h2m2 0h1m3 0h1m1 0h3m3 0h1m2 0h1m-25 1h3m1 0h2m5 0h2m7 0h2m1 0h3m-25 1h2m2 0h2m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m2 0h1m5 0h1m1 0h2m2 0h2m1 0h3m1 0h3m2 0h2m-26 1h1m1 0h5m5 0h2m3 0h2m2 0h3m-26 1h2m1 0h1m3 0h2m5 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-29 1h2m2 0h3m1 0h1m3 0h1m4 0h1m5 0h1m1 0h2m-27 1h1m7 0h1m2 0h2m2 0h1m1 0h4m1 0h3m1 0h3m-29 1h4m1 0h2m2 0h1m1 0h1m1 0h4m2 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h5m1 0h3m-21 1h2m2 0h4m3 0h2m3 0h2m-26 1h7m3 0h7m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m5 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h4m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h3m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m2 0h1m5 0h3m1 0h2m1 0h3"/></svg><div><b>DN 16</b><br>Mahāparinibbāna Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/dn16/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m4 0h1m1 0h4m2 0h2m2 0h7m-33 1h1m5 0h1m1 0h1m4 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m3 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h6m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m1 0h2m2 0h1m1 0h2m3 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-24 1h2m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h5m-32 1h1m2 0h2m1 0h2m1 0h1m2 0h5m6 0h4m3 0h2m-33 1h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-31 1h1m4 0h1m1 0h1m2 0h2m1 0h7m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h2m1 0h1m1 0h1m-31 1h2m2 0h1m1 0h6m1 0h2m2 0h2m1 0h1m4 0h2m1 0h1m2 0h1m-33 1h3m2 0h2m1 0h3m1 0h3m2 0h1m6 0h2m1 0h6m-32 1h2m1 0h2m2 0h2m1 0h2m5 0h2m1 0h4m1 0h2m3 0h1m-31 1h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h3m2 0h2m3 0h2m-27 1h1m3 0h1m2 0h2m1 0h1m3 0h5m1 0h2m2 0h1m1 0h2m3 0h2m-33 1h3m1 0h1m1 0h2m1 0h3m2 0h1m3 0h1m2 0h1m2 0h1m5 0h1m1 0h1m-32 1h3m3 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h5m1 0h2m2 0h1m-32 1h2m1 0h2m1 0h1m2 0h2m2 0h1m2 0h1m3 0h2m2 0h1m1 0h2m1 0h1m1 0h2m-32 1h1m2 0h1m3 0h1m1 0h1m1 0h3m3 0h1m1 0h1m3 0h4m2 0h3m-33 1h1m1 0h1m1 0h1m1 0h2m4 0h1m2 0h4m1 0h2m4 0h1m4 0h2m-32 1h2m1 0h1m2 0h3m1 0h1m3 0h1m5 0h1m1 0h1m2 0h1m1 0h2m2 0h1m-33 1h1m5 0h9m5 0h2m1 0h7m-22 1h2m1 0h4m2 0h1m2 0h3m1 0h1m3 0h2m2 0h1m-33 1h7m1 0h4m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m-33 1h1m5 0h1m3 0h2m2 0h3m1 0h1m2 0h2m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h2m3 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m3 0h2m3 0h1m4 0h2m6 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m6 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-32 1h7m3 0h1m4 0h2m4 0h1m1 0h3m2 0h1m2 0h2"/></svg><div><b>AN 4.118</b><br>Samvejaniya Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.118/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m4 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m5 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h1m3 0h4m4 0h1m2 0h1m1 0h2m-28 1h1m1 0h2m2 0h2m8 0h3m1 0h4m3 0h1m-28 1h2m2 0h2m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h1m1 0h1m1 0h1m5 0h2m1 0h2m3 0h6m4 0h1m-29 1h4m1 0h2m1 0h2m3 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-26 1h2m1 0h1m2 0h2m5 0h6m2 0h1m3 0h3m-29 1h1m2 0h1m2 0h1m1 0h3m1 0h2m3 0h1m1 0h2m1 0h1m3 0h3m-29 1h2m3 0h1m1 0h2m1 0h3m1 0h2m6 0h3m2 0h1m-28 1h1m1 0h2m1 0h2m3 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-26 1h3m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h4m2 0h1m1 0h1m1 0h1m1 0h3m5 0h2m1 0h1m-25 1h1m2 0h1m1 0h1m3 0h2m1 0h4m1 0h3m4 0h1m-26 1h4m1 0h6m2 0h13m-19 1h1m1 0h1m8 0h2m3 0h5m-29 1h7m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h4m1 0h1m3 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m1 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m4 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h3m4 0h1m3 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>Snp 5.1</b><br>Vatthugāthā · bahasa Indonesia<br><span class="u">suttacentral.net/snp5.1/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Anguttara Nikāya 4.118 (Samvejaniya Sutta); Sutta Nipāta 5.1 (Vatthugāthā). Faxian, Xuanzang, dan Dharmapāla: catatan sejarah.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Dalam sutta yang sama, Buddha bersabda: siapa pun yang berziarah ke tempat-tempat itu dengan hati penuh keyakinan,
@@ -246,8 +408,12 @@
     perjalanan atau mahalnya biaya.
     <span class="ref">(DN 16)</span>
   </div>
+  <div class="run">MBS 5 · PAB Kelas 8 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 5 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Samvejaniya</div>
@@ -269,12 +435,7 @@
   <p class="q b2q"><span class="n">4.</span> Tujuan ziarah adalah menguatkan saddhā dan <span class="blank"></span>, bukan meminta keajaiban.</p>
   <p class="q b2q"><span class="n">5.</span> Tempat-tempat itu disebut <i>samvejaniya</i> karena <span class="blank l"></span>.</p>
 
-  <div class="run">MBS 5 · PAB Kelas 8 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 5 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Liburan lalu, Vimala dan sepupunya, Mudita, ke Candi Borobudur.
     <sup>(2)</sup> Vimala sibuk mencari sudut foto terbaik dan terus mengeluh karena udara panas.
@@ -287,8 +448,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Vimala dan Mudita sama saja, keduanya sudah berziarah."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 5 · PAB Kelas 8 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 5 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -328,8 +493,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 5 · PAB Kelas 8 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 5 · PAB Kelas 8 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 6 · HALAMAN 1 ============================== -->

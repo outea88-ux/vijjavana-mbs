@@ -176,7 +176,6 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* ===== Sampul, daftar isi, proyek ===== */
@@ -218,6 +217,12 @@
   .cover .bot { text-align:center; font-size: 8pt; letter-spacing: .15em; text-transform: uppercase; margin-top: 3mm; }
   @media screen { .page.cover.odd { padding: 20mm 20.4mm 19mm 25.6mm; } }
 
+  /* hal. 1 sampul: penuh satu halaman A4 tanpa margin */
+  @page sampul { size: A4; margin: 0; }
+  .page.sampul { page: sampul; padding: 0; width: 210mm; height: 297mm; overflow: hidden; }
+  .page.sampul img { display: block; width: 210mm; height: 297mm; }
+  @media print { .page.sampul { width: 210mm; height: 297mm; } }
+
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
@@ -242,24 +247,26 @@
 </head>
 <body class="k7">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/7/smp-s2-2627">← Kembali</a><span class="ttl">Petunjuk &amp; Panduan Skor · PAB Kelas 7</span><a class="pdf" href="MBS_PAB_Kelas7_Sem2_Petunjuk.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" data-fill=".tbl td|height|1.8">
+<div class="page even" data-fill=".tbl td|height|2.2">
   <div class="h1" style="display:flex;align-items:center;gap:3mm"><img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><span>Petunjuk &amp; Panduan Skor</span></div>
   <p style="margin-top:-1.4mm;font-size:9.5pt"><b>MBS PAB Kelas 7 · Semester 2</b> · Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti · TP 2026/2027</p>
   <ol style="margin:0 0 2mm;padding-left:5mm;font-size:9.2pt;line-height:1.5">
-    <li>Satu MBS dikerjakan untuk satu minggu. Tulis <b>Nama, Kelas, dan Tanggal</b> pada <b>MBS 1</b>.</li>
-    <li>Baca bagian <b>A. Materi</b> dengan teliti, termasuk kotak <b>Fakta Dhamma</b>, sebelum mengerjakan soal.</li>
-    <li>Kerjakan dengan jujur. Pada soal pendapat, <b>alasanmu</b> lebih penting daripada pilihanmu.</li>
+    <li>Satu MBS terdiri atas <b>4 halaman (2 JP)</b> dan dikerjakan untuk satu minggu. Tulis <b>Nama, Kelas, dan Tanggal</b> pada <b>MBS 1</b>.</li>
+    <li>Baca bagian <b>A. Materi</b> di hal. 1–2 dengan teliti sebelum mengerjakan soal: tabel materi, bacaan pendalaman, gambar atau
+      diagram, glosarium, dan kotak <b>Fakta Dhamma</b>.</li>
+    <li>Ingin membaca teks sutta lengkapnya? Pindai <b>kode QR</b> di hal. 2 untuk membukanya di SuttaCentral (gratis).</li>
+    <li>Kerjakan soal B–D di hal. 3–4 dengan jujur. Pada soal pendapat, <b>alasanmu</b> lebih penting daripada pilihanmu.</li>
     <li>Kumpulkan MBS sebelum tanggal pada chip <b>"Batas kumpul"</b>. Ketepatan waktu dinilai sebagai skor disiplin.</li>
-    <li>Bagian <b>E. Refleksi</b> tidak ditulis; kita membahasnya bersama secara lisan.</li>
+    <li><b>Pertanyaan Pemantik</b> dan bagian <b>E. Refleksi</b> tidak ditulis; kita membahasnya bersama secara lisan.</li>
     <li>Berani bertanya dan menjawab secara kritis! Jawaban kritis yang benar bisa mendapat <b>Skor Bonus</b>.</li>
-    <li>Setelah dinilai, salin skormu ke tabel <b>Rekap Skor</b> dan mintalah <b>paraf orang tua</b> di kotak skor setiap MBS.</li>
+    <li>Setelah dinilai, mintalah <b>paraf orang tua</b> di kotak skor pada halaman terakhir setiap MBS.</li>
   </ol>
 
   <p class="sub">Bagian MBS dan skornya</p>
   <table class="tbl">
     <thead><tr><th class="c" style="width:14mm">Bagian</th><th style="width:50mm">Nama</th><th>Yang dilatih</th><th class="c" style="width:24mm">Skor maks.</th></tr></thead>
     <tbody>
-      <tr><td class="n">A</td><td class="k">Materi</td><td>Memahami inti materi, sumber Tipitaka, dan Fakta Dhamma</td><td class="c">—</td></tr>
+      <tr><td class="n">A</td><td class="k">Materi</td><td>Memahami inti materi, bacaan pendalaman, sumber Tipitaka, glosarium, dan Fakta Dhamma</td><td class="c">—</td></tr>
       <tr><td class="n">B</td><td class="k">Latihan Pemahaman</td><td>Mengingat dan memahami (menjodohkan 5 × 2, isian 5 × 2)</td><td class="c">20</td></tr>
       <tr><td class="n">C</td><td class="k">Literasi</td><td>Menemukan bukti dalam bacaan (6), menafsirkan (12), menilai pendapat (12)</td><td class="c">30</td></tr>
       <tr><td class="n">D</td><td class="k">Berpikir Kritis &amp; Penerapan</td><td>Menguji pendapat (15), membandingkan dua sikap (10), menerapkan dalam situasi nyata (15)</td><td class="c">40</td></tr>
@@ -284,10 +291,12 @@
   </table>
   <p class="ins" style="margin-top:1mm">Guru boleh memberi skor lain dalam rentang 0–10, misalnya bila keterlambatan terjadi karena sakit atau alasan sah lainnya.
   Skor tidak diumumkan di depan kelas, dan refleksi lisan tidak dinilai.</p>
-  <div class="box" style="margin-top:3mm"><span class="lbl">Untuk guru</span> · Cetak <b>A4 bolak-balik</b> (balik pada sisi panjang), lalu jilid di depan dokumen <i>MBS Reguler</i>.
-  Isi tanggal pada chip <b>"Batas kumpul"</b> saat membagikan MBS. Pedoman penilaian lengkap ada di dokumen <i>Versi Guru</i>.</div>
-  <div class='run'>Petunjuk · <span class='pg'>i</span></div>
+  <div class="box" style="margin-top:3mm"><span class="lbl">Untuk guru</span> · Hal. 1 (sampul) dan hal. 2 (petunjuk) dicetak <b>A4 bolak-balik pada
+  satu lembar</b> (balik pada sisi panjang), lalu dijilid di depan dokumen <i>MBS Reguler</i>. Setiap MBS 4 halaman (2 lembar bolak-balik) dan selalu
+  mulai di halaman ganjil. Isi tanggal pada chip <b>"Batas kumpul"</b> saat membagikan MBS. Pedoman penilaian lengkap ada di dokumen <i>Versi Guru</i>.</div>
+  <div class='run'><span class='pg'>2</span> · Petunjuk &amp; Panduan Skor</div>
 </div>
+
 <script>
 /* Ruang sisa di bawah isi dibagikan ke ruang jawaban agar halaman tidak kosong
    (B2 di hal. 1; garis jawaban dan sel jawaban di hal. 2). Tidak pernah memperkecil apa pun. */

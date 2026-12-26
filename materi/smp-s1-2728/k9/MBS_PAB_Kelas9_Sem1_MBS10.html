@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MBS 10 · Studi Kasus Remaja · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
+<title>MBS 10 · Mengelola Tekanan dan Emosi · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
 <style>
   /* ===== CETAK: A4, hitam-putih, margin jilid (warisan Sem 1) =====
      Ganjil: kiri 15,6 mm (jilid) · kanan 10,4 mm | Genap: kiri 10,4 mm · kanan 15,6 mm (jilid)
@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -202,123 +273,218 @@
 </style>
 </head>
 <body class="k9">
-<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 10 · Studi Kasus Remaja · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS10.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs10">
+<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 10 · Mengelola Tekanan dan Emosi · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS10.pdf" download>Unduh PDF</a></nav>
+<div class="page odd hal4" id="mbs10" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
-      <div class="t2">Studi Kasus Remaja</div>
-      <div class="t3">Menyelesaikan Masalah dengan Dhamma</div>
-      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 10</span><span>Topik 9.2.6</span><span>Elemen Etika · CP 4.3f</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="t2">Mengelola Tekanan dan Emosi</div>
+      <div class="t3">Jangan Tembakkan Panah Kedua</div>
+      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 10</span><span>Topik 9.2.5</span><span>Elemen Etika · CP 4.3f</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>10</b></div>
   </div>
   <div class="tp">
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
-    <ol><li>menganalisis kasus masalah remaja dari sudut pandang Dhamma;</li><li>menerapkan konsep akar kejahatan, sīla, dan kalyānamitta untuk mencari solusi;</li><li>menyusun solusi yang bijak, berani, dan penuh kasih.</li></ol>
+    <ol><li>menjelaskan perumpamaan dua anak panah dan kecapi;</li><li>mempraktikkan cara sederhana menenangkan diri dengan napas;</li><li>menentukan kapan dan kepada siapa meminta bantuan.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bila tertusuk duri, mana yang lebih lama terasa: sakit karena durinya, atau kesal memikirkan "kenapa harus aku"?</li><li>Senar gitar yang terlalu kencang atau terlalu kendur: bagaimana bunyinya?</li><li>Apa yang biasanya kamu lakukan agar tenang kembali setelah marah atau cemas?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
-  <p>Kini kamu berperan sebagai <b>konselor Dhamma</b>. Buddha sering membimbing dengan mengajukan pertanyaan agar orang
-  berpikir sendiri. Gunakan empat langkah berikut untuk menganalisis setiap masalah.</p>
+  <p>Ujian, tuntutan nilai, masalah pertemanan, dan perubahan diri bisa membuat remaja tertekan. Merasa sedih, cemas, atau
+  marah itu manusiawi. Dhamma mengajarkan cara agar perasaan itu tidak bertambah berat, dan bahwa meminta bantuan adalah langkah bijak.</p>
   <table class="mat">
-    <thead><tr><th>No</th><th>Langkah</th><th>Pertanyaan kunci</th></tr></thead>
+    <thead><tr><th>No</th><th>Hal</th><th>Penjelasan</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Kenali akarnya</td>
-          <td>Apakah masalah ini didorong lobha, dosa, atau moha? (AN 3.69)</td></tr>
-      <tr><td>2</td><td>Cari sīla yang relevan</td>
-          <td>Sīla mana yang terancam dilanggar? Siapa yang bisa tersakiti?</td></tr>
-      <tr><td>3</td><td>Cari dukungan</td>
-          <td>Siapa kalyānamitta, orang tua, guru, atau guru BK yang bisa membantu? (SN 45.2)</td></tr>
-      <tr><td>4</td><td>Tentukan solusi konkret</td>
-          <td>Langkah bijak, berani, dan penuh kasih apa yang bisa dilakukan sekarang?</td></tr>
-      <tr><td>5</td><td>Ingat!</td>
-          <td>Solusi Buddhis memadukan kebijaksanaan, keberanian, dan kasih sayang, kepada diri sendiri maupun orang lain.
-          Usahanya seimbang seperti senar kecapi (AN 6.55).</td></tr>
+      <tr><td>1</td><td>Dua anak panah</td>
+          <td>Saat tertimpa hal tidak menyenangkan, orang yang belum terlatih cemas dan meratap, seperti terkena panah kedua.
+          Orang terlatih merasakan sakitnya, tetapi tidak menambah panah kedua (SN 36.6).</td></tr>
+      <tr><td>2</td><td>Usaha seimbang</td>
+          <td>Senar kecapi yang terlalu kencang atau terlalu kendur tidak merdu. Belajar dan beristirahat pun perlu seimbang (AN 6.55).</td></tr>
+      <tr><td>3</td><td>Napas sebagai jangkar</td>
+          <td>Duduk tenang dan sadari napas: napas panjang, tahu panjang; napas pendek, tahu pendek (MN 118). Latihan 3–5 menit
+          membantu menenangkan diri.</td></tr>
+      <tr><td>4</td><td>Ganti pikiran</td>
+          <td>Ganti "aku pasti gagal" dengan pikiran yang sesuai kenyataan: "aku sedang berusaha, dan aku bisa meminta bantuan."</td></tr>
+      <tr><td>5</td><td>Minta bantuan</td>
+          <td>Bercerita kepada orang tua, guru BK, atau orang dewasa tepercaya bukan tanda lemah. Bila beban terasa sangat berat
+          atau berlangsung lama, bantuan tenaga profesional diperlukan.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 3.69 dan 6.55; Samyutta Nikāya 45.2 dan 47.19.</p>
-  <div class="fakta">
-    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
-    Seorang pemain akrobat berkata kepada muridnya, "Kamu jaga aku, aku jaga kamu, maka kita selamat." Muridnya menjawab,
-    "Bukan begitu, Guru. Guru jaga diri Guru, aku jaga diriku." Buddha membenarkan murid itu: menjaga diri berarti menjaga orang lain;
-    menjaga orang lain berarti menjaga diri.
-    <span class="ref">(SN 47.19)</span>
-  </div>
-
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
-  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
-  <div class="match">
-    <div class="row"><span class="bx"></span>1. Ditawari narkoba</div>
-    <div class="row">A. Sīla ke-4: ucapan jujur</div>
-    <div class="row"><span class="bx"></span>2. Menyebar foto memalukan</div>
-    <div class="row">B. Sīla ke-5: menjaga kesadaran</div>
-    <div class="row"><span class="bx"></span>3. Belajar sampai sakit</div>
-    <div class="row">C. Kalyānamitta</div>
-    <div class="row"><span class="bx"></span>4. Berbohong soal nilai</div>
-    <div class="row">D. Sīla ke-1: tidak menyakiti</div>
-    <div class="row"><span class="bx"></span>5. Mencari teman yang baik</div>
-    <div class="row">E. Viriya yang tidak seimbang</div>
-  </div>
-
-  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
-  <p class="q b2q"><span class="n">1.</span> Langkah pertama analisis masalah adalah mengenali <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">2.</span> Perumpamaan kecapi mengajarkan usaha yang <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">3.</span> Solusi Buddhis memadukan kebijaksanaan, <span class="blank"></span>, dan kasih sayang.</p>
-  <p class="q b2q"><span class="n">4.</span> Langkah ketiga analisis masalah adalah mencari <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">5.</span> Menurut SN 47.19, menjaga diri berarti juga menjaga <span class="blank l"></span>.</p>
-
-  <div class="run">MBS 10 · PAB Kelas 9 · Semester 1 · hal. 1/2</div>
+  
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Satu anak panah atau dua?</b> <span class="ins">(SN 36.6 §1–3 · saat merasakan sakit jasmani)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:30mm"></th><th>Orang biasa yang belum terlatih</th><th>Siswa mulia yang terlatih</th></tr></thead>
+    <tbody>
+      <tr><td style="width:30mm">Reaksinya</td><td>sedih, meratap, mengeluh, memukul dada, dan bingung</td>
+          <td>tidak sedih, tidak meratap, tidak mengeluh, dan tidak bingung</td></tr>
+      <tr><td style="width:30mm">Perasaannya</td><td><b>dua</b>: perasaan jasmani dan perasaan batin</td>
+          <td><b>satu</b>: perasaan jasmani saja, bukan batin</td></tr>
+      <tr><td style="width:30mm">Terhadap rasa sakit</td><td>menolaknya dengan rasa tidak suka</td><td>tidak menolaknya</td></tr>
+      <tr><td style="width:30mm">Pelariannya</td><td>berharap pada kesenangan indria, karena tidak tahu jalan keluar lain</td>
+          <td>tidak lari ke kesenangan indria, karena tahu ada jalan keluar lain</td></tr>
+    </tbody>
+  </table>
+  <p class="catat">Syairnya: orang bijak yang banyak belajar tetap merasakan perasaan senang dan sakit; perbedaannya ada pada
+    kecakapan menghadapinya (§4).</p>
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Mencabut anak panah duka</b> <span class="ins">(Snp 3.8 Salla Sutta · lapis 1 · pilihan bait, terjemahan bebas)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:20mm">Bait</th><th>Isinya</th></tr></thead>
+    <tbody>
+      <tr><td style="width:20mm">10–11</td><td>Bila meratap dan menyakiti diri membawa kebaikan, orang bijak pun akan melakukannya. Namun
+          tangis dan ratap tidak membawa ketenangan hati; yang muncul justru penderitaan yang lebih besar.</td></tr>
+      <tr><td style="width:20mm">12–13</td><td>Tubuh menjadi kurus dan pucat; kita menyakiti diri sendiri, dan yang telah pergi pun
+          tidak tertolong. Siapa tidak melepaskan dukanya, makin jatuh ke dalam penderitaan.</td></tr>
+      <tr><td style="width:20mm">18</td><td>Seperti orang memadamkan rumah yang terbakar dengan air, orang bijak segera meniup pergi
+          duka yang muncul, seperti angin meniup segumpal kapas.</td></tr>
+      <tr><td style="width:20mm">19–20</td><td>Siapa mencari kebahagiaannya sendiri, cabutlah anak panah dari dirinya: ratapan,
+          keinginan yang tak mungkin, dan kesedihan. Dengan anak panah tercabut, batinnya menemukan damai.</td></tr>
+    </tbody>
+  </table>
+  <div class="run">MBS 10 · PAB Kelas 9 · Semester 1 · hal. 1/4</div>
 </div>
 
 <!-- ============================== MBS 10 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Studi Kasus Perundungan Siber</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
-  <div class="story">
-    <sup>(1)</sup> Grup chat kelas ramai membahas foto Vimala yang sedang terjatuh.
-    <sup>(2)</sup> Santika ikut tertawa dan meneruskan foto itu ke grup lain "karena semua orang juga begitu".
-    <sup>(3)</sup> Keesokan harinya, Vimala tidak masuk sekolah dan menangis seharian.
-    <sup>(4)</sup> Santika merasa bersalah, tetapi takut dianggap "sok suci" bila meminta teman menghapus foto itu.
-    <sup>(5)</sup> Ia lalu bercerita kepada kakaknya dan memikirkan langkah selanjutnya.
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Senar kecapi Sona <span class="lbl2">(AN 6.55 §1–8 · diringkas)</span></h4>
+  <p>Bhikkhu Sona tinggal di Hutan Sejuk dekat Rājagaha. Menurut kisah yang sama dalam Vinaya, ia berlatih meditasi jalan
+  begitu keras sampai telapak kakinya pecah dan jalur jalannya berlumuran darah (Kd 5 §1.13). Saat menyendiri ia berpikir, "Aku termasuk siswa Buddha yang paling
+  bersemangat, tetapi batinku belum juga terbebas dari kekotoran. Keluargaku kaya. Lebih baik aku kembali hidup sebagai umat
+  awam, menikmati kekayaan, dan berbuat kebajikan." Buddha mengetahui pikirannya dan datang menemuinya. "Sona, dulu sebelum
+  menjadi bhikkhu, bukankah kau pandai bermain kecapi?" "Benar, Bhante." "Bila senarnya terlalu kencang, apakah kecapimu merdu
+  dan enak dimainkan?" "Tidak, Bhante." "Bila terlalu kendur?" "Tidak, Bhante." "Bila tidak terlalu kencang dan tidak terlalu
+  kendur, tetapi pas dan seimbang?" "Merdu, Bhante." "Begitu pula, Sona, semangat yang berlebihan membawa kegelisahan, dan
+  semangat yang terlalu kendur membawa kemalasan. Karena itu, tetapkan semangat yang tenang, temukan keseimbangan kemampuan
+  batinmu, dan pahamilah polanya." Sona mengikuti nasihat itu. Tak lama kemudian, hidup menyendiri, tekun, dan bersungguh-sungguh,
+  ia mencapai tujuan tertinggi kehidupan suci dan menjadi seorang Arahat.</p>
+  <h4>Gunung batu yang tidak bergoyang <span class="lbl2">(AN 6.55 §17 · terjemahan bebas)</span></h4>
+  <p>Setelah mencapai kebebasan, Sona berkata kepada Buddha, "Bhante, batin yang sudah benar-benar bebas tidak dikuasai oleh
+  pemandangan, suara, bau, rasa, sentuhan, atau pikiran yang memikat. Batin itu tetap tidak ternoda, teguh, dan tidak
+  tergoyahkan. Bayangkan sebuah gunung yang merupakan satu bongkah batu utuh, tanpa retak dan tanpa lubang. Walaupun badai
+  dahsyat bertiup dari timur, barat, utara, dan selatan, gunung itu tidak bergetar, tidak bergoyang, dan tidak gemetar."</p>
+  <h4>Seperti buah yang matang <span class="lbl2">(Snp 3.8 bait 1–8 · terjemahan bebas, diringkas)</span></h4>
+  <p>Salla Sutta dibuka dengan mengingatkan bahwa hidup tidak dapat diduga, singkat, dan disertai rasa sakit. <i>"Seperti buah
+  yang matang selalu dapat jatuh, begitu pula makhluk yang lahir selalu dapat mati. Seperti periuk tanah buatan tukang periuk
+  pada akhirnya pecah, begitu pula hidup manusia. Muda dan tua, bodoh dan bijak, semuanya tunduk pada kematian."</i> Karena itu,
+  kata sutta ini, orang bijak tidak tenggelam dalam duka, sebab ia memahami jalannya dunia. Bait-bait berikutnya ada di hal. 1.</p>
+  <h4>Datang dengan pakaian basah <span class="lbl2">(Ud 2.7 · diringkas)</span></h4>
+  <p>Di Sāvatthī, anak tunggal seorang umat yang sangat ia sayangi meninggal. Tengah hari, umat itu dan beberapa temannya datang
+  kepada Buddha dengan pakaian dan rambut yang masih basah. "Mengapa kalian datang tengah hari dengan pakaian dan rambut basah?"
+  "Bhante, anak tunggalku yang tercinta telah meninggal." Buddha lalu mengucapkan syair: <i>"Banyak dewa dan manusia terikat
+  pada apa yang tampak tercinta dan menyenangkan. Mereka murung dan lelah, lalu jatuh ke dalam kuasa Raja Kematian. Orang yang
+  tekun siang dan malam melepaskan apa yang tampak menyenangkan; mereka mencabut akar kemurungan."</i></p>
   </div>
-  <p class="q"><span class="n">1.</span> Akar yang mendorong Santika pada kalimat (<span class="blank xs"></span>) adalah <span class="blank"></span>, dan sīla yang dilanggarnya adalah sīla ke-<span class="blank s"></span>. <span class="pt">(6)</span></p>
-  <p class="q"><span class="n">2.</span> Apa yang sebaiknya Santika lakukan sekarang? Susun dengan empat langkah analisis! <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
-  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Apakah ketakutan Santika pada kalimat (4) wajar? Bagaimana hiri dan ottappa dapat membantunya? <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .napas10 { font-size: 8.1pt; line-height: 1.24; }
+    .napas10 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .napas10 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .napas10 .awal { border: 1.6pt solid var(--navy, #000); background: #FDF3D6; padding: .6mm 1.4mm; margin-bottom: 1mm;
+                     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .napas10 .empat { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; }
+    .napas10 .empat > div { border: .8pt solid var(--ink); padding: .6mm 1.2mm; }
+    .napas10 .empat b { color: var(--navy, #000); }
+  </style>
+  <div class="napas10" role="figure" aria-label="Empat langkah pertama perhatian pada napas menurut MN 118">
+    <div class="jd">Empat langkah pertama <small>(MN 118 §17–18)</small></div>
+    <div class="awal">Duduk bersila, tegakkan badan, hadirkan perhatian. Dengan sadar menarik napas, dengan sadar mengembuskan napas.</div>
+    <div class="empat">
+      <div><b>1</b> Napas panjang: tahu "napasku panjang".</div>
+      <div><b>2</b> Napas pendek: tahu "napasku pendek".</div>
+      <div><b>3</b> Bernapas sambil merasakan seluruh tubuh.</div>
+      <div><b>4</b> Bernapas sambil menenangkan tubuh.</div>
+    </div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Vedanā</dt><dd>perasaan: menyenangkan, menyakitkan, atau netral (SN 36.6)</dd><dt>Puthujjana</dt><dd>orang biasa yang belum terlatih dalam Dhamma</dd><dt>Domanassa</dt><dd>perasaan batin yang tidak menyenangkan; sedih</dd><dt>Uddhacca</dt><dd>gelisah; akibat semangat yang berlebihan (AN 6.55)</dd><dt>Kosajja</dt><dd>malas; akibat semangat yang terlalu kendur (AN 6.55)</dd><dt>Salla</dt><dd>anak panah; dalam Snp 3.8, lambang duka yang tertancap di hati</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h3m2 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m4 0h2m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h5m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m3 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m3 0h3m2 0h3m1 0h2m2 0h3m-27 1h1m3 0h1m1 0h3m1 0h1m2 0h7m2 0h2m1 0h2m-28 1h1m2 0h1m2 0h1m3 0h2m1 0h3m1 0h1m3 0h1m2 0h1m-25 1h2m5 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h3m-25 1h1m1 0h1m2 0h1m2 0h3m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h2m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m2 0h2m1 0h3m2 0h2m-29 1h2m1 0h2m1 0h1m1 0h2m1 0h1m3 0h4m1 0h2m2 0h3m-27 1h1m3 0h2m1 0h1m3 0h2m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-29 1h1m1 0h1m1 0h3m1 0h1m2 0h4m2 0h1m5 0h1m1 0h2m-27 1h1m1 0h2m3 0h2m1 0h3m1 0h7m1 0h3m1 0h3m-29 1h4m1 0h2m2 0h1m1 0h1m2 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h1m1 0h1m2 0h5m3 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m3 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h5m1 0h3m-21 1h1m1 0h2m2 0h3m2 0h2m3 0h2m-26 1h7m2 0h3m3 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h4m1 0h3m2 0h2m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h3m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m5 0h1m3 0h1m1 0h4m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h1m3 0h1m2 0h3m1 0h2m1 0h3"/></svg><div><b>SN 36.6</b><br>Sallattha Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn36.6/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m1 0h4m2 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h6m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h6m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h2m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h6m3 0h1m2 0h1m-28 1h3m4 0h1m4 0h2m7 0h2m2 0h1m2 0h1m-29 1h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-25 1h2m1 0h2m1 0h2m1 0h8m6 0h1m-28 1h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h5m1 0h1m1 0h2m-27 1h1m1 0h2m1 0h3m3 0h1m2 0h2m2 0h3m2 0h1m2 0h1m-29 1h2m4 0h1m3 0h1m3 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-29 1h1m1 0h4m2 0h1m4 0h3m1 0h3m2 0h1m2 0h1m1 0h1m-28 1h1m2 0h4m1 0h1m2 0h3m1 0h3m2 0h4m1 0h1m1 0h2m-28 1h3m1 0h1m2 0h1m2 0h4m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m3 0h4m2 0h5m2 0h1m2 0h5m2 0h2m-28 1h2m2 0h1m1 0h1m3 0h3m2 0h2m7 0h1m1 0h1m-28 1h1m4 0h3m1 0h1m3 0h1m1 0h4m1 0h5m-17 1h2m1 0h3m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h9m2 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m3 0h2m1 0h1m5 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m3 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m6 0h4m3 0h2m1 0h2"/></svg><div><b>AN 6.55</b><br>Sona Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an6.55/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m3 0h2m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h4m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m4 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m4 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m3 0h1m2 0h4m4 0h1m2 0h1m1 0h2m-28 1h3m4 0h1m1 0h1m6 0h3m1 0h4m3 0h1m-27 1h1m1 0h3m1 0h1m4 0h1m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h2m2 0h2m1 0h2m3 0h3m3 0h6m4 0h1m-27 1h5m2 0h1m3 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h1m1 0h1m2 0h1m1 0h5m2 0h6m2 0h1m3 0h3m-28 1h2m1 0h1m1 0h1m1 0h2m3 0h1m3 0h1m1 0h2m1 0h1m3 0h3m-29 1h1m2 0h2m3 0h2m4 0h2m6 0h3m2 0h1m-28 1h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m3 0h1m1 0h2m2 0h5m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h4m1 0h1m1 0h4m1 0h3m5 0h2m1 0h1m-25 1h1m1 0h1m5 0h1m1 0h1m1 0h4m1 0h3m4 0h1m-26 1h2m2 0h3m1 0h4m1 0h13m-19 1h1m2 0h2m6 0h2m3 0h5m-29 1h7m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m3 0h3m1 0h1m3 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m3 0h3m3 0h3m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m1 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m5 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h3m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h2m3 0h3m3 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>Snp 3.8</b><br>Salla Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/snp3.8/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Samyutta Nikāya 36.6 (Sallattha Sutta); Anguttara Nikāya 6.55 (Sona Sutta); Majjhima Nikāya 20 (Vitakkasanthāna Sutta) dan 118 (Ānāpānasati Sutta); Sutta Nipāta 3.8 (Salla Sutta); Udāna 2.7; Vinaya Mahāvagga 5 (Kd 5).</p></div>
+  <div class="fakta">
+    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
+    Buddha mengajarkan: bila pikiran buruk terus muncul, gantilah dengan pikiran yang baik. Caranya seperti tukang kayu
+    yang mengeluarkan pasak kasar dari papan dengan memukulkan pasak yang lebih halus. Pikiran yang baik mendorong keluar
+    pikiran yang buruk.
+    <span class="ref">(MN 20)</span>
+  </div>
+  <div class="run">MBS 10 · PAB Kelas 9 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 10 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
+  <div class="match">
+    <div class="row"><span class="bx"></span>1. Panah pertama</div>
+    <div class="row">A. Reaksi batin yang menambah derita</div>
+    <div class="row"><span class="bx"></span>2. Panah kedua</div>
+    <div class="row">B. Perumpamaan usaha yang seimbang</div>
+    <div class="row"><span class="bx"></span>3. Ānāpānasati</div>
+    <div class="row">C. Rasa sakit yang memang terjadi</div>
+    <div class="row"><span class="bx"></span>4. Kecapi</div>
+    <div class="row">D. Orang dewasa tepercaya di sekolah</div>
+    <div class="row"><span class="bx"></span>5. Guru BK</div>
+    <div class="row">E. Perhatian penuh pada napas</div>
+  </div>
+
+  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
+  <p class="q b2q"><span class="n">1.</span> Reaksi batin yang menambah derita diumpamakan sebagai panah <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">2.</span> Perumpamaan kecapi mengajarkan usaha yang <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">3.</span> Perhatian penuh pada napas disebut <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">4.</span> Dalam MN 20, pikiran buruk diganti seperti tukang kayu mengganti <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">5.</span> Bila beban terasa sangat berat, kita perlu bercerita kepada <span class="blank l"></span>.</p>
+
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="story">
+    <sup>(1)</sup> Menjelang tes masuk SMA, Siddhi belajar sampai larut malam setiap hari.
+    <sup>(2)</sup> Nilai try out-nya ternyata turun dari sebelumnya.
+    <sup>(3)</sup> Ia terus berpikir, "Aku memang bodoh, pasti gagal," sampai sulit tidur dan mudah marah.
+    <sup>(4)</sup> Guru BK mengajaknya bernapas tenang dan menyusun jadwal belajar yang lebih seimbang.
+    <sup>(5)</sup> Siddhi juga mulai bercerita kepada ibunya, dan hatinya terasa lebih ringan.
+  </div>
+  <p class="q"><span class="n">1.</span> Panah pertama tampak pada kalimat (<span class="blank xs"></span>), panah kedua pada kalimat (<span class="blank xs"></span>), dan usaha yang tidak seimbang pada kalimat (<span class="blank xs"></span>). <span class="pt">(6)</span></p>
+  <p class="q"><span class="n">2.</span> Langkah apa pada kalimat (4) dan (5) yang membantu Siddhi? Hubungkan dengan materi! <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Bercerita ke guru BK itu memalukan."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 10 · PAB Kelas 9 · Semester 1 · hal. 3/4</div>
+</div>
+
+<!-- ============================== MBS 10 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">"Karena semua orang ikut menyebarkan, kesalahan Santika menjadi kecil."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">2</td><td>"Masalah remaja harus diselesaikan sendiri tanpa orang dewasa."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">3</td><td>"Meminta maaf dan menghapus unggahan termasuk solusi yang bijak."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">"Merasa sedih itu wajar; yang perlu dijaga adalah reaksi berikutnya."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">2</td><td>"Semakin keras belajar sampai tidak tidur, semakin baik hasilnya."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">3</td><td>"Meminta bantuan orang lain berarti kita lemah."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
     </tbody>
   </table>
 
   <p class="q" style="margin-top:2mm"><b>D2. Bandingkan!</b> <span class="pt">(10)</span></p>
   <div class="vs">
-    <div><b>Ratana</b> langsung menegur keras penyebar foto di grup, sampai terjadi pertengkaran.</div>
-    <div><b>Kusala</b> diam-diam menghibur korban, tetapi tidak berani meminta foto itu dihapus.</div>
+    <div><b>Dharma</b> selalu memendam masalahnya sendiri agar terlihat kuat.</div>
+    <div><b>Khanti</b> menceritakan setiap masalahnya di media sosial agar banyak yang tahu.</div>
   </div>
-  <p class="q">Siapa yang <b>lebih</b> bijak? Apa saran untuk <b>masing-masing</b>?</p>
+  <p class="q">Cara siapa yang <b>lebih</b> sehat? Apa saran untuk <b>masing-masing</b>?</p>
   <div class="line"></div><div class="line"></div>
 
-  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Jadilah konselor Dhamma: tulis solusi konkret, lalu akar dan sīla yang terkait.</span> <span class="pt">(3 × 5 = 15)</span></p>
+  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis langkah sehat yang akan kamu lakukan dan ajaran yang mendasarinya.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
-    <thead><tr><th>No</th><th>Situasi</th><th>Solusi konkret</th><th>Akar · sīla</th></tr></thead>
+    <thead><tr><th>No</th><th>Situasi</th><th>Langkahmu</th><th>Ajaran</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">Sumana ditawari narkoba oleh geng baru dan takut dikucilkan bila menolak.</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">2</td><td>Candra sangat tertekan menjelang seleksi SMA dan mulai meragukan dirinya.</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">3</td><td>Dhammika berbohong kepada orang tuanya tentang nilai ulangan yang turun.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">Kamu ditegur guru di depan kelas dan terus memikirkannya sampai malam.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">2</td><td>Tugasmu menumpuk dan kamu merasa ingin menyerah.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">3</td><td>Kamu sangat marah kepada adikmu dan ingin membentaknya.</td><td class="ans sm"></td><td class="sf"></td></tr>
     </tbody>
   </table>
 
   <div class="sec"><span class="tag">E</span><span class="name">Refleksi</span><span class="skill">Dibahas lisan bersama guru · tanpa skor</span></div>
   <div class="lisan">
-    <ol><li>Saat menghadapi masalah berat, apa pegangan utamamu?</li><li>Kepada siapa kamu akan meminta dukungan bila mengalami masalah serupa?</li></ol>
+    <ol><li>Apa "panah kedua" yang paling sering kamu tembakkan ke dirimu sendiri?</li><li>Siapa orang dewasa tepercaya yang bisa kamu ajak bercerita?</li></ol>
   </div>
 
   <div class="skorbox">
@@ -327,11 +493,10 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 10 · PAB Kelas 9 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 10 · PAB Kelas 9 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
-
+<!-- ============================== MBS 11 · HALAMAN 1 ============================== -->
 <script>
 /* Ruang sisa di bawah isi dibagikan ke ruang jawaban agar halaman tidak kosong
    (B2 di hal. 1; garis jawaban dan sel jawaban di hal. 2). Tidak pernah memperkecil apa pun. */

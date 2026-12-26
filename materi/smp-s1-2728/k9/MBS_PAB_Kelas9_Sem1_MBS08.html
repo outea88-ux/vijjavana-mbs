@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MBS 8 · Kalyānamitta · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
+<title>MBS 8 · Sīla sebagai Pelindung · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
 <style>
   /* ===== CETAK: A4, hitam-putih, margin jilid (warisan Sem 1) =====
      Ganjil: kiri 15,6 mm (jilid) · kanan 10,4 mm | Genap: kiri 10,4 mm · kanan 15,6 mm (jilid)
@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -202,125 +273,230 @@
 </style>
 </head>
 <body class="k9">
-<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 8 · Kalyānamitta · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS08.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs8">
+<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 8 · Sīla sebagai Pelindung · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS08.pdf" download>Unduh PDF</a></nav>
+<div class="page odd hal4" id="mbs8" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
-      <div class="t2">Kalyānamitta</div>
-      <div class="t3">Membangun Pertemanan Berkualitas</div>
-      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 8</span><span>Topik 9.2.4</span><span>Elemen Etika · CP 4.3f</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="t2">Sīla sebagai Pelindung</div>
+      <div class="t3">Panduan Pergaulan Remaja yang Sehat</div>
+      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 8</span><span>Topik 9.2.3</span><span>Elemen Etika · CP 4.3f</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>8</b></div>
   </div>
   <div class="tp">
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
-    <ol><li>menjelaskan makna kalyānamitta (sahabat yang baik);</li><li>membedakan ciri sahabat sejati dan sahabat palsu menurut Sigālovāda Sutta;</li><li>menilai dan meningkatkan kualitas persahabatanmu.</li></ol>
+    <ol><li>menjelaskan makna Pañcasīla dalam pergaulan remaja, baik langsung maupun digital;</li><li>menentukan sikap yang tepat ketika sīla diuji tekanan teman;</li><li>menyiapkan strategi menolak ajakan yang melanggar sīla.</li></ol>
   </div>
 
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Apa saja yang kamu pakai untuk melindungi diri: helm, kunci, kata sandi? Adakah pelindung yang tidak terlihat?</li><li>Seorang raja dijaga ribuan prajurit. Mungkinkah ia tetap tidak terlindungi? Mengapa?</li><li>Bila kamu menjaga sīla, siapa saja di sekitarmu yang ikut merasa aman?</li></ol></div>
+
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
-  <p><b>Kalyānamitta</b> berarti sahabat yang baik, yaitu sahabat yang mendukung pertumbuhan moral dan batin kita. Di usia
-  remaja, teman sangat memengaruhi pilihan kita. Karena itu, Buddha memberi ukuran yang jelas untuk menilai persahabatan.</p>
+  <p>Sīla bukan daftar larangan yang menakutkan, tetapi latihan yang melindungi diri sendiri dan orang lain, seperti helm saat
+  naik motor. Berikut makna Pañcasīla bagi pergaulan remaja, baik langsung maupun digital.</p>
   <table class="mat">
     <thead><tr><th>No</th><th>Hal</th><th>Penjelasan</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Seluruh, bukan separuh</td>
-          <td>Ānanda berkata, persahabatan dengan orang baik adalah separuh kehidupan suci. Buddha menjawab: "Jangan berkata begitu,
-          Ānanda. Persahabatan dengan orang baik adalah seluruh kehidupan suci." (SN 45.2)</td></tr>
-      <tr><td>2</td><td>Sahabat sejati</td>
-          <td><b>Penolong</b> · <b>setia</b> dalam suka dan duka · <b>pemberi nasihat baik</b> · <b>penuh simpati</b>, ikut senang
-          atas keberhasilanmu (DN 31).</td></tr>
-      <tr><td>3</td><td>Sahabat palsu</td>
-          <td><b>Hanya mengambil</b> · <b>pandai bicara saja</b> · <b>penjilat</b>, memuji di depan dan menjelekkan di belakang ·
-          <b>teman foya-foya</b> (DN 31).</td></tr>
-      <tr><td>4</td><td>Cara menilai</td>
-          <td>Lihat tindakannya saat kamu susah, lengah, atau berbuat salah, bukan hanya kata-katanya.</td></tr>
-      <tr><td>5</td><td>Jadilah kalyānamitta</td>
-          <td>Jangan hanya mencari sahabat yang baik, tetapi jadilah sahabat yang baik. Inilah wujud nyata <i>mettā</i>.</td></tr>
+      <tr><td>1</td><td>Sīla ke-1 dan ke-2</td>
+          <td>Tidak menyakiti: tidak tawuran, tidak menyiksa hewan. Tidak mengambil yang tidak diberikan: tidak menyalin tugas tanpa
+          izin, tidak membajak akun.</td></tr>
+      <tr><td>2</td><td>Sīla ke-3</td>
+          <td>Menghormati diri dan orang lain dalam hubungan: tidak melecehkan, tidak menyebarkan foto atau video pribadi, tidak
+          mempermainkan perasaan.</td></tr>
+      <tr><td>3</td><td>Sīla ke-4 dan ke-5</td>
+          <td>Tidak menyebar hoaks atau gosip. Menolak minuman keras, rokok, dan narkoba. Minuman memabukkan membawa enam bahaya:
+          harta habis, pertengkaran, penyakit, nama buruk, hilang rasa malu, dan kebijaksanaan melemah (DN 31).</td></tr>
+      <tr><td>4</td><td>Lima pemberian besar</td>
+          <td>Dengan menjaga lima sīla, seseorang memberi rasa aman kepada makhluk yang tak terhitung jumlahnya (AN 8.39).</td></tr>
+      <tr><td>5</td><td>Strategi saat diuji</td>
+          <td>① <b>Jeda</b>: tarik napas, "Sesuaikah ini dengan sīla-ku?" · ② <b>Kalimat menolak</b>: "Aku tidak nyaman dengan ini." ·
+          ③ <b>Ingat kamma</b>: setiap pilihan ada akibatnya.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Samyutta Nikāya 45.2 (Upaddha Sutta); Dīgha Nikāya 31 (Sigālovāda Sutta); Anguttara Nikāya 9.1.</p>
-  <div class="fakta">
-    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
-    Buddha bersabda: bila para pengembara lain bertanya apa syarat utama bagi tumbuhnya pencerahan, jawablah bahwa yang
-    pertama adalah memiliki sahabat yang baik. Empat syarat lainnya, seperti sīla dan semangat, tumbuh dengan dukungan sahabat
-    baik itu.
-    <span class="ref">(AN 9.1)</span>
+  
+  <div class="fig">
+    <style>
+      .beri8 { display: grid; grid-template-columns: 1fr 6mm 1.25fr 6mm 1fr; align-items: stretch; margin-top: .8mm; font-size: 8.3pt; line-height: 1.27; }
+      .beri8 > div.k { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .8mm 1.6mm 1mm; }
+      .beri8 > div.k b { display: block; color: var(--navy, #000); font-size: 8.6pt; }
+      .beri8 > div.p { display: flex; align-items: center; justify-content: center; font-size: 12pt; font-weight: 800; color: var(--navy, #000); }
+    </style>
+    <p class="q" style="margin:1.6mm 0 0"><b>Lima pemberian besar</b> <span class="ins">(AN 8.39 · lapis 1)</span></p>
+    <div class="beri8" role="figure" aria-label="Alur lima pemberian besar menurut AN 8.39">
+      <div class="k"><b>① Menghindari</b>membunuh, mencuri, perilaku seksual yang salah, berbohong, dan minuman keras</div>
+      <div class="p">→</div>
+      <div class="k"><b>② Memberi makhluk yang tak terhitung jumlahnya</b>bebas dari rasa takut (<i>abhaya</i>), bebas dari
+        permusuhan (<i>avera</i>), dan bebas dari penindasan (<i>abyābajjha</i>)</div>
+      <div class="p">→</div>
+      <div class="k"><b>③ Kembali kepadanya</b>ia sendiri ikut mendapat bagian dari rasa aman yang tak terbatas itu</div>
+    </div>
+    <p class="catat">Kelima pemberian ini disebut agung, sudah ada sejak awal, dikenal lama, turun-temurun, dan tidak pernah tercemar;
+      para petapa dan brahmana yang bijak tidak mencelanya. Bersama berlindung kepada Buddha, Dhamma, dan Sangha, semuanya disebut
+      delapan aliran kebajikan (§1–8).</p>
   </div>
-
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
-  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
-  <div class="match">
-    <div class="row"><span class="bx"></span>1. Kalyānamitta</div>
-    <div class="row">A. Mengiyakan semua tindakan, termasuk yang salah</div>
-    <div class="row"><span class="bx"></span>2. Upaddha Sutta</div>
-    <div class="row">B. Menjagamu saat lengah</div>
-    <div class="row"><span class="bx"></span>3. Penjilat</div>
-    <div class="row">C. Mengajak ke hal yang merugikan</div>
-    <div class="row"><span class="bx"></span>4. Penolong</div>
-    <div class="row">D. Sahabat yang baik</div>
-    <div class="row"><span class="bx"></span>5. Teman foya-foya</div>
-    <div class="row">E. Sahabat baik adalah seluruh kehidupan suci</div>
-  </div>
-
-  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
-  <p class="q b2q"><span class="n">1.</span> Menurut Buddha, persahabatan dengan orang baik adalah <span class="blank"></span> kehidupan suci.</p>
-  <p class="q b2q"><span class="n">2.</span> Ciri sahabat sejati dan palsu dijelaskan dalam <span class="blank"></span> Sutta.</p>
-  <p class="q b2q"><span class="n">3.</span> Sahabat yang mengiyakan semua tindakan kita, termasuk yang salah, disebut <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">4.</span> Menjadi kalyānamitta bagi orang lain adalah wujud nyata <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">5.</span> Menurut AN 9.1, syarat pertama tumbuhnya pencerahan adalah <span class="blank l"></span>.</p>
-
-  <div class="run">MBS 8 · PAB Kelas 9 · Semester 1 · hal. 1/2</div>
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Lima kerugian dan lima manfaat</b> <span class="ins">(AN 5.213 · lapis 1)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:88mm">Orang yang sīlanya rusak …</th><th>Orang yang sīlanya terjaga …</th></tr></thead>
+    <tbody>
+      <tr><td style="width:88mm;font-weight:400">kehilangan banyak harta karena lalai</td><td>memperoleh banyak harta karena tekun</td></tr>
+      <tr><td style="width:88mm;font-weight:400">nama buruknya tersebar</td><td>nama baiknya tersebar</td></tr>
+      <tr><td style="width:88mm;font-weight:400">memasuki pertemuan apa pun dengan tidak percaya diri dan malu</td>
+          <td>memasuki pertemuan apa pun dengan berani dan tidak canggung</td></tr>
+      <tr><td style="width:88mm;font-weight:400">meninggal dengan batin bingung</td><td>meninggal tanpa batin bingung</td></tr>
+      <tr><td style="width:88mm;font-weight:400">sesudah mati terlahir di alam sengsara, bahkan neraka</td>
+          <td>sesudah mati terlahir di alam bahagia, alam surga</td></tr>
+    </tbody>
+  </table>
+  <p class="catat">Dalam perjalanan terakhir-Nya, Buddha menyampaikan kelima kerugian dan kelima manfaat yang sama kepada para umat
+    awam di Desa Pātali, lalu terus mengajar mereka sampai larut malam (DN 16 §1.23–25).</p>
+  <div class="mini"><b>Menggali akar sendiri</b> <span class="ins">(Dhp 246–247 · terjemahan bebas)</span>
+    "Siapa pun di dunia ini yang membunuh makhluk hidup, berbohong, mengambil yang tidak diberikan, mendatangi istri orang lain,
+    dan gemar minum minuman keras, ia sedang menggali akarnya sendiri, di dunia ini juga."</div>
+  <div class="run">MBS 8 · PAB Kelas 9 · Semester 1 · hal. 1/4</div>
 </div>
 
 <!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
-  <div class="story">
-    <sup>(1)</sup> Bodhi punya dua teman dekat: Jaya dan Candra.
-    <sup>(2)</sup> Jaya selalu memuji apa pun yang Bodhi lakukan, termasuk saat Bodhi bolos les.
-    <sup>(3)</sup> Candra kadang membuat Bodhi kesal karena mengingatkan, "Nilaimu turun, ayo belajar bareng."
-    <sup>(4)</sup> Saat Bodhi sakit seminggu, hanya Candra yang datang membawakan catatan pelajaran.
-    <sup>(5)</sup> Belakangan Bodhi tahu Jaya sering menertawakan nilainya di depan teman lain.
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Siapa yang sungguh terlindungi? <span class="lbl2">(SN 3.5 Attarakkhita Sutta · diringkas)</span></h4>
+  <p>Raja Pasenadi dari Kosala berkata kepada Buddha, "Bhante, ketika aku menyendiri, muncul pertanyaan: siapa yang melindungi
+  dirinya, dan siapa yang tidak? Aku berpikir: orang yang berbuat buruk melalui tubuh, ucapan, dan pikiran tidak melindungi
+  dirinya, walaupun ia dijaga pasukan gajah, pasukan berkuda, pasukan kereta, dan pasukan pejalan kaki. Mengapa? Karena
+  perlindungan itu dari luar, bukan dari dalam. Orang yang berbuat baik melalui tubuh, ucapan, dan pikiran melindungi dirinya,
+  walaupun tidak dijaga pasukan apa pun. Mengapa? Karena perlindungan itu dari dalam, bukan dari luar." Buddha menjawab, "Memang
+  begitu, Paduka, memang begitu," lalu bersyair: <i>"Pengendalian tubuh itu baik, pengendalian ucapan itu baik, pengendalian
+  pikiran itu baik, pengendalian di mana pun itu baik. Orang yang tahu malu dan terkendali di mana pun disebut 'terlindungi'."</i></p>
+  <h4>Lima bahaya dan permusuhan <span class="lbl2">(AN 5.174 · diringkas)</span></h4>
+  <p>Kepada Anāthapindika, Buddha menyebut membunuh, mencuri, perilaku seksual yang salah, berbohong, dan minuman keras sebagai
+  lima bahaya dan permusuhan. "Siapa pun yang membunuh makhluk hidup menimbulkan bahaya dan permusuhan, dalam kehidupan ini
+  maupun kehidupan mendatang, dan batinnya merasakan sakit dan sedih. Siapa pun yang menghindari pembunuhan tidak menimbulkan
+  bahaya dan permusuhan itu, dan batinnya tidak sakit dan sedih. Dengan begitu, bahaya dan permusuhan itu reda." Hal yang sama
+  berlaku untuk keempat sīla lainnya.</p>
+  <h4>Akibat yang paling ringan <span class="lbl2">(AN 8.40 · diringkas)</span></h4>
+  <p>"Para bhikkhu, membunuh makhluk hidup, bila dilakukan, dikembangkan, dan sering diulang, membawa orang ke neraka, alam
+  binatang, atau alam hantu. Akibat paling ringannya bagi orang yang terlahir sebagai manusia adalah umur yang pendek." Dengan
+  pola yang sama Buddha menyebut akibat paling ringan perbuatan lain: mencuri membawa kehilangan harta; perilaku seksual yang
+  salah membawa persaingan dan permusuhan; berbohong membawa tuduhan palsu terhadap dirinya; ucapan yang memecah belah membawa
+  perpecahan dengan sahabat; ucapan kasar membuatnya sering mendengar kata-kata yang tidak menyenangkan; omong kosong membuat kata-katanya tidak
+  dipercaya; dan minum minuman keras membawa hilangnya kewarasan.</p>
+  <h4>Saluran yang menguras harta <span class="lbl2">(DN 31 §7, 9, 11, 13 · diringkas)</span></h4>
+  <p>Kepada pemuda Sigāla, Buddha menyebut enam saluran yang menguras harta: minuman keras, berkeliaran di jalan pada malam hari,
+  sering mendatangi keramaian pertunjukan, berjudi, bergaul dengan teman jahat, dan malas. Orang yang berkeliaran malam tidak
+  menjaga dan melindungi dirinya, anak dan istrinya, maupun hartanya; ia dicurigai atas kejahatan, kabar tidak benar tentang
+  dirinya menyebar, dan ia menghadapi banyak hal yang menyusahkan. Tentang judi: yang menang menuai permusuhan, yang kalah
+  meratapi uangnya, hartanya langsung berkurang, ucapannya tidak dipercaya dalam pertemuan, ia diremehkan teman dan rekan, dan
+  orang enggan menikahkan anaknya dengan penjudi. Orang malas tidak bekerja dengan alasan "terlalu dingin, terlalu panas,
+  terlalu sore, terlalu pagi, terlalu lapar, terlalu kenyang"; harta baru tidak datang, dan harta yang ada habis.</p>
   </div>
-  <p class="q"><span class="n">1.</span> Ciri sahabat palsu tampak pada kalimat (<span class="blank xs"></span>) dan (<span class="blank xs"></span>), sedangkan ciri sahabat sejati pada kalimat (3) dan (<span class="blank xs"></span>). <span class="pt">(6)</span></p>
-  <p class="q"><span class="n">2.</span> Mengapa teguran Candra pada kalimat (3) justru tanda persahabatan sejati? <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
-  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Apa yang sebaiknya Bodhi lakukan terhadap Jaya? Haruskah ia langsung memutus pertemanan? Jelaskan! <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .tangga8 { font-size: 8.1pt; line-height: 1.22; }
+    .tangga8 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .tangga8 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .tangga8 .alur { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1mm; text-align: center; }
+    .tangga8 .alur > div { border: .8pt solid var(--ink); padding: .6mm .5mm; }
+    .tangga8 .alur b { display: block; color: var(--navy, #000); }
+    .tangga8 .alur .em { border: 1.6pt solid var(--navy, #000); background: #FDF3D6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tangga8 .kaki { margin-top: .8mm; }
+  </style>
+  <div class="tangga8" role="figure" aria-label="Sepuluh tahap buah sīla menurut AN 10.1">
+    <div class="jd">Untuk apa sīla? <small>(AN 10.1 · pertanyaan Ānanda; tiap tahap menjadi tujuan tahap sebelumnya)</small></div>
+    <div class="alur">
+      <div class="em"><b>1</b>sīla yang baik</div><div><b>2</b>tanpa penyesalan</div><div><b>3</b>gembira</div>
+      <div><b>4</b>sukacita</div><div><b>5</b>tenang</div>
+      <div><b>6</b>bahagia</div><div><b>7</b>konsentrasi</div><div><b>8</b>melihat apa adanya</div>
+      <div><b>9</b>jemu dan lepas dari nafsu</div><div class="em"><b>10</b>tahu dan melihat kebebasan</div>
+    </div>
+    <div class="kaki">"Demikianlah, Ānanda, sīla yang baik setahap demi setahap mengantar ke yang tertinggi." (§11)</div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Abhaya</dt><dd>bebas dari rasa takut; pemberian dari orang yang menjaga sīla (AN 8.39)</dd><dt>Avera</dt><dd>tanpa permusuhan (AN 8.39)</dd><dt>Samvara</dt><dd>pengendalian diri melalui tubuh, ucapan, dan pikiran (SN 3.5)</dd><dt>Avippatisāra</dt><dd>tanpa penyesalan; buah pertama sīla (AN 10.1)</dd><dt>Dussīla</dt><dd>orang yang sīlanya rusak (AN 5.213)</dd><dt>Apāyamukha</dt><dd>saluran yang menguras harta (DN 31)</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m1 0h1m4 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h4m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m6 0h1m1 0h1m-20 1h1m1 0h2m1 0h3m3 0h1m2 0h1m1 0h2m4 0h1m2 0h1m1 0h2m-29 1h3m1 0h1m3 0h1m1 0h1m5 0h4m1 0h4m3 0h1m-25 1h3m7 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m-26 1h1m2 0h1m1 0h3m2 0h4m2 0h6m4 0h1m-29 1h1m1 0h2m2 0h2m2 0h2m1 0h2m2 0h1m1 0h1m3 0h1m1 0h2m-27 1h6m2 0h1m6 0h1m1 0h3m2 0h1m3 0h3m-29 1h7m3 0h3m3 0h2m1 0h2m1 0h1m3 0h3m-29 1h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h2m5 0h3m2 0h1m-25 1h1m1 0h5m3 0h1m4 0h1m1 0h2m2 0h2m1 0h1m-27 1h3m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h1m2 0h2m1 0h4m2 0h3m5 0h2m1 0h1m-25 1h2m3 0h2m1 0h1m1 0h1m4 0h1m1 0h3m4 0h1m-26 1h1m2 0h4m4 0h2m1 0h3m1 0h8m-19 1h3m1 0h1m3 0h1m2 0h2m3 0h5m-29 1h7m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m4 0h1m5 0h2m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h2m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>SN 3.5</b><br>Attarakkhita Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn3.5/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m4 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m2 0h1m3 0h4m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h5m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m4 0h1m1 0h1m1 0h3m-21 1h1m1 0h5m4 0h1m1 0h2m2 0h3m2 0h5m-27 1h2m3 0h1m1 0h1m1 0h2m1 0h1m4 0h3m1 0h4m3 0h1m-29 1h1m1 0h14m1 0h1m3 0h1m2 0h1m-23 1h1m1 0h1m4 0h1m4 0h3m3 0h1m2 0h3m1 0h1m-26 1h2m2 0h2m1 0h1m3 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h1m1 0h2m1 0h1m1 0h2m1 0h2m4 0h1m1 0h7m3 0h1m-29 1h3m1 0h3m2 0h4m2 0h2m1 0h1m1 0h2m2 0h3m-26 1h1m3 0h1m1 0h2m3 0h1m1 0h2m6 0h3m2 0h1m-27 1h8m1 0h1m2 0h2m2 0h1m5 0h1m1 0h2m-27 1h4m1 0h1m4 0h2m2 0h1m1 0h9m1 0h1m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m1 0h3m5 0h2m1 0h1m-27 1h1m2 0h1m3 0h2m1 0h2m4 0h1m1 0h2m3 0h2m2 0h1m-28 1h1m1 0h1m2 0h3m1 0h1m1 0h4m2 0h2m1 0h5m1 0h3m-21 1h1m2 0h2m4 0h1m1 0h2m3 0h5m-29 1h7m2 0h1m1 0h2m2 0h2m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h1m2 0h2m1 0h2m2 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h3m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m3 0h2m4 0h1m1 0h4m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h7m-28 1h1m5 0h1m3 0h1m1 0h3m3 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h1m2 0h1m3 0h5m1 0h2m1 0h3"/></svg><div><b>AN 8.39</b><br>Abhisanda Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an8.39/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h5m2 0h2m2 0h7m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h6m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m3 0h6m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m1 0h2m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h6m3 0h1m2 0h1m-27 1h1m1 0h1m1 0h1m2 0h2m3 0h1m7 0h2m2 0h1m2 0h1m-29 1h2m3 0h2m2 0h2m1 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m2 0h1m1 0h1m1 0h2m1 0h11m6 0h1m-28 1h2m3 0h2m1 0h1m4 0h1m2 0h2m1 0h5m1 0h1m1 0h2m-28 1h4m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m2 0h1m2 0h1m-29 1h1m2 0h4m2 0h1m1 0h1m2 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-29 1h3m1 0h2m1 0h3m1 0h1m1 0h3m1 0h3m2 0h1m2 0h1m1 0h1m-28 1h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h3m2 0h4m1 0h1m1 0h2m-28 1h1m2 0h1m4 0h3m1 0h2m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m1 0h2m1 0h2m1 0h4m1 0h2m2 0h1m2 0h5m2 0h2m-28 1h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h2m7 0h1m1 0h1m-28 1h1m4 0h3m2 0h1m1 0h2m1 0h4m1 0h5m-17 1h6m4 0h1m1 0h1m3 0h1m1 0h3m-29 1h7m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h7m1 0h1m2 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m3 0h4m5 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h2m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m7 0h4m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h1m1 0h5m2 0h4m3 0h2m1 0h2"/></svg><div><b>AN 8.40</b><br>Duccaritavipāka Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an8.40/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 8.39 (Abhisanda Sutta), 8.40 (Duccaritavipāka Sutta), 5.213 (Sīla Sutta), 10.1 (Kimatthiya Sutta), 5.174 (Vera Sutta), dan 2.9; Samyutta Nikāya 3.5 (Attarakkhita Sutta); Dīgha Nikāya 31 (Sigālovāda Sutta) dan 16; Dhammapada 246–247.</p></div>
+  <div class="fakta">
+    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
+    Buddha bersabda: ada dua hal terang yang melindungi dunia, yaitu <i>hiri</i> (malu berbuat salah) dan <i>ottappa</i>
+    (takut akan akibatnya). Jika keduanya tidak ada, orang tidak lagi menghormati ibu, bibi, atau istri gurunya, dan dunia
+    menjadi kacau.
+    <span class="ref">(AN 2.9)</span>
+  </div>
+  <div class="run">MBS 8 · PAB Kelas 9 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 8 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
+  <div class="match">
+    <div class="row"><span class="bx"></span>1. Hiri</div>
+    <div class="row">A. Menghindari zat yang melemahkan kesadaran</div>
+    <div class="row"><span class="bx"></span>2. Ottappa</div>
+    <div class="row">B. Lima latihan moral</div>
+    <div class="row"><span class="bx"></span>3. Pañcasīla</div>
+    <div class="row">C. Rasa malu berbuat salah</div>
+    <div class="row"><span class="bx"></span>4. Lima pemberian besar</div>
+    <div class="row">D. Rasa takut akan akibat perbuatan salah</div>
+    <div class="row"><span class="bx"></span>5. Sīla ke-5</div>
+    <div class="row">E. Sebutan lima sīla dalam AN 8.39</div>
+  </div>
+
+  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
+  <p class="q b2q"><span class="n">1.</span> Rasa malu yang sehat untuk berbuat salah disebut <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">2.</span> Menurut AN 2.9, hiri dan ottappa <span class="blank"></span> dunia.</p>
+  <p class="q b2q"><span class="n">3.</span> Menurut AN 8.39, menjaga lima sīla berarti memberi rasa <span class="blank"></span> kepada banyak makhluk.</p>
+  <p class="q b2q"><span class="n">4.</span> Narkoba dan minuman keras dihindari dalam sīla ke-<span class="blank s"></span>.</p>
+  <p class="q b2q"><span class="n">5.</span> Langkah pertama saat sīla diuji adalah <span class="blank"></span>.</p>
+
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="story">
+    <sup>(1)</sup> Di sebuah pesta ulang tahun, beberapa teman Dhammika diam-diam membawa minuman keras.
+    <sup>(2)</sup> "Coba sedikit saja, biar seru! Jangan cupu," kata mereka sambil tertawa.
+    <sup>(3)</sup> Dhammika menarik napas dan berkata dalam hati, "Ini tidak sesuai sīla-ku."
+    <sup>(4)</sup> Ia menjawab tenang, "Aku tidak minum, tapi aku tetap mau ikut main gim kalian."
+    <sup>(5)</sup> Santi, teman lainnya, akhirnya ikut menolak dan duduk bersama Dhammika.
+  </div>
+  <p class="q"><span class="n">1.</span> Strategi "jeda" tampak pada kalimat (<span class="blank xs"></span>), "kalimat menolak" pada kalimat (<span class="blank xs"></span>), dan dampak baiknya bagi orang lain pada kalimat (<span class="blank xs"></span>). <span class="pt">(6)</span></p>
+  <p class="q"><span class="n">2.</span> Perisai batin apa yang bekerja dalam diri Dhammika? Jelaskan dengan hiri dan ottappa! <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Sedikit saja tidak apa-apa, toh hanya sekali."</i> Bagaimana tanggapanmu menurut DN 31? <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 8 · PAB Kelas 9 · Semester 1 · hal. 3/4</div>
+</div>
+
+<!-- ============================== MBS 8 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">"Menurut Buddha, sahabat baik hanyalah separuh kehidupan suci."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">2</td><td>"Sahabat yang baik selalu menuruti semua keinginan kita."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">3</td><td>"Kita pun perlu berusaha menjadi kalyānamitta, bukan hanya mencarinya."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">"Melanggar sīla di dunia maya tidak apa-apa karena bukan dunia nyata."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">2</td><td>"Diam saat teman menyebar hoaks bisa dianggap ikut menyetujui."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">3</td><td>"Menjaga sīla pasti membuat kita kehilangan semua teman."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
     </tbody>
   </table>
 
   <p class="q" style="margin-top:2mm"><b>D2. Bandingkan!</b> <span class="pt">(10)</span></p>
   <div class="vs">
-    <div><b>Sudhana</b> punya banyak teman di media sosial, tetapi tak ada yang menjenguk saat ia sakit.</div>
-    <div><b>Karuna</b> hanya punya dua sahabat, tetapi mereka saling mengingatkan untuk belajar.</div>
+    <div><b>Kusala</b> tidak pernah merokok, tetapi sering menyalin tugas teman tanpa izin.</div>
+    <div><b>Vijaya</b> jujur dalam tugas, tetapi pernah mencoba rokok elektrik karena ditantang.</div>
   </div>
-  <p class="q">Siapa yang <b>lebih</b> beruntung? Apa saran untuk <b>masing-masing</b>?</p>
+  <p class="q">Siapa yang <b>lebih</b> menjaga sīla? Apa saran untuk <b>masing-masing</b>?</p>
   <div class="line"></div><div class="line"></div>
 
-  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis tindakan nyatamu dan ciri sahabat sejati yang kamu tunjukkan.</span> <span class="pt">(3 × 5 = 15)</span></p>
+  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis jawaban yang tegas tetapi santun, dan sīla yang kamu jaga.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
-    <thead><tr><th>No</th><th>Situasi</th><th>Tindakan nyatamu</th><th>Ciri sahabat</th></tr></thead>
+    <thead><tr><th>No</th><th>Situasi</th><th>Jawabanmu</th><th>Sīla ke-</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">Sahabatmu berencana membalas dendam kepada orang yang mengejeknya.</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">2</td><td>Sahabatmu baru saja memenangi lomba yang juga kamu ikuti.</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">3</td><td>Sahabatmu dijelekkan di grup chat saat ia tidak ada.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">"Kirim saja jawaban ulanganmu ke grup, nanti kami traktir."</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">2</td><td>"Ayo sebarkan video aib kakak kelas itu, biar viral!"</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">3</td><td>"Coba rokok ini, semua anak keren merokok."</td><td class="ans sm"></td><td class="sf"></td></tr>
     </tbody>
   </table>
 
   <div class="sec"><span class="tag">E</span><span class="name">Refleksi</span><span class="skill">Dibahas lisan bersama guru · tanpa skor</span></div>
   <div class="lisan">
-    <ol><li>Sudahkah kamu menjadi kalyānamitta bagi sahabatmu? Beri satu contoh!</li><li>Satu hal apa yang ingin kamu tingkatkan sebagai sahabat?</li></ol>
+    <ol><li>Sīla mana yang paling berat kamu jaga saat ini? Apa strategimu?</li><li>Kapan hiri dan ottappa pernah menolongmu? Ceritakan!</li></ol>
   </div>
 
   <div class="skorbox">
@@ -329,8 +505,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 8 · PAB Kelas 9 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 8 · PAB Kelas 9 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 9 · HALAMAN 1 ============================== -->

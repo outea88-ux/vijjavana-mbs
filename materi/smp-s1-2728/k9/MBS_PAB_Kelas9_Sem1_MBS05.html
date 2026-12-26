@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MBS 5 · Tantangan Remaja Masa Kini · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
+<title>MBS 5 · Setara dan Saling Menghormati dalam Keluarga · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
 <style>
   /* ===== CETAK: A4, hitam-putih, margin jilid (warisan Sem 1) =====
      Ganjil: kiri 15,6 mm (jilid) · kanan 10,4 mm | Genap: kiri 10,4 mm · kanan 15,6 mm (jilid)
@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -202,123 +273,215 @@
 </style>
 </head>
 <body class="k9">
-<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 5 · Tantangan Remaja Masa Kini · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS05.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs5">
+<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 5 · Setara dan Saling Menghormati dalam Keluarga · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS05.pdf" download>Unduh PDF</a></nav>
+<div class="page odd hal4" id="mbs5" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
-      <div class="t2">Tantangan Remaja Masa Kini</div>
-      <div class="t3">Tiga Akar Kejahatan: Lobha, Dosa, dan Moha</div>
-      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 5</span><span>Topik 9.2.1</span><span>Elemen Etika · CP 4.3f</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="t2">Setara dan Saling Menghormati dalam Keluarga</div>
+      <div class="t3">Teladan Nakulapitā dan Nakulamātā</div>
+      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 5</span><span>Topik 9.1.T1</span><span>Elemen Etika · CP 4.3e</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>5</b></div>
   </div>
   <div class="tp">
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
-    <ol><li>mengidentifikasi tantangan utama remaja masa kini;</li><li>menganalisis akar masalah dengan konsep lobha, dosa, dan moha;</li><li>menemukan langkah awal mengatasi tantangan yang paling dekat denganmu.</li></ol>
+    <ol><li>menjelaskan ajaran Buddha tentang suami dan istri yang setara (AN 4.55, DN 31);</li><li>menganalisis sikap saling menghormati dalam keluarga Nakulapitā dan Nakulamātā;</li><li>menerapkan sikap setara dan saling menghormati di keluargamu.</li></ol>
   </div>
 
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Di rumahmu, siapa yang biasanya memasak, mencuci, dan mengambil keputusan penting? Pernahkah itu dibicarakan bersama?</li><li>Nakulapitā dan Nakulamātā ingin bersama di kehidupan ini dan berikutnya. Apa yang membuat sebuah keluarga langgeng?</li><li>Bila anggota keluargamu sakit keras, kata-kata apa yang paling bisa menenangkannya?</li></ol></div>
+
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
-  <p>Remaja masa kini menghadapi banyak tantangan: tekanan teman sebaya (<i>peer pressure</i>), media sosial, perundungan,
-  hingga kenakalan remaja. Dhamma mengajak kita melihat masalah dengan jujur sebelum mencari solusi, dimulai dari mengenali akarnya.</p>
+  <p>Kesetaraan dimulai dari rumah. Tipitaka mencatat pasangan suami-istri yang dipuji Buddha, Nakulapitā dan Nakulamātā,
+  serta nasihat Buddha tentang suami dan istri yang saling menghormati.</p>
   <table class="mat">
     <thead><tr><th>No</th><th>Hal</th><th>Penjelasan</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Tiga akar kejahatan</td>
-          <td>Lobha, dosa, dan moha adalah akar perbuatan tidak baik (<i>akusala mūla</i>). Perbuatan yang lahir darinya membawa
-          penderitaan (AN 3.69).</td></tr>
-      <tr><td>2</td><td>Lobha (keserakahan)</td>
-          <td>Takut ketinggalan tren (FOMO), belanja daring tanpa kendali, kecanduan gim, haus pujian di media sosial.</td></tr>
-      <tr><td>3</td><td>Dosa (kebencian)</td>
-          <td>Perundungan, perundungan siber, tawuran, pertemanan yang saling menyakiti.</td></tr>
-      <tr><td>4</td><td>Moha (kebodohan batin)</td>
-          <td>Mudah terbujuk ajakan, ikut-ikutan tanpa berpikir, sulit membedakan yang populer dan yang baik.</td></tr>
-      <tr><td>5</td><td>Akar kebaikan</td>
-          <td>Lawannya: tanpa keserakahan (berbagi), tanpa kebencian (cinta kasih), tanpa kebodohan (kebijaksanaan) (AN 3.69).
-          Mengenali akar bukan untuk menghakimi, tetapi langkah pertama menuju solusi.</td></tr>
+      <tr><td>1</td><td>Setara dalam empat hal<br>(AN 4.55)</td>
+          <td>Nakulapitā dan Nakulamātā bercerita bahwa sejak muda mereka saling setia dan ingin tetap bersama, di kehidupan ini
+          maupun berikutnya. Buddha menjawab: suami dan istri hendaknya setara dalam keyakinan, sīla, kemurahan hati, dan kebijaksanaan.</td></tr>
+      <tr><td>2</td><td>Suami kepada istri<br>(DN 31)</td>
+          <td>Istri adalah arah barat. Suami menghormati istri: memuliakannya, tidak merendahkannya, setia, memberinya kewenangan,
+          dan memberinya perhiasan.</td></tr>
+      <tr><td>3</td><td>Istri kepada suami<br>(DN 31)</td>
+          <td>Istri membalas: mengatur pekerjaan dengan baik, mengurus pembantu rumah tangga, setia, menjaga penghasilan, serta cakap
+          dan rajin. Pembagian tugas ini gambaran masyarakat masa itu; intinya kewajiban yang <b>timbal balik</b>.</td></tr>
+      <tr><td>4</td><td>Istri sebagai penasihat<br>(AN 6.16)</td>
+          <td>Saat Nakulapitā sakit keras, Nakulamātā menenangkannya: ia sanggup menghidupi anak-anak, tetap setia, dan tetap
+          berlatih Dhamma. Buddha memuji Nakulapitā karena beruntung dinasihati istrinya dengan penuh kasih.</td></tr>
+      <tr><td>5</td><td>Di keluargaku</td>
+          <td>Setara tidak berarti semua tugas harus sama, tetapi setiap anggota keluarga dihormati, didengar, dan saling membantu
+          sesuai kemampuan.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 3.69 (Akusalamūla Sutta); Samyutta Nikāya 35.28 (Āditta Sutta).</p>
-  <div class="fakta">
-    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
-    Di Bukit Gayāsīsa, Buddha mengajar para bhikkhu yang dahulu pemuja api: "Mata terbakar, apa yang dilihat terbakar.
-    Terbakar oleh apa? Oleh api keserakahan, api kebencian, dan api kebodohan batin." Mendengar ajaran itu, batin mereka terbebas.
-    <span class="ref">(SN 35.28)</span>
+  
+  <div class="fig">
+    <style>
+      .tenang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6mm; margin-top: .8mm; }
+      .tenang > div { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .8mm 1.6mm 1mm;
+                      font-size: 8.3pt; line-height: 1.27; }
+      .tenang b { display: block; color: var(--navy, #000); font-size: 8.6pt; }
+    </style>
+    <p class="q" style="margin:1.6mm 0 0"><b>Enam kalimat penenang dari Nakulamātā</b>
+      <span class="ins">(AN 6.16 §2–7 · diringkas; setiap kalimat diawali "Jangan meninggal dengan cemas, sebab …")</span></p>
+    <div class="tenang">
+      <div><b>1. Anak dan rumah</b>"Aku pandai memintal kapas dan menyisir bulu domba. Aku sanggup menghidupi anak-anak dan mengurus rumah."</div>
+      <div><b>2. Kesetiaan</b>"Aku tidak akan menikah lagi. Kita berdua tahu bahwa enam belas tahun ini kita menjalani hidup suci sebagai perumah tangga."</div>
+      <div><b>3. Sangha</b>"Sepeninggalmu, aku justru makin ingin menjumpai Buddha dan Sangha."</div>
+      <div><b>4. Sīla</b>"Aku termasuk siswa Buddha berjubah putih yang menjalankan sīla dengan sempurna."</div>
+      <div><b>5. Batin tenang</b>"Aku termasuk siswa Buddha yang memiliki ketenangan batin."</div>
+      <div><b>6. Keyakinan</b>"Aku telah berpijak kokoh dalam ajaran ini dan bebas dari keraguan."</div>
+    </div>
+    <p class="catat"><b>Akhir kisah.</b> Saat Nakulamātā menasihatinya, sakit Nakulapitā reda seketika. Begitu sembuh, ia
+      berjalan dengan tongkat menemui Buddha. Buddha bersabda, "Sungguh beruntung engkau, Perumah Tangga, dinasihati dan dibimbing
+      Nakulamātā dengan kasih sayang." (§8–9)</p>
   </div>
-
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
-  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
-  <div class="match">
-    <div class="row"><span class="bx"></span>1. Lobha</div>
-    <div class="row">A. Kebodohan batin</div>
-    <div class="row"><span class="bx"></span>2. Dosa</div>
-    <div class="row">B. Keserakahan</div>
-    <div class="row"><span class="bx"></span>3. Moha</div>
-    <div class="row">C. Akar kejahatan</div>
-    <div class="row"><span class="bx"></span>4. Akusala mūla</div>
-    <div class="row">D. Tekanan teman sebaya</div>
-    <div class="row"><span class="bx"></span>5. Peer pressure</div>
-    <div class="row">E. Kebencian</div>
-  </div>
-
-  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
-  <p class="q b2q"><span class="n">1.</span> Tiga akar kejahatan dalam bahasa Pāli disebut <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">2.</span> Lobha berarti <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">3.</span> Perundungan siber terutama berakar pada <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">4.</span> Ikut-ikutan tanpa berpikir berakar pada <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">5.</span> Dalam SN 35.28, tiga akar kejahatan diumpamakan sebagai <span class="blank"></span>.</p>
-
-  <div class="run">MBS 5 · PAB Kelas 9 · Semester 1 · hal. 1/2</div>
+  <div class="mini"><b>Jasa yang sulit dibalas</b> <span class="ins">(AN 2.33 · terjemahan bebas)</span>
+    "Ada dua orang yang jasanya tidak mudah dibalas: ibu dan ayah. Sekalipun kamu menggendong ibu di satu bahu dan ayah di bahu
+    lain selama seratus tahun, merawat dan memandikan mereka, kamu belum cukup membalas jasa mereka. Mengapa? Orang tua sangat
+    berjasa: mereka membesarkan, merawat, dan memperkenalkan dunia kepada anak-anaknya. Tetapi bila kamu mengajak orang tua
+    berkembang dalam keyakinan, sīla, kemurahan hati, dan kebijaksanaan, itu sudah lebih dari cukup." (Bandingkan: AN 4.55.)</div>
+  <div class="run">MBS 5 · PAB Kelas 9 · Semester 1 · hal. 1/4</div>
 </div>
 
 <!-- ============================== MBS 5 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
-  <div class="story">
-    <sup>(1)</sup> Mudita (15 tahun) setiap malam menggulir akun para selebriti di media sosial.
-    <sup>(2)</sup> Ia merasa hidupnya kurang: kurang cantik, kurang kaya, kurang bahagia.
-    <sup>(3)</sup> Ia membeli produk kecantikan dan pakaian dengan uang tabungan, bahkan meminjam uang teman.
-    <sup>(4)</sup> Mudita juga menjauhi teman-teman yang menurutnya "tidak selevel".
-    <sup>(5)</sup> Suatu hari ia sadar makin sering sedih, padahal barangnya makin banyak.
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Ingin bersama di kehidupan ini dan berikutnya <span class="lbl2">(AN 4.55 · terjemahan bebas)</span></h4>
+  <p>Suatu pagi Buddha datang ke rumah Nakulapitā di negeri Bhagga. Nakulapitā dan Nakulamātā bersujud, lalu Nakulapitā berkata,
+  "Bhante, sejak kami berdua masih muda dan Nakulamātā menjadi istriku, aku tidak ingat pernah mengkhianatinya, bahkan dalam
+  pikiran, apalagi dalam perbuatan. Kami ingin tetap bertemu di kehidupan ini maupun kehidupan berikutnya." Nakulamātā
+  mengucapkan hal yang sama tentang suaminya. Buddha menjawab:</p>
+  <blockquote><p>"Perumah tangga, bila suami dan istri ingin tetap bertemu di kehidupan ini maupun kehidupan berikutnya,
+    hendaknya keduanya setara dalam keyakinan, setara dalam sīla, setara dalam kemurahan hati, dan setara dalam kebijaksanaan."
+    <i>"Bila keduanya berkeyakinan dan murah hati, terkendali, dan hidup benar, suami dan istri saling bertutur kata manis.
+    Kebutuhan mereka tercukupi, mereka hidup tenteram, dan lawan pun kecewa, karena keduanya setara dalam sīla."</i></p></blockquote>
+  <h4>Empat cara hidup bersama <span class="lbl2">(AN 4.53 · diringkas)</span></h4>
+  <p>Dalam perjalanan antara Madhurā dan Verañjā, Buddha duduk di bawah pohon. Banyak perumah tangga, perempuan dan laki-laki,
+  datang menemui-Nya. Buddha menjelaskan empat cara suami dan istri hidup bersama. Orang yang membunuh, mencuri, berbuat asusila,
+  berbohong, mabuk-mabukan, kikir, dan suka mencaci disebut <i>chava</i>, "mayat". Orang yang menghindari semua itu, murah hati,
+  dan tidak mencaci disebut dewa atau dewi. Ukurannya sama untuk suami dan untuk istri (lihat diagram di bawah).</p>
+  <h4>Saling melayani dengan lima cara <span class="lbl2">(DN 31 §30 · diringkas)</span></h4>
+  <table class="tb12">
+    <thead><tr><th>Suami melayani istri dengan …</th><th>Istri membalas dengan …</th></tr></thead>
+    <tbody>
+      <tr><td>menghormatinya</td><td>mengatur pekerjaan rumah dengan baik</td></tr>
+      <tr><td>tidak merendahkannya</td><td>mengatur para pembantu rumah dengan baik</td></tr>
+      <tr><td>setia kepadanya</td><td>setia kepadanya</td></tr>
+      <tr><td>menyerahkan wewenang kepadanya</td><td>menjaga penghasilan keluarga</td></tr>
+      <tr><td>memberinya perhiasan</td><td>terampil dan rajin dalam semua tugasnya</td></tr>
+    </tbody>
+  </table>
+  <p class="catat" style="margin-top:.8mm">DN 31 menyebut kewajiban dari <b>kedua</b> pihak, dan butir "setia" ada di kedua kolom. Dalam daftar siswa terunggul, Buddha juga menyebut
+    Nakulapitā dan Nakulamātā sama-sama sebagai yang paling akrab dan dipercaya <span class="lbl2">(AN 1.257, 1.266)</span>.</p>
   </div>
-  <p class="q"><span class="n">1.</span> Lobha tampak pada kalimat (<span class="blank xs"></span>), moha pada kalimat (<span class="blank xs"></span>), dan kesadaran mulai muncul pada kalimat (<span class="blank xs"></span>). <span class="pt">(6)</span></p>
-  <p class="q"><span class="n">2.</span> Apa yang ditunjukkan kalimat (5) tentang hubungan keinginan berlebih dan kebahagiaan? <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
-  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Masalah Mudita salah media sosial, bukan salah Mudita."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .samv { font-size: 8.2pt; line-height: 1.25; }
+    .samv .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .samv .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .samv table { width: 100%; border-collapse: collapse; text-align: center; }
+    .samv th, .samv td { border: .8pt solid var(--ink); padding: .9mm 1mm; }
+    .samv th { font-size: 7.8pt; color: var(--navy, #000); }
+    .samv .em { background: #FDF3D6; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .samv .kaki { margin-top: .8mm; font-size: 7.9pt; }
+  </style>
+  <div class="samv" role="figure" aria-label="Kisi empat cara hidup bersama menurut AN 4.53">
+    <div class="jd">Empat cara hidup bersama <small>(AN 4.53 · disusun ulang menjadi kisi)</small></div>
+    <table>
+      <tr><th></th><th>istri tanpa sīla</th><th>istri bersīla</th></tr>
+      <tr><th>suami tanpa sīla</th><td>"mayat" hidup bersama "mayat"</td><td>"mayat" hidup bersama dewi</td></tr>
+      <tr><th>suami bersīla</th><td>dewa hidup bersama "mayat"</td><td class="em">dewa hidup bersama dewi</td></tr>
+    </table>
+    <div class="kaki">Yang dinilai bukan jenis kelamin, melainkan perilaku: sīla, kemurahan hati, dan tutur kata.</div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Gahapati</dt><dd>perumah tangga laki-laki; kepala keluarga</dd><dt>Gahapatānī</dt><dd>perumah tangga perempuan; sebutan bagi Nakulamātā</dd><dt>Saddhā</dt><dd>keyakinan kepada Buddha, Dhamma, dan Sangha</dd><dt>Chava</dt><dd>"mayat"; sebutan bagi orang tanpa sīla dalam AN 4.53</dd><dt>Upāsikā</dt><dd>umat perempuan; "siswa berjubah putih" (AN 6.16)</dd><dt>Bhagga</dt><dd>negeri tempat keluarga Nakulapitā tinggal</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m4 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h1m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m4 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h1m3 0h4m4 0h1m2 0h1m1 0h2m-29 1h2m1 0h3m1 0h2m1 0h1m1 0h1m4 0h3m1 0h4m3 0h1m-29 1h1m3 0h4m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h6m1 0h1m2 0h1m2 0h2m3 0h6m4 0h1m-27 1h1m1 0h1m1 0h1m3 0h2m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-20 1h1m3 0h1m2 0h4m1 0h1m2 0h1m3 0h3m-29 1h1m1 0h1m1 0h3m1 0h2m3 0h1m5 0h2m1 0h1m3 0h3m-29 1h1m1 0h4m1 0h2m2 0h2m1 0h2m6 0h3m2 0h1m-26 1h3m1 0h1m1 0h6m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-25 1h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h2m2 0h1m6 0h1m1 0h3m5 0h2m1 0h1m-25 1h3m9 0h4m1 0h3m4 0h1m-26 1h1m3 0h2m3 0h1m1 0h1m1 0h4m1 0h8m-19 1h2m9 0h2m3 0h5m-29 1h7m1 0h4m2 0h1m1 0h5m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h3m5 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m4 0h2m2 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h3m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h2m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h5m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h2m1 0h1m4 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>AN 4.55</b><br>Pathamasamajīvī Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.55/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m4 0h5m2 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m2 0h6m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h4m1 0h6m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h1m1 0h2m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m3 0h1m2 0h1m-23 1h1m1 0h2m1 0h1m1 0h2m7 0h2m2 0h1m2 0h1m-28 1h3m1 0h3m2 0h4m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-28 1h2m4 0h1m1 0h1m3 0h8m6 0h1m-27 1h2m1 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h5m1 0h1m1 0h2m-29 1h2m1 0h2m2 0h1m1 0h2m1 0h2m2 0h2m2 0h3m2 0h1m2 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-29 1h2m1 0h2m2 0h1m2 0h1m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m-27 1h1m4 0h1m1 0h1m4 0h1m1 0h3m2 0h4m1 0h1m1 0h2m-28 1h1m2 0h1m6 0h1m1 0h2m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m1 0h6m1 0h1m2 0h3m2 0h1m2 0h5m2 0h2m-28 1h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h2m7 0h1m1 0h1m-28 1h1m2 0h2m1 0h1m1 0h3m1 0h2m1 0h4m1 0h5m-17 1h2m1 0h1m1 0h1m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h6m1 0h2m2 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m12 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h6m3 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m4 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h3m1 0h1m1 0h1m2 0h4m3 0h2m1 0h2"/></svg><div><b>AN 6.16</b><br>Nakulapitu Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an6.16/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h3m1 0h3m2 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m2 0h6m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h6m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h4m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h6m3 0h1m2 0h1m-28 1h1m3 0h1m3 0h3m1 0h2m7 0h2m2 0h1m2 0h1m-29 1h1m3 0h3m1 0h3m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-27 1h2m3 0h1m1 0h1m2 0h9m6 0h1m-28 1h8m3 0h1m1 0h1m2 0h2m1 0h5m1 0h1m1 0h2m-29 1h6m2 0h2m2 0h2m2 0h2m2 0h3m2 0h1m2 0h1m-29 1h1m2 0h2m1 0h2m2 0h2m2 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-28 1h1m1 0h3m5 0h5m1 0h3m2 0h1m2 0h1m1 0h1m-27 1h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m2 0h4m1 0h1m1 0h2m-26 1h3m1 0h3m2 0h3m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m1 0h2m1 0h4m4 0h2m2 0h1m2 0h5m2 0h2m-28 1h1m2 0h2m3 0h1m3 0h1m2 0h2m7 0h1m1 0h1m-28 1h1m1 0h2m1 0h5m1 0h3m1 0h4m1 0h5m-17 1h4m1 0h1m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h3m2 0h1m4 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m3 0h1m1 0h3m2 0h1m2 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m7 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m2 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m1 0h2m3 0h4m3 0h2m1 0h2"/></svg><div><b>AN 4.53</b><br>Pathamasamvāsa Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.53/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 4.55 (Pathamasamajīvī Sutta), 4.53 (Pathamasamvāsa Sutta), 6.16 (Nakulapitu Sutta), 2.33, 1.257, dan 1.266; Dīgha Nikāya 31 (Sigālovāda Sutta).</p></div>
+  <div class="fakta">
+    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
+    Dalam daftar siswa terunggul (<i>etadagga</i>), Buddha menyebut Nakulapitā sebagai umat laki-laki terunggul dan
+    Nakulamātā sebagai umat perempuan terunggul dalam hal saling percaya. Suami dan istri ini dipuji bersama, setara.
+    <span class="ref">(AN 1.257, 1.266)</span>
+  </div>
+  <div class="run">MBS 5 · PAB Kelas 9 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 5 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
+  <div class="match">
+    <div class="row"><span class="bx"></span>1. Samajīvī Sutta</div>
+    <div class="row">A. Istri yang menenangkan suaminya saat sakit keras</div>
+    <div class="row"><span class="bx"></span>2. Nakulamātā</div>
+    <div class="row">B. Salah satu dari empat hal yang perlu setara</div>
+    <div class="row"><span class="bx"></span>3. Arah barat</div>
+    <div class="row">C. Saling memberi dan saling menghormati</div>
+    <div class="row"><span class="bx"></span>4. Timbal balik</div>
+    <div class="row">D. Nasihat Buddha agar suami dan istri hidup setara</div>
+    <div class="row"><span class="bx"></span>5. Sīla</div>
+    <div class="row">E. Hubungan suami dan istri dalam DN 31</div>
+  </div>
+
+  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
+  <p class="q b2q"><span class="n">1.</span> Suami dan istri hendaknya setara dalam keyakinan, sīla, kemurahan hati, dan <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">2.</span> Dalam DN 31, istri digambarkan sebagai arah <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">3.</span> Kewajiban suami dan istri dalam DN 31 bersifat <span class="blank"></span>.</p>
+  <p class="q b2q"><span class="n">4.</span> Saat suaminya sakit keras, Nakulamātā <span class="blank"></span> dan menasihatinya.</p>
+  <p class="q b2q"><span class="n">5.</span> Setara berarti setiap anggota keluarga dihormati, <span class="blank"></span>, dan saling membantu.</p>
+
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="story">
+    <sup>(1)</sup> Setiap Minggu, ayah Vimala menonton bola, sementara ibunya memasak dan mencuci sendirian.
+    <sup>(2)</sup> Saat ibu jatuh sakit, rumah berantakan dan tidak ada yang bisa memasak.
+    <sup>(3)</sup> Vimala mengusulkan jadwal: semua anggota keluarga bergiliran memasak, mencuci, dan menyapu.
+    <sup>(4)</sup> Ayah awalnya ragu, lalu belajar memasak nasi goreng dari Vimala.
+    <sup>(5)</sup> Kini ibu sempat ikut kelas menjahit, dan keluarga makan malam bersama.
+  </div>
+  <p class="q"><span class="n">1.</span> Tugas yang tidak seimbang tampak pada kalimat (<span class="blank xs"></span>), dan usul yang adil pada kalimat (<span class="blank xs"></span>). Usul itu membuat kewajiban keluarga bersifat <span class="blank"></span>. <span class="pt">(6)</span></p>
+  <p class="q"><span class="n">2.</span> Bagaimana perubahan pada kalimat (4) dan (5) sesuai dengan nasihat Buddha dalam AN 4.55 atau DN 31? Jelaskan! <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Urusan rumah itu tugas ibu; ayah cukup bekerja di luar."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 5 · PAB Kelas 9 · Semester 1 · hal. 3/4</div>
+</div>
+
+<!-- ============================== MBS 5 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">"Ikut-ikutan teman itu wajar dan tidak ada akibatnya."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">2</td><td>"Orang yang punya banyak pengikut di media sosial pasti bahagia."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">3</td><td>"Mengenali akar masalah membantu menemukan solusi yang tepat."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">"Dalam DN 31, suami dan istri sama-sama punya kewajiban."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">2</td><td>"Menurut Buddha, istri harus tunduk pada suami tanpa perlu dihormati."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">3</td><td>"Perempuan tidak pantas menasihati suaminya tentang Dhamma."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
     </tbody>
   </table>
 
   <p class="q" style="margin-top:2mm"><b>D2. Bandingkan!</b> <span class="pt">(10)</span></p>
   <div class="vs">
-    <div><b>Candra</b> sadar ia kecanduan gim, tetapi menyalahkan orang tuanya yang membelikan ponsel.</div>
-    <div><b>Ratana</b> belum sadar sering marah di kolom komentar, tetapi mau menerima teguran teman.</div>
+    <div><b>Sukha</b> membantu pekerjaan rumah setiap hari, tetapi sering membentak kakak perempuannya.</div>
+    <div><b>Saddha</b> selalu sopan kepada semua anggota keluarga, tetapi tak pernah membantu pekerjaan rumah.</div>
   </div>
-  <p class="q">Siapa yang <b>lebih</b> dekat ke solusi? Apa saran untuk <b>masing-masing</b>?</p>
+  <p class="q">Siapa yang <b>lebih</b> menghormati keluarganya? Apa saran untuk <b>masing-masing</b>?</p>
   <div class="line"></div><div class="line"></div>
 
-  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis langkah awal yang bisa kamu lakukan dan akar masalahnya.</span> <span class="pt">(3 × 5 = 15)</span></p>
+  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis tindakan nyatamu dan ajaran yang mendasarinya.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
-    <thead><tr><th>No</th><th>Situasi</th><th>Langkah awalmu</th><th>Akarnya</th></tr></thead>
+    <thead><tr><th>No</th><th>Situasi</th><th>Tindakan nyatamu</th><th>Ajaran</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">Kamu ingin membeli sepatu baru karena takut ketinggalan tren.</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">2</td><td>Kamu kesal pada teman dan ingin menyindirnya di media sosial.</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">3</td><td>Teman-teman mengajak bolos, dan kamu takut dianggap tidak asyik.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">Ibumu pulang kerja kelelahan, sementara piring kotor menumpuk.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">2</td><td>Adik perempuanmu ingin ikut sepak bola, tetapi dilarang kakek.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">3</td><td>Orang tuamu berdebat tentang siapa yang harus merawat nenek yang sakit.</td><td class="ans sm"></td><td class="sf"></td></tr>
     </tbody>
   </table>
 
   <div class="sec"><span class="tag">E</span><span class="name">Refleksi</span><span class="skill">Dibahas lisan bersama guru · tanpa skor</span></div>
   <div class="lisan">
-    <ol><li>Tantangan remaja mana yang paling dekat denganmu? Apa akarnya?</li><li>Akar kebaikan mana yang paling ingin kamu kembangkan? Mengapa?</li></ol>
+    <ol><li>Tugas rumah apa yang selama ini hanya dikerjakan satu orang di keluargamu?</li><li>Satu hal apa yang akan kamu lakukan agar keluargamu lebih setara?</li></ol>
   </div>
 
   <div class="skorbox">
@@ -327,8 +490,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 5 · PAB Kelas 9 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 5 · PAB Kelas 9 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 6 · HALAMAN 1 ============================== -->

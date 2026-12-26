@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k9">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s2-2627">← Kembali</a><span class="ttl">MBS 8 · Etika Dialog · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem2_MBS08.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs8">
+<div class="page odd hal4" id="mbs8" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Etika Dialog</div>
       <div class="t3">Benar, Bermanfaat, dan Tepat Waktu</div>
-      <div class="meta"><span>Kelas 9 · Semester 2</span><span>Pertemuan 8</span><span>Topik 9.3.8</span><span>Elemen Etika · CP 4.3h</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 9 · Semester 2</span><span>Pertemuan 8</span><span>Topik 9.3.8</span><span>Elemen Etika · CP 4.3h</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>8</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan tiga ukuran ucapan Buddha menurut MN 58;</li><li>menjelaskan sikap berbicara yang tidak memicu pertengkaran menurut MN 139;</li><li>menilai dan menerapkan etika dialog saat berbeda pendapat.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah ucapanmu dikutip orang lain secara keliru? Apa akibatnya?</li><li>Mengapa kata-kata kasar sering membuat orang justru enggan menolong?</li><li>Apa bedanya mendengar dengan sungguh-sungguh dan sekadar menunggu giliran berbicara?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Seorang pangeran bernama <b>Abhaya</b> mendapat "soal jebakan" dari gurunya untuk menjatuhkan Buddha:
@@ -232,7 +305,79 @@
       <tr><td>5</td><td>Saran MN 139</td><td>Berbicaralah pelan dan tidak tergesa-gesa. Jangan memaksakan istilah daerahmu: benda yang sama, misalnya mangkuk, disebut dengan nama berbeda di daerah yang berbeda.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 58 (Abhayarājakumāra Sutta); Majjhima Nikāya 139 (Aranavibhanga Sutta).</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Sapi Nandivisāla</b> <span class="ins">(Vinaya, Pācittiya 2 · kisah yang diceritakan Buddha · lingkaran emas = inti kisah)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(5, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Usul sapi</span>Nandivisāla meminta tuannya bertaruh seribu keping: ia sanggup menarik seratus kereta<span class="rf">(§1.2.3)</span></div>
+      <div class="key"><span class="dot">2</span><span class="tm">Kata kasar</span>Tuannya berseru, "Jalanlah, penipu! Tariklah, pembohong!" Sapi itu diam tak bergerak<span class="rf">(§1.2.8)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Kalah</span>Brahmana itu kehilangan seribu keping dan bersedih<span class="rf">(§1.2.10)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">Penjelasan</span>"Mengapa engkau mempermalukan aku dengan sebutan penipu, padahal aku bukan penipu?"<span class="rf">(§1.2.14)</span></div>
+      <div class=""><span class="dot">5</span><span class="tm">Kata baik</span>"Jalanlah, sapi baik!" Seratus kereta pun tertarik; taruhan dua ribu keping dimenangkan<span class="rf">(§1.2.21)</span></div>
+    </div>
+    <p class="catat"><b>Catatan.</b> Kata-kata brahmana itu bukan hanya kasar, tetapi juga <b>tidak benar</b>: Nandivisāla bukan
+      penipu. Buddha menceritakan kisah ini ketika sekelompok bhikkhu suka mencaci dan menghina bhikkhu lain; sesudahnya Beliau
+      menetapkan aturan yang melarang ucapan menghina.</p>
+  </div>
+  <div class="mini"><b>Dua pilihan saat berkumpul</b> <span class="ins">(Ud 2.2 · diringkas)</span>
+    Sesudah makan, beberapa bhikkhu berkumpul dan memperdebatkan raja mana yang lebih kaya dan kuat, Bimbisāra dari Magadha atau
+    Pasenadi dari Kosala. Buddha datang dan bertanya apa yang sedang mereka bicarakan. Beliau berkata: tidak pantas bagi
+    mereka membicarakan hal seperti itu. "Saat berkumpul, lakukanlah satu dari dua hal: berbincang tentang Dhamma, atau
+    berdiam dengan hening yang mulia."</div>
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Tiga cara berdialog dalam satu pertemuan</b> <span class="ins">(MN 90 · lihat juga halaman 2)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:26mm">Siapa</th><th>Yang dilakukan</th><th style="width:16mm">Rujukan</th></tr></thead>
+    <tbody>
+      <tr><td>Raja Pasenadi</td><td>Mendengar kabar tentang Buddha, lalu menanyakannya langsung kepada Buddha, bukan menyebarkannya.</td><td>§5</td></tr>
+      <tr><td>Buddha</td><td>Sebelum menjawab pertanyaan raja tentang para dewa, Beliau lebih dulu bertanya, "Apa sebenarnya yang Paduka tanyakan?"</td><td>§13, §15</td></tr>
+      <tr><td>Bhikkhu Ānanda</td><td>Menjawab pertanyaan Panglima Vidūdabha dengan balik bertanya tentang hal yang dikenal sang panglima sendiri.</td><td>§14</td></tr>
+    </tbody>
+  </table>
+  <div class="run">MBS 8 · PAB Kelas 9 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Kabar yang salah kutip <span class="lbl2">(MN 90 · diringkas)</span></h4>
+  <p>Raja Pasenadi menemui Buddha di Ujuññā. Ia lebih dulu menyampaikan salam dua bersaudari, Somā dan Sakulā, lalu bertanya,
+  "Bhante, saya mendengar bahwa Bhante berkata: 'Tidak ada petapa atau brahmana yang dapat mengetahui dan melihat segala
+  sesuatu.' Benarkah orang-orang itu mengulang ucapan Bhante dengan tepat?" Buddha menjawab, "Tidak, Paduka. Mereka
+  salah mengutip-Ku."</p>
+  <p>Raja tidak langsung menyalahkan siapa pun. Ia bertanya kepada para pengiringnya siapa yang pertama membawa pokok
+  pembicaraan itu ke istana, dan menyuruh orang memanggilnya. Sambil menunggu, ia bertanya kepada Buddha, "Mungkinkah
+  Bhante mengatakan sesuatu tentang satu hal, tetapi orang itu memahaminya sebagai hal lain? Apa yang sebenarnya Bhante
+  katakan?" Buddha menjawab, "Yang Kukatakan adalah: tidak ada petapa atau brahmana yang dapat mengetahui dan melihat segala
+  sesuatu <b>sekaligus</b>." Satu kata itu mengubah seluruh maknanya. Raja berkata, "Ucapan Bhante masuk akal."</p>
+  <p>Ketika orang yang dipanggil akhirnya datang, raja bertanya, "Siapa yang membawa pokok pembicaraan ini ke istana?"
+  Brahmana Sañjaya menjawab, "Panglima Vidūdabha." Panglima Vidūdabha menjawab, "Brahmana Sañjaya." Sebelum perkara itu
+  selesai, waktu pertemuan sudah habis.</p>
+  <p>Dalam pertemuan yang sama, Panglima Vidūdabha, putra raja, ikut bertanya: apakah dewa yang batinnya masih menderita
+  dapat mengusir dewa yang sudah bebas dari tempatnya? Ānanda berpikir, "Ia putra raja, aku putra Buddha; inilah saat
+  seorang putra berbincang dengan putra yang lain." Ānanda bertanya balik, "Panglima, di wilayah kekuasaan Raja Pasenadi,
+  dapatkah raja mengusir petapa mana pun?" "Dapat." "Di luar wilayahnya?" "Tidak dapat." "Dapatkah raja mengusir para dewa
+  Tāvatimsa?" "Melihat mereka saja raja tidak bisa." "Begitu pula, dewa yang masih menderita tidak dapat melihat dewa yang
+  sudah bebas, apalagi mengusirnya." Raja bertanya siapa nama bhikkhu itu, lalu berkata, "Ānanda berarti sukacita; sungguh ia
+  menyenangkan, dan ucapannya masuk akal."</p>
+  <h4>Mendengar dengan sungguh-sungguh <span class="lbl2">(psikologi modern · lapis 3)</span></h4>
+  <p>Pada tahun 1957 psikolog Carl Rogers dan Richard Farson dari Universitas Chicago menulis tentang <i>mendengar aktif</i>.
+  Menurut mereka, pendengar yang baik tidak hanya menangkap isi kata-kata, tetapi juga perasaan di baliknya, sehingga
+  pembicara merasa sungguh dipahami. Gagasan ini masih dipakai dalam konseling dan pendidikan. Para ahli juga mengingatkan:
+  mendengar aktif bukan sekadar mengulang kata-kata orang lain secara mekanis seperti membeo, tetapi berusaha memahami cara
+  pandang pembicara.</p>
+  </div>
+  <div class="duo r"><div>
+  <p class="q" style="margin:0 0 .6mm"><b>Satu kata yang hilang</b> <span class="ins">(MN 90 §5 dan §8)</span></p>
+  <table class="tb12">
+    <tbody>
+      <tr><td style="width:30%"><b>Kabar yang beredar</b></td><td>"Tidak ada petapa atau brahmana yang dapat mengetahui dan melihat segala sesuatu."</td></tr>
+      <tr><td><b>Ucapan asli Buddha</b></td><td>"Tidak ada petapa atau brahmana yang dapat mengetahui dan melihat segala sesuatu <b>sekaligus</b>."</td></tr>
+      <tr><td><b>Cara Raja Pasenadi</b></td><td>Bertanya langsung kepada yang dikutip, mencari asal kabar, dan menanyakan kalimat aslinya.</td></tr>
+    </tbody>
+  </table></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Pācittiya</dt><dd>kelompok aturan Vinaya yang pelanggarannya harus diakui</dd><dt>Ariya tunhībhāva</dt><dd>hening yang mulia; berdiam dengan batin tenang</dd><dt>Dhammī kathā</dt><dd>perbincangan tentang Dhamma</dd><dt>Pasenadi</dt><dd>raja Kosala pada zaman Buddha, sering berdialog dengan Buddha</dd><dt>Mendengar aktif</dt><dd>mendengar untuk memahami isi dan perasaan pembicara</dd><dt>Salah kutip</dt><dd>mengulang ucapan orang lain tidak sesuai aslinya</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h6m1 0h1m3 0h7m-29 1h1m5 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m4 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m2 0h1m2 0h1m1 0h2m-21 1h1m3 0h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h6m2 0h1m-29 1h2m2 0h1m2 0h1m1 0h2m1 0h2m1 0h4m1 0h1m1 0h7m-29 1h1m2 0h4m2 0h1m3 0h1m1 0h1m2 0h1m2 0h3m4 0h1m-28 1h3m3 0h1m2 0h1m4 0h4m1 0h1m1 0h1m2 0h1m1 0h2m-29 1h1m1 0h1m3 0h5m1 0h1m4 0h1m2 0h2m1 0h1m3 0h1m-27 1h5m2 0h3m2 0h6m3 0h7m-29 1h2m4 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h4m1 0h2m1 0h1m-29 1h3m1 0h1m4 0h1m1 0h1m2 0h1m2 0h2m8 0h2m-29 1h3m3 0h2m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m3 0h1m-28 1h2m2 0h1m2 0h5m1 0h3m1 0h2m3 0h4m1 0h2m-27 1h1m1 0h3m2 0h2m4 0h2m1 0h1m3 0h1m3 0h1m1 0h1m-26 1h1m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m4 0h2m-29 1h3m1 0h1m1 0h1m2 0h1m2 0h3m2 0h9m2 0h1m-21 1h3m3 0h4m2 0h1m3 0h1m3 0h1m-29 1h7m1 0h1m1 0h6m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h6m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h9m2 0h1m-29 1h1m1 0h3m1 0h1m5 0h5m2 0h3m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h4m-29 1h1m5 0h1m5 0h1m4 0h1m1 0h2m3 0h2m1 0h2m-29 1h7m1 0h3m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>MN 90</b><br>Kannakatthala Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn90/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h4m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h2m7 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h1m2 0h1m3 0h3m-21 1h1m5 0h1m1 0h2m3 0h3m1 0h3m1 0h2m2 0h3m-25 1h1m1 0h1m2 0h5m1 0h2m1 0h4m2 0h2m1 0h2m-28 1h3m1 0h1m1 0h1m3 0h1m4 0h3m3 0h1m2 0h1m-25 1h1m2 0h2m2 0h1m1 0h4m1 0h3m3 0h2m1 0h3m-24 1h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h1m1 0h1m5 0h1m-26 1h3m2 0h2m4 0h2m3 0h2m1 0h3m2 0h2m-29 1h1m1 0h6m1 0h5m1 0h1m4 0h2m2 0h3m-27 1h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h2m1 0h1m1 0h1m-29 1h2m4 0h10m1 0h1m5 0h1m1 0h2m-27 1h1m1 0h2m5 0h1m1 0h1m3 0h2m1 0h3m1 0h3m1 0h3m-29 1h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m4 0h1m1 0h6m1 0h1m3 0h2m1 0h1m1 0h2m-25 1h1m2 0h1m1 0h2m2 0h1m1 0h2m4 0h2m1 0h5m1 0h3m-21 1h1m5 0h2m3 0h2m3 0h2m-26 1h7m5 0h1m2 0h6m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h2m1 0h1m2 0h2m1 0h3m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m5 0h3m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h3m3 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h2m1 0h5m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m2 0h2m2 0h5m1 0h2m1 0h3"/></svg><div><b>Ud 2.2</b><br>Pembicaraan tentang raja · bahasa Indonesia<br><span class="u">suttacentral.net/ud2.2/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h5m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m3 0h1m1 0h1m2 0h2m-23 1h1m1 0h5m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m1 0h5m-31 1h3m1 0h2m1 0h3m1 0h4m2 0h3m1 0h1m1 0h1m2 0h2m1 0h4m-31 1h3m1 0h1m4 0h1m1 0h5m3 0h1m2 0h1m3 0h1m1 0h2m-32 1h2m2 0h1m2 0h2m2 0h3m1 0h1m1 0h2m1 0h3m5 0h3m1 0h1m-33 1h1m3 0h6m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h2m-30 1h3m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m2 0h4m-33 1h1m1 0h2m2 0h3m2 0h1m3 0h2m4 0h2m2 0h2m2 0h3m-32 1h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m3 0h2m1 0h2m2 0h3m1 0h1m4 0h2m1 0h1m1 0h2m3 0h1m-32 1h1m1 0h2m2 0h4m1 0h3m1 0h1m2 0h2m2 0h1m1 0h3m1 0h2m1 0h1m-33 1h1m2 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m-30 1h3m3 0h1m2 0h6m4 0h1m3 0h7m-32 1h3m2 0h3m2 0h3m5 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m-33 1h1m4 0h1m2 0h2m4 0h3m2 0h2m2 0h1m1 0h3m1 0h1m2 0h1m-33 1h1m3 0h5m1 0h1m2 0h1m6 0h1m1 0h1m4 0h5m-32 1h1m1 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m-31 1h1m3 0h1m1 0h3m2 0h4m2 0h2m3 0h8m1 0h1m-24 1h3m3 0h1m1 0h9m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m1 0h1m3 0h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m5 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h5m1 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h5m2 0h8m-28 1h1m5 0h1m2 0h1m5 0h1m3 0h3m6 0h3m-31 1h7m1 0h3m2 0h5m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1"/></svg><div><b>Pc 2</b><br>Vinaya, Pācittiya 2 · bahasa Indonesia<br><span class="u">suttacentral.net/pli-tv-bu-vb-pc2/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 58, 90 (Kannakatthala Sutta), dan 139; Udāna 2.2; Vinaya, Suttavibhanga, Pācittiya 2; psikologi modern: Rogers dan Farson, Active Listening (1957).</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Saat bercakap dengan Buddha, Pangeran Abhaya sedang memangku bayinya. Buddha bertanya, "Bila bayi ini memasukkan kayu
@@ -240,8 +385,12 @@
     karena sayang. Begitu pula Buddha kadang mengucapkan hal yang tidak menyenangkan, karena welas asih.
     <span class="ref">(MN 58)</span>
   </div>
+  <div class="run">MBS 8 · PAB Kelas 9 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 8 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Abhaya</div>
@@ -263,12 +412,7 @@
   <p class="q b2q"><span class="n">4.</span> Buddha mengucapkan hal yang tidak menyenangkan karena <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">5.</span> Menurut MN 139, kita tidak memaksakan <span class="blank"></span> daerah sendiri saat berbicara.</p>
 
-  <div class="run">MBS 8 · PAB Kelas 9 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 8 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Dalam diskusi kelompok, Sujata melihat presentasi Dipa memuat banyak data yang salah.
     <sup>(2)</sup> Ia ingin langsung berkata di depan kelas, "Datamu salah semua!"
@@ -281,8 +425,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Yang penting jujur. Menyakitkan atau di depan umum, tidak masalah."</i> Setujukah kamu? Beri alasan! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 8 · PAB Kelas 9 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 8 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -322,8 +470,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 8 · PAB Kelas 9 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 8 · PAB Kelas 9 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 9 · HALAMAN 1 ============================== -->

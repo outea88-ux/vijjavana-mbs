@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k7">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/7/smp-s1-2728">← Kembali</a><span class="ttl">MBS 12 · Tokoh Buddhis Nusantara · PAB Kelas 7</span><a class="pdf" href="MBS_PAB_Kelas7_Sem1_MBS12.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs12">
+<div class="page odd hal4" id="mbs12" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Tokoh Buddhis Nusantara</div>
       <div class="t3">Guru Dhamma dari Negeri Sendiri</div>
-      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 12</span><span>Topik 7.4.2</span><span>Elemen Sejarah · CP 4.1d</span><span>40 menit</span><span class="chip-x">◆ Pengayaan lintas tradisi</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 12</span><span>Topik 7.4.2</span><span>Elemen Sejarah · CP 4.1d</span><span>2 JP</span><span class="chip-x">◆ Pengayaan lintas tradisi</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>12</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>mendeskripsikan peran Dharmakīrti Suvarnadvīpa, Ashin Jinarakkhita, dan Sri Paññāvaro;</li><li>menjelaskan bahwa agama Buddha punya akar sejarah panjang di Nusantara;</li><li>meneladani semangat belajar dan membimbing dari tokoh Buddhis Nusantara.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Siapa orang di sekitarmu yang mengajarimu sesuatu dengan sabar? Apa yang ia ajarkan?</li><li>Seberapa jauh kamu mau pergi untuk belajar dari guru yang baik?</li><li>Mengapa sebagian angka tahun dalam sejarah bisa berbeda antara satu buku dan buku lain?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Agama Buddha sudah lama hadir di Nusantara. Sejak zaman Sriwijaya hingga kini, ada guru Dhamma dari negeri kita
@@ -239,7 +312,74 @@
           <b>perhiasan Sangha</b>.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 4.7; Samyutta Nikāya 45.2. Kisah tokoh: catatan sejarah dan biografi.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Dua guru, dua zaman</b> <span class="ins">(lapis 2–3: catatan tradisi dan sejarah · lingkaran emas = titik balik)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(6, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Abad ke-10–11</span>Dharmakīrti, yang di Tibet dijuluki Serlingpa ("orang dari Pulau Emas"), mengajar di Suvarnadvīpa<span class="rf">(tradisi Tibet)</span></div>
+      <div class="key"><span class="dot">2</span><span class="tm">Abad ke-11</span>Atiśa dari India berlayar ± 13 bulan, lalu belajar ± 12 tahun kepada Dharmakīrti<span class="rf">(tradisi Tibet)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">23 Jan 1923</span>Tee Boan An lahir di Bogor<span class="rf">(sejarah)</span></div>
+      <div class=""><span class="dot">4</span><span class="tm">Juli 1953</span>Ditahbiskan sebagai samanera dalam tradisi Mahāyāna (Chan)<span class="rf">(sejarah)</span></div>
+      <div class="key"><span class="dot">5</span><span class="tm">23 Jan 1954</span>Ditahbiskan sebagai bhikkhu Theravāda di Myanmar, bernama Ashin Jinarakkhita<span class="rf">(sejarah)</span></div>
+      <div class=""><span class="dot">6</span><span class="tm">18 Apr 2002</span>Wafat di Jakarta<span class="rf">(sejarah)</span></div>
+    </div>
+    <p class="catat"><b>Angka yang berbeda.</b> Sumber-sumber tidak selalu sepakat: tahun lahir Atiśa ditulis 980 atau 982,
+      tanggal penahbisan samanera Tee Boan An ditulis 23 atau 29 Juli 1953. Karena itu sebagian angka di sini ditulis sebagai
+      perkiraan.</p>
+  </div>
+  <div class="mini"><b>Dari guru fisika menjadi bhikkhu</b> <span class="ins">(lapis 3 · sejarah)</span>
+    Sebelum menjadi bhikkhu, Tee Boan An pernah belajar di Technische Hoogeschool Bandung (kini ITB), lalu mengajar fisika di
+    sebuah sekolah menengah di Jakarta. Setelah ditahbiskan, ia berkeliling ke banyak daerah untuk membina umat. Karena ditahbiskan
+    dalam dua tradisi, ia berusaha merangkul umat dari tradisi Theravāda, Mahāyāna, dan lainnya.</div>
+  <div class="mini"><b>Pelita bagi Jalan</b> <span class="ins">(karya Atiśa · lapis 2 · tradisi Tibet)</span>
+    Atas permintaan seorang raja Tibet, Atiśa menulis kitab pendek <i>Bodhipathapradīpa</i> ("Pelita bagi Jalan menuju
+    Pencerahan"). Di dalamnya ia membagi orang yang berlatih menjadi tiga tingkat: yang ingin hidup baik pada kehidupan
+    mendatang, yang ingin bebas dari penderitaan untuk dirinya sendiri, dan yang ingin membebaskan semua makhluk. Kitab ini
+    menjadi dasar ajaran bertahap (<i>lamrim</i>) dalam tradisi Buddhis Tibet.</div>
+  <div class="run">MBS 12 · PAB Kelas 7 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 12 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Berlayar ke Pulau Emas <span class="lbl2">(catatan tradisi Tibet · lapis 2 · diringkas)</span></h4>
+  <p>Menurut riwayat yang dijaga tradisi Buddhis Tibet, Atiśa adalah guru terpelajar dari India. Ia mendengar ada seorang guru
+  di Suvarnadvīpa yang menguasai ajaran tentang <i>bodhicitta</i>, tekad untuk mencapai pencerahan demi kebaikan semua makhluk.
+  Ia pun berlayar sekitar tiga belas bulan menyeberangi laut, lalu tinggal sekitar dua belas tahun untuk belajar dan melayani
+  gurunya, Dharmakīrti. Salah satu ajaran yang ia terima adalah latihan "menukar diri dengan orang lain": belajar melihat
+  kebahagiaan orang lain sama pentingnya dengan kebahagiaan sendiri. Kelak Atiśa membawa ajaran itu ke Tibet. Tradisi Tibet
+  mengenangnya dengan menyebut Dharmakīrti sebagai guru yang paling ia hormati. Ajaran ini berasal dari tradisi Mahāyāna.</p>
+  <h4>Dari guru tumbuh kebijaksanaan <span class="lbl2">(AN 8.2 §1–3 · lapis 1 · diringkas)</span></h4>
+  <p>Buddha bersabda, "Para bhikkhu, ada delapan sebab yang membuat kebijaksanaan tumbuh dan berkembang penuh. Pertama,
+  seseorang hidup dekat dengan Guru atau dengan teman seperjalanan yang ia hormati seperti guru. Kepadanya ia punya rasa malu
+  berbuat salah, rasa sayang, dan rasa hormat. Kedua, dari waktu ke waktu ia mendatangi mereka dan bertanya, 'Bhante, bagaimana
+  maksud bagian ini? Apa artinya?' Para guru itu membuka yang tersembunyi, menerangkan yang belum jelas, dan menghapus
+  keraguannya. Ketiga, sesudah mendengar ajaran itu, ia menenangkan tubuh dan batinnya." Sebab-sebab berikutnya adalah menjaga
+  sila, banyak belajar dan mengingat ajaran, bersemangat meninggalkan yang buruk, berbicara tentang Dhamma atau berdiam diri
+  dengan mulia, dan merenungkan muncul dan lenyapnya unsur-unsur kehidupan. Buddha menambahkan, sikap seperti itu membuat
+  orang lain menyayangi, menghormati, dan rukun dengannya.</p>
+  <h4>Menunggu tiga tahun <span class="lbl2">(Ud 5.6 · lapis 1 · diringkas)</span></h4>
+  <p>Sona Kutikanna, seorang umat dari Kuraraghara di negeri Avanti, melayani Bhikkhu Mahākaccāna. Tiga kali ia meminta
+  ditahbiskan; dua kali Mahākaccāna memintanya berlatih dulu sebagai umat awam, karena hidup sebagai bhikkhu seumur hidup itu
+  berat. Pada permintaan ketiga, Mahākaccāna menahbiskannya sebagai samanera. Namun di daerah selatan itu bhikkhu masih sedikit.
+  Butuh tiga tahun penuh kesulitan sampai Mahākaccāna berhasil mengumpulkan sepuluh bhikkhu untuk menahbiskan Sona sebagai
+  bhikkhu. Sesudah itu Sona ingin melihat Buddha, yang selama ini hanya ia dengar ceritanya. Gurunya mengizinkan dan menitipkan
+  salam hormat. Di Jetavana, Buddha meminta Sona melafalkan Dhamma, dan Sona melafalkan seluruh enam belas syair Atthakavagga
+  dengan baik. Buddha memujinya: "Bagus, bhikkhu! Engkau telah mempelajarinya dengan baik."</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <p class="q" style="margin:0 0 .8mm"><b>Guru dan murid saling menjaga</b> <span class="ins">(DN 31 §29)</span></p>
+  <table class="tb12"><thead><tr><th style="width:46mm">Murid menghormati guru dengan …</th><th>Guru membalas dengan …</th></tr></thead><tbody>
+    <tr><td style="width:46mm">bangkit berdiri menyambutnya</td><td>melatih murid dengan baik</td></tr>
+    <tr><td style="width:46mm">melayaninya</td><td>memastikan pelajaran dikuasai</td></tr>
+    <tr><td style="width:46mm">mendengarkan dengan sungguh-sungguh</td><td>menjelaskan seluruh ilmunya dengan jelas</td></tr>
+    <tr><td style="width:46mm">membantu keperluannya</td><td>memperkenalkan murid kepada sahabat dan rekan</td></tr>
+    <tr><td style="width:46mm">mempelajari ilmunya dengan cermat</td><td>melindungi murid di segala arah</td></tr>
+  </tbody></table>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Lamrim</dt><dd>"tahapan jalan": ajaran yang disusun setahap demi setahap</dd><dt>Serlingpa</dt><dd>sebutan Tibet untuk Dharmakīrti</dd><dt>Bodhicitta</dt><dd>tekad mencapai pencerahan demi kebaikan semua makhluk (Mahāyāna)</dd><dt>Lojong</dt><dd>"latihan batin" dalam tradisi Buddhis Tibet</dd><dt>Hiri-ottappa</dt><dd>rasa malu dan takut berbuat salah; sikap murid kepada guru (AN 8.2)</dd><dt>Mahāthera</dt><dd>sebutan bhikkhu senior yang telah lama ditahbiskan</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m1 0h3m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h2m7 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m6 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m3 0h1m1 0h1m3 0h3m-21 1h1m5 0h1m1 0h3m2 0h3m1 0h3m1 0h2m2 0h3m-28 1h2m1 0h1m4 0h2m4 0h2m1 0h4m2 0h2m1 0h2m-27 1h1m1 0h4m3 0h1m1 0h1m2 0h3m3 0h1m2 0h1m-24 1h2m1 0h1m2 0h6m1 0h3m3 0h2m1 0h3m-25 1h1m3 0h4m2 0h1m4 0h1m3 0h1m1 0h1m5 0h1m-26 1h3m5 0h1m2 0h2m2 0h3m1 0h3m2 0h2m-27 1h2m1 0h2m2 0h2m1 0h2m1 0h1m2 0h1m1 0h2m2 0h3m-27 1h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m5 0h2m1 0h2m1 0h1m1 0h1m-29 1h2m1 0h1m2 0h1m2 0h2m1 0h4m1 0h1m5 0h1m1 0h2m-27 1h2m1 0h3m9 0h6m1 0h3m1 0h3m-29 1h2m1 0h4m2 0h2m1 0h4m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h1m1 0h1m2 0h2m5 0h1m3 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m1 0h1m1 0h3m1 0h3m4 0h2m1 0h5m1 0h3m-21 1h1m2 0h1m2 0h2m1 0h1m1 0h2m3 0h2m-26 1h7m2 0h1m1 0h2m2 0h2m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h4m2 0h2m1 0h3m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m4 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h4m1 0h1m1 0h1m1 0h7m-28 1h1m5 0h1m3 0h3m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h4m1 0h7m1 0h2m1 0h3"/></svg><div><b>AN 8.2</b><br>Paññā Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an8.2/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m1 0h3m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m4 0h2m7 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m2 0h1m3 0h3m-21 1h1m5 0h1m1 0h1m4 0h3m1 0h3m1 0h2m2 0h3m-28 1h2m2 0h1m3 0h1m1 0h1m3 0h2m1 0h4m2 0h2m1 0h2m-27 1h2m1 0h3m2 0h1m2 0h1m2 0h3m3 0h1m2 0h1m-22 1h2m2 0h1m1 0h1m4 0h3m3 0h2m1 0h3m-26 1h1m1 0h1m3 0h2m1 0h1m1 0h2m3 0h1m3 0h1m1 0h1m5 0h1m-28 1h1m2 0h2m4 0h1m1 0h1m1 0h2m3 0h2m1 0h3m2 0h2m-28 1h1m1 0h4m1 0h1m1 0h4m1 0h1m4 0h2m2 0h3m-24 1h1m8 0h1m1 0h1m5 0h2m1 0h2m1 0h1m1 0h1m-29 1h1m1 0h2m1 0h3m5 0h3m1 0h1m5 0h1m1 0h2m-27 1h1m2 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h3m1 0h3m1 0h3m-29 1h3m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m2 0h1m5 0h3m2 0h1m3 0h2m1 0h1m1 0h2m-25 1h1m2 0h1m1 0h3m1 0h3m5 0h2m1 0h5m1 0h3m-21 1h1m5 0h2m3 0h2m3 0h2m-26 1h7m4 0h2m2 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m4 0h2m2 0h2m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h4m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h3m1 0h6m1 0h2m1 0h3"/></svg><div><b>Ud 5.6</b><br>Sona Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/ud5.6/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h3m1 0h1m1 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h2m1 0h1m4 0h1m2 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m2 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m1 0h2m1 0h1m-19 1h1m2 0h7m2 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m-24 1h1m1 0h2m1 0h3m1 0h7m2 0h2m1 0h2m-24 1h1m1 0h4m2 0h2m1 0h1m4 0h2m1 0h2m1 0h1m-27 1h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h3m1 0h2m2 0h1m-29 1h2m4 0h2m2 0h2m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m2 0h1m3 0h1m1 0h8m5 0h7m-29 1h3m1 0h3m1 0h1m2 0h3m1 0h1m1 0h6m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h2m3 0h1m2 0h3m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-27 1h1m1 0h1m1 0h3m2 0h3m6 0h1m4 0h1m-26 1h1m2 0h3m2 0h2m4 0h2m2 0h3m3 0h1m1 0h2m-28 1h4m1 0h2m2 0h4m1 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h4m1 0h1m1 0h4m2 0h4m1 0h1m1 0h2m1 0h4m-27 1h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h12m-20 1h1m2 0h2m1 0h3m2 0h2m3 0h2m-26 1h7m1 0h2m4 0h2m1 0h1m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h3m1 0h1m1 0h7m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h3m3 0h3m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m4 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h4m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h4m4 0h8"/></svg><div><b>SN 45.2</b><br>Upaddha Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn45.2/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 4.7 dan 8.2; Dīgha Nikāya 31; Samyutta Nikāya 45.2; Udāna 5.6. Kisah tokoh: catatan sejarah, biografi, dan catatan tradisi Tibet.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Ānanda berkata kepada Buddha, "Bhante, persahabatan dengan orang baik adalah separuh dari kehidupan suci."
@@ -247,8 +387,12 @@
     Karena itu, guru dan sahabat yang baik sangat berharga dalam latihan Dhamma.
     <span class="ref">(SN 45.2)</span>
   </div>
+  <div class="run">MBS 12 · PAB Kelas 7 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 12 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Suvarnadvīpa</div>
@@ -270,12 +414,7 @@
   <p class="q b2q"><span class="n">4.</span> Ashin Jinarakkhita ditahbiskan di negeri <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">5.</span> Sri Paññāvaro menulis buku berjudul <span class="blank l"></span>.</p>
 
-  <div class="run">MBS 12 · PAB Kelas 7 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 12 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Ratana ikut latihan gamelan di vihara untuk mengiringi tembang Buddhis saat Waisak.
     <sup>(2)</sup> Awalnya ia sering salah ketukan dan ingin berhenti.
@@ -288,8 +427,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Tokoh Buddhis yang hebat hanya ada di luar negeri."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 12 · PAB Kelas 7 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 12 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -329,8 +472,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 12 · PAB Kelas 7 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 12 · PAB Kelas 7 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 13 · HALAMAN 1 ============================== -->

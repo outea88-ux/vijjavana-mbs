@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k8">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/8/smp-s2-2627">← Kembali</a><span class="ttl">MBS 6 · Punabbhava dan Samsāra · PAB Kelas 8</span><a class="pdf" href="MBS_PAB_Kelas8_Sem2_MBS06.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs6">
+<div class="page odd hal4" id="mbs6" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Punabbhava dan Samsāra</div>
       <div class="t3">Perjalanan Panjang yang Dapat Diakhiri</div>
-      <div class="meta"><span>Kelas 8 · Semester 2</span><span>Pertemuan 6</span><span>Topik 8.5.6</span><span>Elemen Etika · CP 4.3c</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 8 · Semester 2</span><span>Pertemuan 6</span><span>Topik 8.5.6</span><span>Elemen Etika · CP 4.3c</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>6</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan arti punabbhava dan samsāra;</li><li>menceritakan tiga pengetahuan Buddha pada malam Pencerahan menurut MN 4;</li><li>menilai dan menerapkan sikap tidak menunda kebaikan dalam hidup ini.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bagaimana cara menggambarkan sesuatu yang terlalu panjang untuk dihitung?</li><li>Sebuah tempat bisa berganti nama dari zaman ke zaman. Contoh apa yang kamu ketahui di Indonesia?</li><li>Mengapa Buddha sering memakai perumpamaan, bukan angka, untuk menjelaskan samsāra?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p><b>Punabbhava</b> berarti <b>kelahiran kembali</b>. Selama masih ada ketidaktahuan (<i>avijjā</i>) dan keinginan
@@ -237,7 +310,74 @@
           <td>Buddha menghancurkan kekotoran batin dan terbebas: tidak ada lagi kelahiran kembali. Inilah jalan keluar dari samsāra.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Samyutta Nikāya 15.3 (Assu Sutta: perumpamaan air mata); Majjhima Nikāya 4 (Bhayabherava Sutta: tiga pengetahuan pada malam Pencerahan).</p>
+  
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Tiga perumpamaan tentang panjangnya samsāra</b> <span class="ins">(SN 15.1, 15.2, 15.10 · diringkas)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:20mm">Sutta</th><th>Bila seseorang …</th><th style="width:48mm">Hasilnya</th></tr></thead>
+    <tbody>
+      <tr><td style="width:20mm">SN 15.1</td><td>memotong semua rumput, ranting, dahan, dan daun di seluruh India kuno sepanjang empat jari,
+          lalu meletakkannya sambil berkata, "Ini ibuku, ini ibu dari ibuku …"</td><td>rumput dan kayu habis lebih dulu sebelum ibu-ibunya habis terhitung</td></tr>
+      <tr><td style="width:20mm">SN 15.2</td><td>membuat seluruh tanah menjadi butiran sebesar biji buah bidara, lalu berkata, "Ini ayahku,
+          ini ayah dari ayahku …"</td><td>seluruh tanah habis lebih dulu</td></tr>
+      <tr><td style="width:20mm">SN 15.10</td><td>mengumpulkan tulang-tulang satu orang dari satu masa dunia (kappa) tanpa ada yang hilang</td>
+          <td>tumpukannya sebesar Gunung Vepulla</td></tr>
+    </tbody>
+  </table>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Satu gunung, empat nama</b> <span class="ins">(SN 15.20 · diringkas)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(4, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Pācīnavamsa</span>Penduduknya hidup 40.000 tahun dan mendaki gunung dalam 4 hari. Masa Buddha Kakusandha<span class="rf">(§2)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">Vankaka</span>Umur 30.000 tahun; mendaki dalam 3 hari. Masa Buddha Konāgamana<span class="rf">(§3)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Supassa</span>Umur 20.000 tahun; mendaki dalam 2 hari. Masa Buddha Kassapa<span class="rf">(§4)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">Vepulla</span>Orang Magadha hidup sekitar seratus tahun dan mendaki sebentar saja. Masa Buddha Sakyamuni<span class="rf">(§5)</span></div>
+    </div>
+    <p class="catat">Untuk tiga nama pertama Buddha menutup dengan kalimat yang sama: nama gunung itu telah lenyap, orang-orangnya
+      telah meninggal, dan Buddha pada masa itu telah parinibbāna. Untuk nama Vepulla Beliau berkata, "Suatu saat nama ini pun akan
+      lenyap, … dan Aku pun akan parinibbāna." "Begitu tidak kekalnya segala yang terbentuk."</p>
+  </div>
+  <div class="run">MBS 6 · PAB Kelas 8 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 6 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Tiga puluh bhikkhu dari Pāvā <span class="lbl2">(SN 15.13 · diringkas)</span></h4>
+  <p>Suatu hari tiga puluh bhikkhu dari Pāvā datang menemui Buddha di Hutan Bambu, Rājagaha. Mereka berlatih dengan sangat
+  keras: tinggal di hutan, hanya makan dari dana makanan, memakai jubah dari kain buangan, dan hanya memiliki tiga jubah. Namun,
+  batin mereka masih terikat belenggu. Buddha bertanya, "Para bhikkhu, mana yang lebih banyak: darah yang telah tertumpah dari
+  tubuh kalian selama mengembara dalam samsāra, atau air di empat samudra?" Mereka menjawab, "Darah itu lebih banyak."</p>
+  <p>Buddha membenarkan, lalu menyebut berbagai kehidupan lampau yang berakhir dengan kekerasan: sebagai sapi, kerbau, domba,
+  kambing, rusa, ayam, babi, dan juga sebagai perampok yang tertangkap dan dihukum. Mendengar uraian itu, batin ketiga puluh
+  bhikkhu itu terbebas dari kekotoran batin di tempat duduk mereka saat itu juga.</p>
+  <h4>Mengapa gunung berganti nama? <span class="lbl2">(SN 15.20 · dijelaskan)</span></h4>
+  <p>Saat tinggal di Puncak Burung Nasar, Buddha berbicara tentang Gunung Vepulla di dekat Rājagaha. Gunung itu, kata Buddha,
+  sudah dikenal dengan empat nama. Pada masa tiga Buddha sebelumnya, orang-orang hidup jauh lebih lama dan memerlukan berhari-hari
+  untuk mendakinya. Kini nama-nama lama itu sudah lenyap. Dengan satu gunung saja, Buddha menunjukkan betapa panjang dan
+  berubah-ubahnya perjalanan samsāra.</p>
+  <h4>Bukit Vipula di Rajgir masa kini <span class="lbl2">(geografi dan sejarah · lapis 3)</span></h4>
+  <p>Kota Rājagaha kini bernama Rajgir, di negara bagian Bihar, India. Kota itu dikelilingi lima bukit. Gunung Vepulla dalam
+  sutta umumnya disamakan dengan Bukit Vipula (Vipulachal), salah satu dari lima bukit itu. Kini di puncak-puncak bukit Rajgir
+  berdiri kuil-kuil umat Jain; jumlahnya berbeda menurut sumber. Bagi umat Jain, Rajgir juga tempat suci. Di bukit lain, Puncak
+  Burung Nasar (Gijjhakūta), umat Buddha dari berbagai negara masih berziarah.</p>
+  <h4>Setumpuk tulang sebesar gunung <span class="lbl2">(SN 15.10 · syair, terjemahan bebas)</span></h4>
+  <p>Saat tinggal di Puncak Burung Nasar pula, Buddha memakai Gunung Vepulla sebagai ukuran. Dalam syairnya Beliau berkata:
+  "Seandainya tulang-tulang satu orang selama satu kappa dikumpulkan, tumpukannya akan setinggi gunung." Gunung itu disebut
+  lebih tinggi daripada Puncak Burung Nasar, di jajaran pegunungan Magadha. Para pendengar dapat melihat sendiri gunung yang
+  dijadikan perumpamaan itu, sehingga gambaran yang sulit dibayangkan menjadi dekat dan nyata.</p>
+  </div>
+  <div class="duo r"><div>
+  <p class="q" style="margin:0 0 .6mm"><b>Para bhikkhu dari Pāvā</b> <span class="ins">(SN 15.13 · diringkas)</span></p>
+  <table class="tb12">
+    <tbody>
+      <tr><td style="width:30mm">Latihan mereka</td><td>tinggal di hutan, makan dari dana makanan, jubah kain buangan, tiga jubah</td></tr>
+      <tr><td style="width:30mm">Kekurangannya</td><td>batin masih terikat belenggu</td></tr>
+      <tr><td style="width:30mm">Pertanyaan Buddha</td><td>darah yang tertumpah selama samsāra, atau air empat samudra?</td></tr>
+      <tr><td style="width:30mm">Hasilnya</td><td>ketiga puluhnya terbebas saat itu juga</td></tr>
+    </tbody>
+  </table></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Kappa</dt><dd>masa dunia; jangka waktu yang sangat panjang</dd><dt>Anamatagga</dt><dd>"tanpa awal yang dapat diketahui"; judul SN 15</dd><dt>Samyojana</dt><dd>belenggu batin yang mengikat makhluk pada samsāra</dd><dt>Vepulla</dt><dd>gunung di dekat Rājagaha; umumnya disamakan dengan Bukit Vipula</dd><dt>Gijjhakūta</dt><dd>Puncak Burung Nasar di Rājagaha, tempat Buddha sering tinggal</dd><dt>Pāvā</dt><dd>kota di negeri Malla, asal tiga puluh bhikkhu (SN 15.13)</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h2m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h3m1 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h3m2 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m3 0h1m4 0h3m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m1 0h1m1 0h3m1 0h2m-23 1h1m1 0h4m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-30 1h2m5 0h1m1 0h2m5 0h6m4 0h4m-31 1h7m1 0h1m1 0h5m1 0h2m1 0h1m1 0h3m1 0h1m1 0h5m-32 1h3m1 0h1m4 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m-33 1h3m1 0h3m3 0h3m2 0h4m1 0h1m2 0h4m-27 1h2m5 0h2m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m5 0h1m-31 1h1m1 0h1m2 0h3m2 0h1m4 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h1m-30 1h1m2 0h1m6 0h1m1 0h6m2 0h1m4 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h8m2 0h1m4 0h1m1 0h2m1 0h5m-30 1h2m1 0h2m3 0h2m2 0h1m1 0h1m4 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-33 1h4m1 0h2m3 0h1m2 0h3m1 0h1m1 0h1m3 0h5m1 0h4m-32 1h1m2 0h1m2 0h1m1 0h1m2 0h9m1 0h1m5 0h5m-32 1h4m1 0h2m2 0h1m3 0h3m1 0h2m4 0h2m1 0h1m1 0h1m-30 1h1m1 0h1m4 0h1m1 0h1m4 0h6m1 0h3m4 0h2m-30 1h1m1 0h2m1 0h3m1 0h2m5 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h2m-33 1h1m6 0h1m2 0h1m1 0h2m1 0h1m2 0h2m2 0h11m-33 1h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h5m2 0h1m-24 1h2m5 0h1m1 0h2m3 0h3m3 0h1m1 0h1m-31 1h7m2 0h3m1 0h1m4 0h2m3 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h1m1 0h1m5 0h3m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m1 0h2m3 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h4m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m4 0h2m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m-33 1h1m5 0h1m1 0h2m2 0h2m3 0h4m6 0h2m1 0h3m-33 1h7m2 0h2m2 0h4m2 0h2m2 0h2m1 0h4"/></svg><div><b>SN 15.13</b><br>Tiga puluh bhikkhu · bahasa Indonesia<br><span class="u">suttacentral.net/sn15.13/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h3m4 0h1m1 0h5m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h3m1 0h4m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h9m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h3m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h3m8 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h2m1 0h1m2 0h3m-23 1h7m5 0h1m1 0h3m4 0h3m2 0h2m3 0h1m-25 1h1m1 0h7m1 0h2m3 0h1m2 0h2m1 0h4m-33 1h2m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h2m-32 1h3m1 0h1m4 0h1m1 0h1m1 0h4m3 0h2m4 0h1m1 0h5m-32 1h1m2 0h7m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m3 0h2m1 0h2m-33 1h2m3 0h1m3 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h5m2 0h3m-33 1h3m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m2 0h3m1 0h6m1 0h1m-32 1h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h2m2 0h2m1 0h3m-30 1h3m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m3 0h1m2 0h9m2 0h3m1 0h1m1 0h3m1 0h2m1 0h1m-33 1h2m1 0h1m1 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m-30 1h3m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m4 0h4m-29 1h5m3 0h1m4 0h2m1 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-32 1h3m1 0h2m1 0h1m3 0h2m2 0h1m1 0h4m2 0h1m2 0h2m1 0h1m2 0h1m-33 1h1m1 0h1m3 0h2m1 0h4m1 0h5m3 0h1m8 0h1m-32 1h1m3 0h2m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m2 0h3m3 0h3m-33 1h1m2 0h2m1 0h2m4 0h2m2 0h1m5 0h8m2 0h1m-25 1h1m5 0h1m3 0h7m3 0h1m1 0h3m-33 1h7m1 0h4m1 0h2m1 0h3m3 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m2 0h1m2 0h5m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h6m1 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h2m5 0h8m1 0h2m-31 1h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h2m2 0h1m3 0h2m1 0h1m1 0h1m-31 1h7m2 0h1m4 0h2m4 0h1m1 0h6m1 0h1m1 0h1"/></svg><div><b>SN 15.20</b><br>Gunung Vepulla · bahasa Indonesia<br><span class="u">suttacentral.net/sn15.20/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h4m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h1m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m2 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h2m2 0h4m4 0h1m2 0h1m1 0h2m-29 1h1m6 0h1m3 0h2m4 0h3m1 0h4m3 0h1m-29 1h1m1 0h8m3 0h1m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h2m3 0h1m4 0h2m1 0h2m3 0h6m4 0h1m-29 1h4m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m3 0h1m1 0h2m-25 1h1m1 0h2m2 0h1m1 0h1m3 0h6m2 0h1m3 0h3m-29 1h2m3 0h4m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m3 0h3m-28 1h1m1 0h2m2 0h3m4 0h2m6 0h3m2 0h1m-26 1h1m1 0h4m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-27 1h1m1 0h2m3 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h5m3 0h1m2 0h1m1 0h3m5 0h2m1 0h1m-25 1h4m1 0h1m2 0h1m3 0h4m1 0h3m4 0h1m-26 1h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h4m1 0h8m-19 1h1m2 0h1m7 0h2m3 0h5m-29 1h7m1 0h5m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h7m1 0h1m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m3 0h3m2 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h3m1 0h4m3 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>SN 15.3</b><br>Air mata · bahasa Indonesia<br><span class="u">suttacentral.net/sn15.3/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Samyutta Nikāya 15.1, 15.2, 15.3 (Assu Sutta), 15.5, 15.10, 15.13 (Timsamatta Sutta), dan 15.20 (Vepullapabbata Sutta); Majjhima Nikāya 4 (Bhayabherava Sutta); geografi: perbukitan Rajgir.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Seorang bhikkhu bertanya, berapa lama satu kappa (masa dunia)? Buddha memberi perumpamaan: ada gunung batu padat,
@@ -245,8 +385,12 @@
     Gunung itu akan habis lebih cepat daripada berakhirnya satu kappa. Begitu panjangnya perjalanan samsāra!
     <span class="ref">(SN 15.5)</span>
   </div>
+  <div class="run">MBS 6 · PAB Kelas 8 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 6 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Punabbhava</div>
@@ -268,12 +412,7 @@
   <p class="q b2q"><span class="n">4.</span> Pada jaga kedua, Buddha melihat makhluk terlahir kembali sesuai <span class="blank"></span>nya.</p>
   <p class="q b2q"><span class="n">5.</span> Kisah malam Pencerahan Buddha terdapat dalam Majjhima Nikāya <span class="blank s"></span>.</p>
 
-  <div class="run">MBS 6 · PAB Kelas 8 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 6 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Nenek Candra baru saja meninggal dunia.
     <sup>(2)</sup> Candra menangis dan bertanya kepada ibunya, "Apakah aku tak akan bertemu Nenek lagi?"
@@ -286,8 +425,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Karena ada kelahiran kembali, kita tidak perlu bersungguh-sungguh dalam hidup ini."</i> Setujukah kamu? Beri alasan! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 6 · PAB Kelas 8 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 6 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -327,8 +470,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 6 · PAB Kelas 8 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 6 · PAB Kelas 8 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 7 · HALAMAN 1 ============================== -->

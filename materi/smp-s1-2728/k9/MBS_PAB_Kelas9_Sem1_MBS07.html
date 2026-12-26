@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MBS 7 · Sīla sebagai Pelindung · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
+<title>MBS 7 · Bijak Bermedia Sosial · PAB Kelas 9</title><script>if (location.hash === '#pdf') document.documentElement.classList.add('pdf');</script>
 <style>
   /* ===== CETAK: A4, hitam-putih, margin jilid (warisan Sem 1) =====
      Ganjil: kiri 15,6 mm (jilid) · kanan 10,4 mm | Genap: kiri 10,4 mm · kanan 15,6 mm (jilid)
@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -202,126 +273,207 @@
 </style>
 </head>
 <body class="k9">
-<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 7 · Sīla sebagai Pelindung · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS07.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs7">
+<nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/9/smp-s1-2728">← Kembali</a><span class="ttl">MBS 7 · Bijak Bermedia Sosial · PAB Kelas 9</span><a class="pdf" href="MBS_PAB_Kelas9_Sem1_MBS07.pdf" download>Unduh PDF</a></nav>
+<div class="page odd hal4" id="mbs7" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
-      <div class="t2">Sīla sebagai Pelindung</div>
-      <div class="t3">Panduan Pergaulan Remaja yang Sehat</div>
-      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 7</span><span>Topik 9.2.3</span><span>Elemen Etika · CP 4.3f</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="t2">Bijak Bermedia Sosial</div>
+      <div class="t3">Saring sebelum Mengunggah</div>
+      <div class="meta"><span>Kelas 9 · Semester 1</span><span>Pertemuan 7</span><span>Topik 9.2.2</span><span>Elemen Etika · CP 4.3f</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>7</b></div>
   </div>
   <div class="tp">
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
-    <ol><li>menjelaskan makna Pañcasīla dalam pergaulan remaja, baik langsung maupun digital;</li><li>menentukan sikap yang tepat ketika sīla diuji tekanan teman;</li><li>menyiapkan strategi menolak ajakan yang melanggar sīla.</li></ol>
+    <ol><li>menjelaskan hubungan perbuatan di media sosial dengan kamma;</li><li>menerapkan lima ciri ucapan yang baik sebelum mengunggah dan berkomentar;</li><li>menilai informasi di media sosial dengan kritis dan jujur.</li></ol>
   </div>
 
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Berapa kali sehari kamu mengetik, mengunggah, menyukai, atau meneruskan sesuatu? Seberapa sering kamu berpikir dulu?</li><li>Rāhula diajari bercermin sebelum berbuat. "Cermin" apa yang bisa kamu pakai sebelum menekan tombol kirim?</li><li>Apakah kata-kata yang benar selalu pantas diucapkan saat itu juga? Kapan sebaiknya ditunda?</li></ol></div>
+
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
-  <p>Sīla bukan daftar larangan yang menakutkan, tetapi latihan yang melindungi diri sendiri dan orang lain, seperti helm saat
-  naik motor. Berikut makna Pañcasīla bagi pergaulan remaja, baik langsung maupun digital.</p>
+  <p>Mengetik, mengunggah, menyukai, dan meneruskan juga perbuatan. Dunia maya tetap dunia nyata bagi perasaan orang lain.
+  Dhamma memberi kita saringan sederhana agar jari kita tidak lebih cepat daripada batin kita.</p>
   <table class="mat">
     <thead><tr><th>No</th><th>Hal</th><th>Penjelasan</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Sīla ke-1 dan ke-2</td>
-          <td>Tidak menyakiti: tidak tawuran, tidak menyiksa hewan. Tidak mengambil yang tidak diberikan: tidak menyalin tugas tanpa
-          izin, tidak membajak akun.</td></tr>
-      <tr><td>2</td><td>Sīla ke-3</td>
-          <td>Menghormati diri dan orang lain dalam hubungan: tidak melecehkan, tidak menyebarkan foto atau video pribadi, tidak
-          mempermainkan perasaan.</td></tr>
-      <tr><td>3</td><td>Sīla ke-4 dan ke-5</td>
-          <td>Tidak menyebar hoaks atau gosip. Menolak minuman keras, rokok, dan narkoba. Minuman memabukkan membawa enam bahaya:
-          harta habis, pertengkaran, penyakit, nama buruk, hilang rasa malu, dan kebijaksanaan melemah (DN 31).</td></tr>
-      <tr><td>4</td><td>Lima pemberian besar</td>
-          <td>Dengan menjaga lima sīla, seseorang memberi rasa aman kepada makhluk yang tak terhitung jumlahnya (AN 8.39).</td></tr>
-      <tr><td>5</td><td>Strategi saat diuji</td>
-          <td>① <b>Jeda</b>: tarik napas, "Sesuaikah ini dengan sīla-ku?" · ② <b>Kalimat menolak</b>: "Aku tidak nyaman dengan ini." ·
-          ③ <b>Ingat kamma</b>: setiap pilihan ada akibatnya.</td></tr>
+      <tr><td>1</td><td>Saring sebelum mengunggah</td>
+          <td>Benarkah? Bermanfaatkah? Tepat waktukah? Lembutkah? Disertai cinta kasihkah? (AN 5.198)</td></tr>
+      <tr><td>2</td><td>Niat adalah kamma</td>
+          <td><span class="pali">"Niat itulah yang Kusebut kamma."</span> (AN 6.63) Unggahan yang lahir dari niat menyakiti adalah perbuatan buruk.</td></tr>
+      <tr><td>3</td><td>Uji sebelum percaya</td>
+          <td>Jangan percaya hanya karena viral atau banyak yang membagikan. Cek sumbernya, lalu nilai akibatnya (AN 3.65).</td></tr>
+      <tr><td>4</td><td>Jangan sibuk menghakimi</td>
+          <td><span class="pali">"Kesalahan orang lain mudah dilihat, kesalahan sendiri sulit dilihat."</span> (Dhp 252)</td></tr>
+      <tr><td>5</td><td>Potongan terbaik</td>
+          <td>Unggahan biasanya hanya potongan terbaik hidup seseorang, bukan gambaran utuh. Atur waktu layar agar seimbang.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 8.39 dan 2.9; Dīgha Nikāya 31 (Sigālovāda Sutta).</p>
-  <div class="fakta">
-    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
-    Buddha bersabda: ada dua hal terang yang melindungi dunia, yaitu <i>hiri</i> (malu berbuat salah) dan <i>ottappa</i>
-    (takut akan akibatnya). Jika keduanya tidak ada, orang tidak lagi menghormati ibu, bibi, atau istri gurunya, dan dunia
-    menjadi kacau.
-    <span class="ref">(AN 2.9)</span>
+  
+  <div class="fig">
+    <style>
+      .cermin { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; margin-top: .8mm; }
+      .cermin > div { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .8mm 1.6mm 1mm;
+                      font-size: 8.3pt; line-height: 1.27; }
+      .cermin b { display: block; color: var(--navy, #000); font-size: 8.8pt; }
+      .cermin .t { display: block; margin-top: .5mm; }
+      .tanya7 { margin-top: 1mm; border: 1.6pt solid var(--navy, #000); background: #FDF3D6; padding: .7mm 1.6mm; font-size: 8.3pt;
+                -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    </style>
+    <p class="q" style="margin:1.6mm 0 0"><b>Empat ciri ucapan yang terucap dengan baik</b>
+      <span class="ins">(Snp 3.3 · Subhāsita Sutta · lapis 1)</span></p>
+    <div class="tanya7">"Para bhikkhu, ucapan yang memiliki empat ciri ini terucap dengan baik, bukan dengan buruk; tidak tercela dan
+      tidak dicela para bijak."</div>
+    <div class="cermin">
+      <div><b>① Kata yang baik</b><span class="t">mengucapkan kata yang baik, bukan kata yang buruk</span></div>
+      <div><b>② Sesuai Dhamma</b><span class="t">mengucapkan yang sesuai Dhamma, bukan yang bertentangan dengan Dhamma</span></div>
+      <div><b>③ Menyenangkan</b><span class="t">mengucapkan yang menyenangkan, bukan yang tidak menyenangkan</span></div>
+      <div><b>④ Benar</b><span class="t">mengucapkan yang benar, bukan yang dusta</span></div>
+    </div>
   </div>
-
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
-  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
-  <div class="match">
-    <div class="row"><span class="bx"></span>1. Hiri</div>
-    <div class="row">A. Menghindari zat yang melemahkan kesadaran</div>
-    <div class="row"><span class="bx"></span>2. Ottappa</div>
-    <div class="row">B. Lima latihan moral</div>
-    <div class="row"><span class="bx"></span>3. Pañcasīla</div>
-    <div class="row">C. Rasa malu berbuat salah</div>
-    <div class="row"><span class="bx"></span>4. Lima pemberian besar</div>
-    <div class="row">D. Rasa takut akan akibat perbuatan salah</div>
-    <div class="row"><span class="bx"></span>5. Sīla ke-5</div>
-    <div class="row">E. Sebutan lima sīla dalam AN 8.39</div>
-  </div>
-
-  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
-  <p class="q b2q"><span class="n">1.</span> Rasa malu yang sehat untuk berbuat salah disebut <span class="blank"></span>.</p>
-  <p class="q b2q"><span class="n">2.</span> Menurut AN 2.9, hiri dan ottappa <span class="blank"></span> dunia.</p>
-  <p class="q b2q"><span class="n">3.</span> Menurut AN 8.39, menjaga lima sīla berarti memberi rasa <span class="blank"></span> kepada banyak makhluk.</p>
-  <p class="q b2q"><span class="n">4.</span> Narkoba dan minuman keras dihindari dalam sīla ke-<span class="blank s"></span>.</p>
-  <p class="q b2q"><span class="n">5.</span> Langkah pertama saat sīla diuji adalah <span class="blank"></span>.</p>
-
-  <div class="run">MBS 7 · PAB Kelas 9 · Semester 1 · hal. 1/2</div>
+  <div class="mini"><b>Syair Vangīsa</b> <span class="ins">(Snp 3.3 bait 2–4 · terjemahan bebas)</span>
+    Sesudah Buddha selesai berbicara, Bhikkhu Vangīsa, seorang bhikkhu penyair, bangkit dan memuji Beliau dengan syair:
+    <i>"Ucapkanlah hanya kata-kata yang tidak menyiksa dirimu sendiri dan tidak melukai orang lain; itulah ucapan yang sungguh
+    baik. Ucapkanlah hanya kata-kata yang menyenangkan, yang disambut dengan gembira; kata yang menyenangkan ialah kata yang tidak
+    membawa keburukan bagi orang lain. Kebenaran adalah ucapan yang tak mati; inilah ajaran sejak dahulu kala."</i></div>
+  <div class="mini"><b>Kapak di dalam mulut</b> <span class="ins">(Snp 3.10 · Kokālika Sutta, diringkas; Dhp 232)</span>
+    Bhikkhu Kokālika datang kepada Buddha dan menuduh, "Bhante, Sāriputta dan Moggallāna berkeinginan jahat." Tiga kali Buddha
+    menjawab, "Jangan berkata begitu, Kokālika! Yakinlah kepada Sāriputta dan Moggallāna. Mereka bhikkhu yang baik." Kokālika tetap
+    pada tuduhannya, lalu pergi. Tak lama kemudian sekujur tubuhnya penuh bisul; ia meninggal karena penyakit itu dan terlahir di
+    alam neraka karena batinnya membenci kedua siswa utama itu. Buddha lalu bersabda: <i>"Setiap orang yang lahir, lahir dengan
+    kapak di dalam mulutnya. Dengan kapak itulah orang dungu memotong dirinya sendiri saat mengucapkan kata-kata buruk. Siapa memuji
+    orang yang patut dicela, atau mencela orang yang patut dipuji, memilih kekalahan dengan mulutnya sendiri; karena kekalahan itu
+    ia tidak menemukan kebahagiaan."</i> Dhammapada menasihati: <i>"Jagalah dirimu dari ucapan yang penuh amarah; kendalikan
+    ucapanmu. Tinggalkan perbuatan buruk lewat ucapan, berbuat baiklah lewat ucapan."</i></div>
+  <div class="run">MBS 7 · PAB Kelas 9 · Semester 1 · hal. 1/4</div>
 </div>
 
 <!-- ============================== MBS 7 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
-  <div class="story">
-    <sup>(1)</sup> Di sebuah pesta ulang tahun, beberapa teman Dhammika diam-diam membawa minuman keras.
-    <sup>(2)</sup> "Coba sedikit saja, biar seru! Jangan cupu," kata mereka sambil tertawa.
-    <sup>(3)</sup> Dhammika menarik napas dan berkata dalam hati, "Ini tidak sesuai sīla-ku."
-    <sup>(4)</sup> Ia menjawab tenang, "Aku tidak minum, tapi aku tetap mau ikut main gim kalian."
-    <sup>(5)</sup> Santi, teman lainnya, akhirnya ikut menolak dan duduk bersama Dhammika.
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Seperti pengantin baru <span class="lbl2">(AN 4.73 §9 · diringkas)</span></h4>
+  <p>Sesudah menjelaskan ciri orang baik dan orang tidak baik dalam berbicara (lihat kisi di bawah), Buddha memberi perumpamaan.
+  "Pada hari pertama tiba di rumah suaminya, seorang pengantin baru penuh rasa malu dan hormat kepada mertua, suami, bahkan para
+  pembantu. Namun lama-kelamaan, karena sudah biasa dan akrab, ia bisa saja berkata kepada mertua atau suaminya, 'Pergi sana! Tahu
+  apa kamu?' Begitu pula seorang bhikkhu: pada hari pertama ditahbiskan ia penuh rasa malu dan hormat kepada semua orang, tetapi
+  lama-kelamaan, karena sudah akrab, ia bisa berkata begitu kepada gurunya sendiri. Karena itu, berlatihlah: 'Kami akan hidup
+  dengan batin seperti pengantin baru.'" Rasa hormat yang dijaga terus membuat ucapan tetap terkendali, juga terhadap orang
+  yang sudah sangat akrab.</p>
+  <h4>Haruskah semua yang dilihat diceritakan? <span class="lbl2">(AN 4.183 · diringkas)</span></h4>
+  <p>Vassakāra, menteri kerajaan Magadha, berkata kepada Buddha, "Menurut pandanganku, tidak ada salahnya menceritakan apa yang
+  kulihat, kudengar, kupikirkan, dan kuketahui." Buddha menjawab, "Brahmana, Aku tidak mengatakan bahwa semua yang dilihat,
+  didengar, dipikirkan, dan diketahui harus diceritakan. Aku juga tidak mengatakan bahwa semuanya tidak boleh diceritakan. Bila
+  menceritakan sesuatu membuat hal-hal buruk bertambah dan hal-hal baik berkurang, jangan ceritakan. Bila menceritakannya
+  membuat hal-hal buruk berkurang dan hal-hal baik bertambah, ceritakanlah."</p>
+  <h4>Ucapan yang baik dan kesalahan yang disembunyikan <span class="lbl2">(AN 5.198; Dhp 252 · terjemahan bebas)</span></h4>
+  <p>"Para bhikkhu, ucapan yang memiliki lima ciri ini terucap dengan baik, tidak tercela, dan tidak dicela para bijak: diucapkan
+  pada waktu yang tepat, benar, lembut, bermanfaat, dan dengan cinta kasih." <i>"Kesalahan orang lain mudah dilihat, kesalahan
+  sendiri sulit dilihat. Kesalahan orang lain ditampi tinggi-tinggi seperti sekam, sedangkan kesalahan sendiri disembunyikan,
+  seperti penjudi curang menyembunyikan kartu buruknya."</i></p>
   </div>
-  <p class="q"><span class="n">1.</span> Strategi "jeda" tampak pada kalimat (<span class="blank xs"></span>), "kalimat menolak" pada kalimat (<span class="blank xs"></span>), dan dampak baiknya bagi orang lain pada kalimat (<span class="blank xs"></span>). <span class="pt">(6)</span></p>
-  <p class="q"><span class="n">2.</span> Perisai batin apa yang bekerja dalam diri Dhammika? Jelaskan dengan hiri dan ottappa! <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
-  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Sedikit saja tidak apa-apa, toh hanya sekali."</i> Bagaimana tanggapanmu menurut DN 31? <span class="pt">(12)</span></p>
-  <div class="line"></div><div class="line"></div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <p class="q" style="margin:0 0 .6mm"><b>Orang baik dan orang tidak baik saat berbicara</b> <span class="ins">(AN 4.73 §1–8 · lapis 1 · disusun ulang menjadi kisi)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:34mm">Bila membicarakan …</th><th>Orang yang tidak baik (<i>asappurisa</i>)</th><th>Orang yang baik (<i>sappurisa</i>)</th></tr></thead>
+    <tbody>
+      <tr><td style="width:34mm">keburukan orang lain</td><td>menyebarkannya walau tidak ditanya; bila ditanya, menceritakan selengkap-lengkapnya</td>
+          <td>tidak membukanya walau ditanya; bila terpaksa, menyampaikannya seperlunya</td></tr>
+      <tr><td style="width:34mm">kebaikan orang lain</td><td>tidak menyebutnya walau ditanya; bila terpaksa, hanya sedikit</td>
+          <td>menyebutnya walau tidak ditanya; bila ditanya, selengkapnya</td></tr>
+      <tr><td style="width:34mm">keburukan diri sendiri</td><td>tidak mengakuinya walau ditanya; bila terpaksa, hanya sedikit</td>
+          <td>mengakuinya walau tidak ditanya; bila ditanya, selengkapnya</td></tr>
+      <tr><td style="width:34mm">kebaikan diri sendiri</td><td>memamerkannya walau tidak ditanya, selengkap-lengkapnya</td>
+          <td>tidak memamerkannya walau ditanya; bila terpaksa, seperlunya</td></tr>
+    </tbody>
+  </table>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Vācā</dt><dd>ucapan; kata-kata yang disampaikan kepada orang lain</dd><dt>Subhāsita</dt><dd>terucap dengan baik; ucapan yang tidak tercela (Snp 3.3)</dd><dt>Vangīsa</dt><dd>bhikkhu penyair; dipuji Buddha karena kefasihannya menggubah syair</dd><dt>Atthasamhita</dt><dd>bermanfaat; salah satu ciri ucapan yang baik (AN 5.198)</dd><dt>Sappurisa</dt><dd>orang baik; orang sejati (AN 4.73)</dd><dt>Navavadhū</dt><dd>pengantin baru; lambang rasa malu dan hormat yang terjaga (AN 4.73)</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m1 0h1m1 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h5m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h2m1 0h4m2 0h3m1 0h2m2 0h3m-28 1h2m1 0h1m3 0h1m6 0h7m2 0h2m1 0h2m-27 1h1m1 0h6m4 0h3m1 0h1m3 0h1m2 0h1m-25 1h1m4 0h1m1 0h1m2 0h3m1 0h1m1 0h1m3 0h2m1 0h3m-26 1h5m1 0h4m1 0h2m2 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m3 0h1m5 0h2m3 0h2m2 0h2m1 0h3m2 0h2m-28 1h1m3 0h3m1 0h2m4 0h4m1 0h2m2 0h3m-25 1h3m3 0h1m7 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-28 1h1m1 0h5m3 0h1m1 0h2m2 0h1m5 0h1m1 0h2m-27 1h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h7m1 0h3m1 0h3m-29 1h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h1m2 0h1m9 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m2 0h1m1 0h4m1 0h1m1 0h3m2 0h1m2 0h5m1 0h3m-21 1h1m1 0h1m3 0h3m2 0h2m3 0h2m-26 1h7m8 0h2m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h3m2 0h2m2 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h7m-28 1h1m5 0h1m4 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h5m1 0h1m2 0h3m1 0h2m1 0h3"/></svg><div><b>Snp 3.3</b><br>Subhāsita Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/snp3.3/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m4 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h7m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m5 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h3m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h2m2 0h3m-27 1h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h7m2 0h2m1 0h2m-28 1h2m1 0h2m1 0h1m4 0h1m1 0h3m1 0h1m3 0h1m2 0h1m-25 1h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h1m3 0h2m1 0h3m-26 1h2m1 0h1m2 0h7m2 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h3m1 0h3m2 0h2m-29 1h7m1 0h2m1 0h2m2 0h2m1 0h1m1 0h2m2 0h3m-26 1h2m1 0h2m3 0h1m1 0h2m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-27 1h1m3 0h3m1 0h1m1 0h3m2 0h1m5 0h1m1 0h2m-27 1h2m3 0h1m1 0h1m1 0h1m1 0h1m2 0h7m1 0h3m1 0h3m-29 1h4m2 0h2m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m2 0h5m2 0h3m2 0h2m1 0h5m1 0h3m-21 1h1m3 0h1m1 0h3m2 0h2m3 0h2m-26 1h7m2 0h2m4 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h4m1 0h2m2 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h3m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m5 0h2m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h7m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h2m4 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h2m2 0h8m1 0h2m1 0h3"/></svg><div><b>AN 4.73</b><br>Sappurisa Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.73/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m1 0h1m2 0h3m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h3m3 0h2m8 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h10m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m6 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m4 0h3m3 0h1m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m3 0h1m4 0h1m3 0h2m-23 1h1m4 0h3m2 0h1m1 0h1m2 0h2m4 0h4m5 0h2m-31 1h2m7 0h3m4 0h6m4 0h3m-31 1h2m1 0h7m2 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-32 1h4m5 0h3m1 0h1m2 0h1m3 0h1m4 0h1m1 0h6m-33 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h6m1 0h1m2 0h4m-27 1h1m1 0h2m1 0h1m1 0h2m4 0h1m1 0h3m5 0h4m3 0h3m-33 1h2m1 0h4m6 0h1m3 0h1m2 0h3m1 0h3m2 0h3m-32 1h1m1 0h1m5 0h1m1 0h1m2 0h2m1 0h2m2 0h1m4 0h1m2 0h3m1 0h1m-32 1h1m1 0h1m2 0h2m1 0h4m1 0h2m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m1 0h3m2 0h5m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m2 0h2m1 0h1m-31 1h5m2 0h1m4 0h2m3 0h1m3 0h3m1 0h1m1 0h4m-31 1h1m2 0h1m2 0h3m1 0h2m1 0h3m4 0h1m5 0h3m-30 1h3m1 0h2m5 0h2m1 0h2m5 0h1m1 0h1m3 0h2m1 0h1m-32 1h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m4 0h2m-30 1h1m2 0h1m2 0h6m2 0h1m1 0h3m3 0h1m4 0h2m2 0h1m-32 1h1m3 0h2m1 0h1m3 0h1m1 0h1m1 0h5m4 0h5m1 0h3m-33 1h4m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h5m2 0h1m-24 1h2m3 0h3m1 0h4m1 0h3m3 0h1m1 0h3m-33 1h7m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h1m2 0h1m1 0h1m2 0h4m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m2 0h1m3 0h3m1 0h1m1 0h2m2 0h3m1 0h4m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m4 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h3m6 0h4m1 0h1m-31 1h7m2 0h1m4 0h1m5 0h1m1 0h6m3 0h1"/></svg><div><b>AN 5.198</b><br>Vācā Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an5.198/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 5.198, 6.63, dan 3.65; Dhammapada 252; Majjhima Nikāya 61 (Ambalatthikārāhulovāda Sutta); Anguttara Nikāya 4.73 (Sappurisa Sutta) dan 4.183; Sutta Nipāta 3.3 (Subhāsita Sutta) dan 3.10 (Kokālika Sutta); Dhammapada 232.</p></div>
+  <div class="fakta">
+    <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
+    Buddha bertanya kepada Rāhula, "Untuk apa cermin?" "Untuk bercermin, Bhante." "Demikian pula, Rāhula, renungkanlah
+    berulang-ulang setiap perbuatan badan, ucapan, dan pikiran sebelum, saat, dan sesudah melakukannya." Sebelum mengunggah,
+    bercerminlah dulu.
+    <span class="ref">(MN 61)</span>
+  </div>
+  <div class="run">MBS 7 · PAB Kelas 9 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 7 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+  <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
+  <div class="match">
+    <div class="row"><span class="bx"></span>1. Jejak digital</div>
+    <div class="row">A. Ajaran untuk menguji sebelum percaya</div>
+    <div class="row"><span class="bx"></span>2. Hoaks</div>
+    <div class="row">B. Niat, inti dari kamma</div>
+    <div class="row"><span class="bx"></span>3. Perundungan siber</div>
+    <div class="row">C. Kabar bohong yang disebarkan</div>
+    <div class="row"><span class="bx"></span>4. Kālāma Sutta</div>
+    <div class="row">D. Rekam unggahan yang sulit dihapus</div>
+    <div class="row"><span class="bx"></span>5. Cetanā</div>
+    <div class="row">E. Menyakiti orang lain lewat dunia maya</div>
+  </div>
+
+  <p class="q" style="margin-top:2mm"><b>B2. Lengkapi!</b> <span class="pt">(5 × 2 = 10)</span></p>
+  <p class="q b2q"><span class="n">1.</span> Lima saringan ucapan: benar, bermanfaat, tepat waktu, lembut, dan <span class="blank l"></span>.</p>
+  <p class="q b2q"><span class="n">2.</span> Menurut AN 6.63, <span class="blank"></span> itulah yang disebut kamma.</p>
+  <p class="q b2q"><span class="n">3.</span> Kālāma Sutta mengajak kita <span class="blank"></span> sebelum percaya.</p>
+  <p class="q b2q"><span class="n">4.</span> Menurut Dhp 252, kesalahan orang lain mudah dilihat, kesalahan <span class="blank"></span> sulit dilihat.</p>
+  <p class="q b2q"><span class="n">5.</span> Dalam MN 61, Buddha memakai perumpamaan <span class="blank"></span>.</p>
+
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="story">
+    <sup>(1)</sup> Video seorang siswa yang memarahi penjual viral di grup kelas.
+    <sup>(2)</sup> Kolom komentar penuh makian, dan Dipa hampir menulis, "Dasar tidak tahu diri!"
+    <sup>(3)</sup> Ia berhenti, menarik napas, lalu menghapus ketikannya.
+    <sup>(4)</sup> Ia mencari video lengkapnya: ternyata penjual itu lebih dulu merusak sepeda siswa itu, dan keduanya sudah berdamai.
+    <sup>(5)</sup> Dipa menulis di grup, "Cek dulu video lengkapnya, yuk."
+  </div>
+  <p class="q"><span class="n">1.</span> Dipa menahan diri pada kalimat (<span class="blank xs"></span>) dan memeriksa fakta pada kalimat (<span class="blank xs"></span>). Komentar yang hampir ia tulis tidak <span class="blank"></span>. <span class="pt">(6)</span></p>
+  <p class="q"><span class="n">2.</span> Apa yang mungkin terjadi jika Dipa langsung mengirim komentarnya? Hubungkan dengan AN 6.63! <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Komentar di media sosial bukan kamma karena hanya tulisan."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
+  <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 7 · PAB Kelas 9 · Semester 1 · hal. 3/4</div>
+</div>
+
+<!-- ============================== MBS 7 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">"Melanggar sīla di dunia maya tidak apa-apa karena bukan dunia nyata."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">2</td><td>"Diam saat teman menyebar hoaks bisa dianggap ikut menyetujui."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
-      <tr><td class="no">3</td><td>"Menjaga sīla pasti membuat kita kehilangan semua teman."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">"Sebelum mengunggah, tanyakan dulu: benar dan bermanfaatkah?"</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">2</td><td>"Menekan tombol bagikan tanpa membaca tidak berhubungan dengan kamma."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
+      <tr><td class="no">3</td><td>"Unggahan seseorang menggambarkan seluruh hidupnya."</td><td class="ck"><span></span></td><td class="ck"><span></span></td><td class="ans sm"></td></tr>
     </tbody>
   </table>
 
   <p class="q" style="margin-top:2mm"><b>D2. Bandingkan!</b> <span class="pt">(10)</span></p>
   <div class="vs">
-    <div><b>Kusala</b> tidak pernah merokok, tetapi sering menyalin tugas teman tanpa izin.</div>
-    <div><b>Vijaya</b> jujur dalam tugas, tetapi pernah mencoba rokok elektrik karena ditantang.</div>
+    <div><b>Vimala</b> tak pernah menyebar hoaks, tetapi sering menyindir teman lewat status.</div>
+    <div><b>Sumana</b> tak pernah menyindir, tetapi suka meneruskan berita tanpa mengeceknya.</div>
   </div>
-  <p class="q">Siapa yang <b>lebih</b> menjaga sīla? Apa saran untuk <b>masing-masing</b>?</p>
+  <p class="q">Siapa yang <b>lebih</b> bijak bermedia sosial? Apa saran untuk <b>masing-masing</b>?</p>
   <div class="line"></div><div class="line"></div>
 
-  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis jawaban yang tegas tetapi santun, dan sīla yang kamu jaga.</span> <span class="pt">(3 × 5 = 15)</span></p>
+  <p class="q" style="margin-top:2mm"><b>D3. Terapkan!</b> <span class="ins">Tulis tindakan nyatamu dan ajaran yang kamu pakai.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
-    <thead><tr><th>No</th><th>Situasi</th><th>Jawabanmu</th><th>Sīla ke-</th></tr></thead>
+    <thead><tr><th>No</th><th>Situasi</th><th>Tindakan nyatamu</th><th>Ajaran</th></tr></thead>
     <tbody>
-      <tr><td class="no">1</td><td style="width:72mm">"Kirim saja jawaban ulanganmu ke grup, nanti kami traktir."</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">2</td><td>"Ayo sebarkan video aib kakak kelas itu, biar viral!"</td><td class="ans sm"></td><td class="sf"></td></tr>
-      <tr><td class="no">3</td><td>"Coba rokok ini, semua anak keren merokok."</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">1</td><td style="width:72mm">Ada pesan berantai tentang bencana yang belum jelas sumbernya.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">2</td><td>Foto lucu temanmu yang sedang tidur beredar di grup kelas.</td><td class="ans sm"></td><td class="sf"></td></tr>
+      <tr><td class="no">3</td><td>Kamu merasa iri melihat unggahan liburan teman-temanmu.</td><td class="ans sm"></td><td class="sf"></td></tr>
     </tbody>
   </table>
 
   <div class="sec"><span class="tag">E</span><span class="name">Refleksi</span><span class="skill">Dibahas lisan bersama guru · tanpa skor</span></div>
   <div class="lisan">
-    <ol><li>Sīla mana yang paling berat kamu jaga saat ini? Apa strategimu?</li><li>Kapan hiri dan ottappa pernah menolongmu? Ceritakan!</li></ol>
+    <ol><li>Berapa lama waktu layarmu sehari? Apakah sudah seimbang?</li><li>Satu kebiasaan bermedia sosial apa yang ingin kamu ubah? Mengapa?</li></ol>
   </div>
 
   <div class="skorbox">
@@ -330,8 +482,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 7 · PAB Kelas 9 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 7 · PAB Kelas 9 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 8 · HALAMAN 1 ============================== -->

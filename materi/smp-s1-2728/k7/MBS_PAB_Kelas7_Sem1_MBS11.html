@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k7">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/7/smp-s1-2728">← Kembali</a><span class="ttl">MBS 11 · Tokoh Buddhis Klasik · PAB Kelas 7</span><a class="pdf" href="MBS_PAB_Kelas7_Sem1_MBS11.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs11">
+<div class="page odd hal4" id="mbs11" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Tokoh Buddhis Klasik</div>
       <div class="t3">Penyebar, Penjaga, dan Penjelas Dhamma</div>
-      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 11</span><span>Topik 7.4.1</span><span>Elemen Sejarah · CP 4.1d</span><span>40 menit</span><span class="chip-x">◆ Pengayaan lintas tradisi</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 11</span><span>Topik 7.4.1</span><span>Elemen Sejarah · CP 4.1d</span><span>2 JP</span><span class="chip-x">◆ Pengayaan lintas tradisi</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>11</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>mendeskripsikan peran Mahinda, Sanghamittā, Buddhaghosa, dan Nāgārjuna;</li><li>membedakan sumber Tipitaka dengan sumber kronik dan sejarah;</li><li>menyikapi perbedaan tradisi Buddhis dengan jujur dan saling menghormati.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bila harus menjelaskan agama Buddha kepada orang yang belum pernah mendengarnya, dari mana kamu akan mulai?</li><li>Bagaimana sebuah tulisan bisa bertahan lebih dari 1.500 tahun?</li><li>Pernahkah kamu diuji dulu sebelum dipercaya melakukan sesuatu? Ceritakan!</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Setelah Buddha wafat, Dhamma menyebar ke banyak negeri berkat para tokoh yang <b>menyebarkan</b>, <b>menjaga</b>,
@@ -239,7 +312,100 @@
           dan jangan dua orang pergi ke arah yang sama.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Vinaya, Mahāvagga I.11; Dīgha Nikāya 16; Samyutta Nikāya 12.15. Kisah tokoh: kronik Mahāvamsa dan catatan sejarah.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Dhamma menyeberangi laut dan zaman</b> <span class="ins">(lapis 2–3: kronik dan sejarah · lingkaran emas = tokoh utama unit ini)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(5, 1fr)">
+      <div class="key"><span class="dot">1</span><span class="tm">Abad ke-3 SM</span>Mahinda tiba di Sri Lanka dan bertemu Raja Devānampiya Tissa di bukit Mihintale<span class="rf">(Mahāvamsa 14)</span></div>
+      <div class="key"><span class="dot">2</span><span class="tm">Abad ke-3 SM</span>Sanghamittā membawa cabang selatan pohon Bodhi ke Anurādhapura; Ratu Anulā ditahbiskan<span class="rf">(Mahāvamsa)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Abad ke-1 SM</span>Tipitaka Pāli ditulis di atas daun lontar di Aluvihāra, Sri Lanka<span class="rf">(kronik)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">± abad ke-2 M</span>Nāgārjuna di India mengembangkan aliran Madhyamaka dalam tradisi Mahāyāna<span class="rf">(sejarah)</span></div>
+      <div class="key"><span class="dot">5</span><span class="tm">Abad ke-5 M</span>Buddhaghosa menulis Visuddhimagga dan kitab komentar di Anurādhapura<span class="rf">(Cūlavamsa 37)</span></div>
+    </div>
+    <p class="catat"><b>Poson.</b> Sampai sekarang umat Buddha Sri Lanka memperingati kedatangan Mahinda pada purnama bulan
+      Poson (Mei–Juni). Pohon Bodhi yang tumbuh dari cabang bawaan Sanghamittā, Jaya Sri Maha Bodhi, masih dirawat di Anurādhapura.</p>
+  </div>
+  <div class="mini"><b>Teka-teki pohon mangga</b> <span class="ins">(kronik Mahāvamsa 14 · lapis 2 · diringkas)</span>
+    Raja Devānampiya Tissa sedang berburu ketika bertemu Mahinda. Sebelum mengajarkan Dhamma, Mahinda menguji kecerdasan raja.
+    "Pohon apakah ini?" "Pohon mangga." "Selain pohon ini, adakah pohon mangga lain?" "Banyak." "Selain pohon ini dan pohon
+    mangga lain, adakah pohon lain?" "Banyak, tetapi bukan mangga." "Selain pohon mangga lain dan pohon yang bukan mangga, adakah
+    pohon lain lagi?" "Ada, Bhante: pohon mangga ini sendiri." Mahinda memuji kecerdasan raja, lalu mulai mengajarkan Dhamma.
+    Tempat itu kini ditandai stupa Ambasthala ("stupa pohon mangga") di Mihintale.</div>
+  <div class="fig">
+    <style>
+      .vm11 { display: grid; grid-template-columns: 2fr 11fr 10fr; gap: 1mm; font-size: 8pt; line-height: 1.22; text-align: center; }
+      .vm11 > div { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .8mm 1mm; }
+      .vm11 b { display: block; color: var(--navy, #000); }
+    </style>
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Isi Visuddhimagga: 23 bab</b> <span class="ins">(lapis 2 · lebar kotak sebanding dengan jumlah bab)</span></p>
+    <div class="vm11" role="figure" aria-label="Visuddhimagga: bab 1–2 sila, bab 3–13 samādhi, bab 14–23 paññā">
+      <div><b>Sīla</b>bab 1–2</div>
+      <div><b>Samādhi</b>bab 3–13: memilih objek meditasi, empat puluh cara berlatih, kekuatan batin</div>
+      <div><b>Paññā</b>bab 14–23: unsur-unsur kehidupan, sebab-akibat, tahap-tahap kemurnian pandangan dan pengetahuan</div>
+    </div>
+  </div>
+  <div class="run">MBS 11 · PAB Kelas 7 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 11 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Ujian dua syair <span class="lbl2">(kronik Cūlavamsa 37 · lapis 2; syairnya SN 1.23 · lapis 1)</span></h4>
+  <p>Menurut kronik, Buddhaghosa datang dari India ke Anurādhapura untuk mempelajari kitab-kitab komentar. Para thera di sana
+  mengujinya dulu dengan dua syair dari Samyutta Nikāya. Syair pertama adalah pertanyaan seorang dewa: <i>"Kusut di dalam,
+  kusut di luar, manusia terjerat dalam kekusutan. Siapakah yang dapat mengurai kekusutan ini?"</i> Syair kedua adalah jawaban
+  Buddha: <i>"Orang bijak yang berpijak pada sila, mengembangkan batin dan kebijaksanaan, bhikkhu yang tekun dan waspada, dialah
+  yang dapat mengurai kekusutan ini."</i> Sebagai jawabannya, Buddhaghosa menulis Visuddhimagga, kitab tebal tentang sila,
+  samādhi, dan paññā. Kronik itu juga bercerita bahwa dewa menyembunyikan naskahnya dua kali, sehingga ia harus menulis ulang.
+  Sampai sekarang Visuddhimagga dibuka dengan syair SN 1.23 itu, dan menafsirkan "kekusutan" sebagai keinginan
+  <span class="lbl2">(lapis 2)</span>.</p>
+  <p>Nāgārjuna pun berpijak pada sutta: dalam karyanya yang terkenal, Mūlamadhyamakakārikā (bab 15 bait 7), ia mengutip
+  nasihat Buddha kepada Bhikkhu Kaccāna (SN 12.15) <span class="lbl2">(lapis 3)</span>.</p>
+  <h4>Cabang selatan pohon Bodhi <span class="lbl2">(kronik Mahāvamsa · lapis 2; sejarah · lapis 3)</span></h4>
+  <p>Setelah banyak orang Sri Lanka mendengar Dhamma, Ratu Anulā dan para perempuan istana ingin ditahbiskan. Menurut Vinaya,
+  penahbisan bhikkhunī memerlukan para bhikkhunī, maka Mahinda meminta raja mengundang adiknya, Bhikkhunī Sanghamittā, dari
+  India. Sanghamittā datang membawa cabang selatan pohon Bodhi dari Bodh Gayā. Cabang itu ditanam di Anurādhapura, dan Ratu
+  Anulā beserta para pengikutnya ditahbiskan. Sejarah mencatat Sangha bhikkhunī Sri Lanka kemudian terputus setelah kerajaan Anurādhapura runtuh; sejak akhir
+  1990-an penahbisannya dihidupkan lagi, walau belum diterima semua pihak.</p>
+  <h4>Khotbah pertama Mahinda: jejak gajah <span class="lbl2">(MN 27 · lapis 1; dipilih Mahinda menurut kronik)</span></h4>
+  <p>Menurut kronik, khotbah pertama Mahinda kepada raja adalah Culahatthipadopama Sutta. Isinya: pengembara Pilotika memuji
+  Buddha karena melihat "empat jejak": orang-orang pandai yang datang hendak mendebat Buddha justru menjadi siswa-Nya. Buddha
+  berkata perumpamaan itu belum lengkap. Pemburu gajah yang berpengalaman tidak langsung menyimpulkan "ini gajah jantan besar"
+  hanya dari jejak yang besar, sebab gajah betina yang pendek pun bisa meninggalkan jejak besar. Ia terus mengikuti jejak itu
+  sampai melihat sendiri gajahnya. Begitu pula seorang siswa baru benar-benar yakin setelah ia sendiri berlatih dan mengalami
+  hasilnya.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .tg11 { font-size: 8pt; line-height: 1.22; }
+    .tg11 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .tg11 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .tg11 .baris { display: grid; grid-template-columns: 17mm 1fr 1fr 1fr 1fr; gap: 1mm; align-items: stretch; margin-bottom: 1mm; }
+    .tg11 .baris > div { border: .8pt solid var(--ink); padding: .6mm 1.1mm; }
+    .tg11 .baris > div.kp { border: 0; font-weight: 800; color: var(--navy, #000); padding-left: 0; }
+    .tg11 .baris > div.ujung { border: 1.6pt solid var(--navy, #000); background: #FDF3D6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  </style>
+  <div class="tg11" role="figure" aria-label="Perumpamaan jejak gajah dalam MN 27: pemburu dan siswa sama-sama baru yakin di ujung">
+    <div class="jd">Jejak demi jejak <small>(MN 27 §10, 19–26 · lapis 1 · kotak emas = baru yakin)</small></div>
+    <div class="baris">
+      <div class="kp">Pemburu gajah</div>
+      <div>jejak besar: mungkin milik gajah betina yang pendek</div>
+      <div>jejak besar dan bekas gesekan di tempat tinggi: mungkin gajah betina yang tinggi</div>
+      <div>ditambah bekas gading di tempat tinggi: mungkin gajah betina lain yang tinggi</div>
+      <div class="ujung">ditambah dahan patah, lalu ia melihat gajahnya: "Inilah gajah jantan besar itu."</div>
+    </div>
+    <div class="baris">
+      <div class="kp">Siswa</div>
+      <div>empat tingkat konsentrasi (<i>jhāna</i>): baru "jejak Tathāgata"</div>
+      <div>mengingat kehidupan lampau: masih jejak</div>
+      <div>melihat makhluk lahir sesuai perbuatannya: masih jejak</div>
+      <div class="ujung">memahami empat kebenaran mulia dan batinnya bebas: barulah ia yakin sepenuhnya</div>
+    </div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Mahāvamsa</dt><dd>"Sejarah Agung": kronik Sri Lanka berbahasa Pāli</dd><dt>Cūlavamsa</dt><dd>lanjutan kronik Mahāvamsa</dd><dt>Atthakathā</dt><dd>kitab komentar yang menjelaskan Tipitaka</dd><dt>Madhyamaka</dt><dd>aliran "jalan tengah" dalam Mahāyāna yang dikembangkan Nāgārjuna</dd><dt>Jatā</dt><dd>kekusutan; menurut Visuddhimagga, lambang keinginan</dd><dt>Poson</dt><dd>purnama Mei–Juni; peringatan kedatangan Mahinda di Sri Lanka</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h4m1 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m3 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h4m4 0h1m2 0h1m1 0h2m-26 1h3m1 0h1m9 0h3m1 0h4m3 0h1m-29 1h3m2 0h2m3 0h2m1 0h1m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h1m1 0h1m4 0h1m2 0h5m3 0h6m4 0h1m-29 1h1m1 0h1m1 0h3m4 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-26 1h2m4 0h1m2 0h3m1 0h6m2 0h1m3 0h3m-29 1h2m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m3 0h3m-20 1h1m4 0h2m6 0h3m2 0h1m-27 1h2m1 0h6m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-26 1h2m4 0h3m2 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h2m1 0h6m2 0h1m1 0h3m5 0h2m1 0h1m-24 1h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h4m1 0h3m4 0h1m-26 1h2m3 0h1m2 0h1m2 0h1m1 0h4m1 0h8m-19 1h1m1 0h2m7 0h2m3 0h5m-29 1h7m1 0h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h5m1 0h1m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m3 0h2m3 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h3m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h3m4 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h1m2 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>SN 1.23</b><br>Jatā Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn1.23/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h3m2 0h4m1 0h1m3 0h7m-29 1h1m5 0h1m2 0h2m1 0h1m3 0h1m2 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h7m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h5m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m2 0h2m4 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m1 0h1m2 0h1m1 0h2m-21 1h1m3 0h1m1 0h4m5 0h1m1 0h2m1 0h6m2 0h1m-28 1h4m2 0h3m2 0h2m1 0h4m1 0h1m1 0h7m-29 1h2m1 0h2m1 0h1m1 0h1m4 0h1m1 0h1m2 0h1m2 0h3m4 0h1m-28 1h1m2 0h2m3 0h4m2 0h4m1 0h1m1 0h1m2 0h1m1 0h2m-29 1h1m2 0h1m2 0h4m2 0h1m4 0h1m2 0h2m1 0h1m3 0h1m-28 1h1m6 0h2m2 0h1m1 0h6m3 0h7m-28 1h2m2 0h2m2 0h1m2 0h1m2 0h1m1 0h2m1 0h4m1 0h2m1 0h1m-29 1h1m1 0h1m2 0h1m2 0h4m2 0h1m2 0h2m8 0h2m-27 1h6m1 0h2m1 0h4m1 0h1m1 0h3m1 0h1m3 0h1m-28 1h4m5 0h1m2 0h4m1 0h2m3 0h4m1 0h2m-27 1h1m1 0h6m1 0h2m2 0h2m1 0h1m3 0h1m3 0h1m1 0h1m-25 1h1m2 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m4 0h2m-29 1h2m1 0h2m1 0h1m3 0h2m1 0h2m2 0h9m2 0h1m-21 1h4m2 0h3m3 0h1m3 0h1m3 0h1m-29 1h7m1 0h1m1 0h2m1 0h3m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h3m1 0h3m1 0h2m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h9m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m2 0h3m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h3m2 0h2m1 0h1m3 0h4m-29 1h1m5 0h1m4 0h3m3 0h4m3 0h2m1 0h2m-29 1h7m1 0h2m1 0h5m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>MN 27</b><br>Cūlahatthipadopama Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn27/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m1 0h3m1 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h2m1 0h5m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h8m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m2 0h4m2 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m-23 1h1m1 0h5m2 0h1m3 0h3m1 0h1m4 0h3m1 0h5m-31 1h1m4 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h2m3 0h1m2 0h2m1 0h2m1 0h1m-33 1h3m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m2 0h2m1 0h3m1 0h1m1 0h2m-28 1h1m2 0h1m2 0h2m2 0h2m4 0h2m3 0h2m1 0h5m-32 1h3m1 0h2m2 0h1m8 0h2m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h4m3 0h2m1 0h1m2 0h2m1 0h4m-33 1h1m1 0h2m1 0h4m4 0h1m5 0h1m1 0h2m1 0h5m1 0h2m-30 1h4m6 0h1m1 0h1m1 0h1m2 0h4m1 0h3m1 0h1m1 0h1m-31 1h2m1 0h2m1 0h1m4 0h3m3 0h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m-33 1h6m1 0h1m1 0h2m2 0h2m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m-33 1h1m1 0h1m3 0h1m1 0h1m6 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h2m-31 1h3m4 0h1m2 0h1m3 0h4m2 0h2m3 0h6m-32 1h2m2 0h7m3 0h1m1 0h1m3 0h2m2 0h2m1 0h3m1 0h2m-33 1h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m4 0h1m1 0h2m3 0h1m1 0h1m-33 1h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m6 0h3m-32 1h1m1 0h1m1 0h1m5 0h2m2 0h2m2 0h1m2 0h1m2 0h3m3 0h3m-33 1h1m2 0h1m1 0h2m4 0h3m1 0h1m1 0h2m3 0h1m1 0h5m2 0h2m-25 1h2m1 0h2m1 0h1m1 0h1m1 0h7m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h5m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m2 0h1m1 0h3m3 0h1m1 0h1m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m2 0h1m2 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h2m1 0h3m2 0h2m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h7m1 0h1m-30 1h1m5 0h1m2 0h2m2 0h2m1 0h1m2 0h3m6 0h3m-31 1h7m1 0h1m4 0h2m1 0h2m1 0h2m1 0h3m1 0h2m3 0h1"/></svg><div><b>Vin Mv I</b><br>Mahākhandhaka · bahasa Inggris (bagian 11)<br><span class="u">suttacentral.net/pli-tv-kd1/en/brahmali</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Vinaya, Mahāvagga I.11; Dīgha Nikāya 16; Samyutta Nikāya 1.23 dan 12.15; Majjhima Nikāya 27. Kisah tokoh: kronik Mahāvamsa dan Cūlavamsa, kitab Visuddhimagga, dan catatan sejarah.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Setelah ada 60 Arahat, Buddha berpesan: "Pergilah, para bhikkhu, mengembaralah demi kebaikan dan kebahagiaan
@@ -247,8 +413,12 @@
     yang indah di awal, indah di tengah, dan indah di akhir."
     <span class="ref">(Vin Mv I.11)</span>
   </div>
+  <div class="run">MBS 11 · PAB Kelas 7 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 11 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Mahinda</div>
@@ -270,12 +440,7 @@
   <p class="q b2q"><span class="n">4.</span> Nāgārjuna dikenal sebagai pemikir tradisi <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">5.</span> Buddha berpesan agar jangan <span class="blank s"></span> orang pergi ke arah yang sama.</p>
 
-  <div class="run">MBS 11 · PAB Kelas 7 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 11 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Santika menonton ceramah Dhamma dari tradisi yang berbeda dengan vihara keluarganya.
     <sup>(2)</sup> Ia bingung karena istilah dan cara membaca paritta di video itu tidak sama.
@@ -288,8 +453,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Perbedaan tradisi sebaiknya tidak dibahas supaya tetap rukun."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 11 · PAB Kelas 7 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 11 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -329,8 +498,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 11 · PAB Kelas 7 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 11 · PAB Kelas 7 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 12 · HALAMAN 1 ============================== -->

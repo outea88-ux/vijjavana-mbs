@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k10">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/10/sma-s2-2627">← Kembali</a><span class="ttl">MBS 2 · Merancang Jadwal Meditasiku · PAB Kelas 10</span><a class="pdf" href="MBS_PAB_Kelas10_Sem2_MBS02.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs2">
+<div class="page odd hal4" id="mbs2" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Merancang Jadwal Meditasiku</div>
       <div class="t3">Seimbang seperti Senar Kecapi (AN 6.55)</div>
-      <div class="meta"><span>Kelas 10 · Semester 2</span><span>Pertemuan 2</span><span>Topik 5.2c.2</span><span>Elemen Ritual · CP 5.2</span><span>45 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 10 · Semester 2</span><span>Pertemuan 2</span><span>Topik 5.2c.2</span><span>Elemen Ritual · CP 5.2</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>2</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan prinsip keseimbangan usaha dari perumpamaan senar kecapi (AN 6.55);</li><li>menyusun jadwal meditasi yang realistis: kapan, berapa lama, di mana, dan objeknya;</li><li>menilai rencana latihan teman dan memberi umpan balik yang membangun.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Kapan waktu paling tenang dalam sehari-harimu? Biasanya kamu pakai untuk apa?</li><li>Apa yang paling sering membuat sebuah rencana harian gagal dijalankan?</li><li>Pernahkah kamu menghitung napas? Sampai hitungan berapa kamu bisa tanpa melamun?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Rencana yang baik tidak cukup bersemangat; rencana itu harus bisa dijalani. Buddha pernah menasihati seorang bhikkhu
@@ -239,7 +312,75 @@
           <td>Seperti pemain kecapi menyetel senar, jadwal dievaluasi setiap minggu: terlalu berat dikurangi, terlalu ringan ditambah.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 6.55 (Sona Sutta); Majjhima Nikāya 118 (Ānāpānasati Sutta).</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Sehari semalam bhikkhu yang tekun berjaga</b> <span class="ins">(AN 3.16 · lapis 1 · malam dibagi menjadi tiga jaga)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(4, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Siang hari</span>Berjalan dan duduk meditasi, membersihkan batin dari rintangan<span class="rf">(§4.2)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">Jaga pertama</span>Malam tiba: tetap berjalan dan duduk meditasi<span class="rf">(§4.2)</span></div>
+      <div class="key"><span class="dot">3</span><span class="tm">Jaga tengah</span>Berbaring miring ke kanan (sikap singa), sadar, dan ingat kapan harus bangun<span class="rf">(§4.2)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">Jaga akhir</span>Bangun, lalu kembali berjalan dan duduk meditasi<span class="rf">(§4.2)</span></div>
+    </div>
+    <p class="catat"><b>Dua syarat lain.</b> Menurut AN 3.16, tekun berjaga berjalan bersama dua hal lain: menjaga pintu indra dan
+      makan secukupnya, "bukan untuk bersenang-senang, tetapi untuk menopang tubuh dan mendukung latihan".</p>
+  </div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Waktu yang kurang tepat dan waktu yang tepat untuk berlatih</b> <span class="ins">(AN 5.54 · lapis 1)</span></p>
+    <table class="tb12"><thead><tr><th style="width:40mm">Kurang tepat</th><th>Tepat</th></tr></thead><tbody>
+      <tr><td style="width:40mm">sudah tua dan lemah</td><td>masih muda, rambut masih hitam, di masa awal hidup</td></tr>
+      <tr><td style="width:40mm">sedang sakit</td><td>jarang sakit, pencernaan baik</td></tr>
+      <tr><td style="width:40mm">paceklik, makanan sulit didapat</td><td>panen baik, makanan mudah didapat</td></tr>
+      <tr><td style="width:40mm">keadaan bahaya, penduduk mengungsi</td><td>masyarakat rukun, menyatu seperti susu dan air</td></tr>
+      <tr><td style="width:40mm">Sangha terpecah dan saling mencela</td><td>Sangha rukun dan saling menghargai</td></tr>
+    </tbody></table>
+  </div>
+  <div class="run">MBS 2 · PAB Kelas 10 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 2 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Tiga bulan bersama napas <span class="lbl2">(SN 54.11 · lapis 1 · diringkas)</span></h4>
+  <p>Di hutan dekat Icchānangala, Buddha berkata, "Para bhikkhu, Aku ingin menyendiri selama tiga bulan. Jangan ada yang menemui-Ku,
+  kecuali yang mengantarkan makanan." Setelah tiga bulan, Beliau bersabda, "Bila pengembara aliran lain bertanya bagaimana Buddha
+  melewatkan masa vassa, jawablah: Beliau banyak berdiam dalam konsentrasi melalui perhatian pada napas. Dengan sadar Aku
+  menarik napas, dengan sadar Aku mengembuskan napas. Saat napas panjang Aku tahu napas panjang; saat pendek Aku tahu napas
+  pendek." Buddha menambahkan bahwa latihan ini bermanfaat bagi yang masih berlatih, dan menjadi kediaman yang menyenangkan
+  bagi yang sudah sempurna.</p>
+  <h4>Lima pendukung latihan napas <span class="lbl2">(AN 5.96 · lapis 1)</span></h4>
+  <p>Bhikkhu yang melatih perhatian pada napas akan cepat maju bila memiliki lima hal: sedikit urusan dan mudah dicukupi; makan
+  sedikit, tidak sampai kekenyangan; jarang mengantuk dan tekun berjaga; banyak mendengar dan mengingat ajaran; serta meninjau
+  sejauh mana batinnya telah bebas.</p>
+  <h4>Menghitung napas <span class="lbl2">(Visuddhimagga VIII · kitab komentar · lapis 2 · diringkas)</span></h4>
+  <p>Bagi pemula, Visuddhimagga menganjurkan mulai dengan menghitung napas. Hitunglah pelan-pelan, seperti penakar padi yang
+  mengisi takarannya lalu berkata "satu", mengisi lagi lalu berkata "dua". Mulai dari satu sampai lima, lalu tambah bertahap
+  sampai paling banyak sepuluh, lalu mulai lagi dari satu. Kalau berhenti sebelum lima, batin terasa sempit seperti sapi yang
+  berdesakan di kandang sempit. Kalau melewati sepuluh, batin malah sibuk dengan hitungan. Kalau hitungan melompat-lompat,
+  batin ragu, "Sudah sampai mana aku?" Setelah napas makin jelas terasa, hitungan boleh ditinggalkan dan perhatian cukup
+  mengikuti napas.</p>
+  <h4>Gajah hutan dan tiang <span class="lbl2">(MN 125 §12, 23 · lapis 1 · diringkas)</span></h4>
+  <p>Seorang raja menangkap gajah hutan dan menyerahkannya kepada pelatih gajah. Pelatih itu menancapkan tiang besar ke tanah
+  dan mengikat leher gajah itu ke tiang, untuk meredakan kebiasaan liarnya, ingatannya akan hutan, dan kegelisahannya. Lalu
+  ia berbicara lembut kepada gajah itu, memberinya makan, dan melatihnya sedikit demi sedikit. Buddha bersabda: begitu pula
+  empat landasan perhatian adalah "tali pengikat" batin seorang siswa, untuk meredakan kebiasaan dan kegelisahan lamanya.</p>
+  <h4>Anak sapi dan tiang <span class="lbl2">(Visuddhimagga VIII · lapis 2)</span></h4>
+  <p>Batin yang lama dibiarkan mengembara ke mana-mana diumpamakan seperti anak sapi liar. Penggembala yang ingin menjinakkannya
+  menancapkan tiang besar dan mengikat anak sapi itu dengan tali. Anak sapi meronta ke sana kemari, tetapi karena tak bisa lari,
+  akhirnya ia duduk dan berbaring di dekat tiang itu. Begitu pula batin diikat pada napas dengan tali perhatian. Ia mungkin
+  meronta, tetapi lama-kelamaan tenang di dekat "tiang" napas.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <p class="q" style="margin:0 0 .8mm"><b>Aturan menghitung napas</b> <span class="ins">(Visuddhimagga VIII · lapis 2)</span></p>
+  <table class="tb12"><thead><tr><th style="width:30mm">Aturan</th><th>Alasannya</th></tr></thead><tbody>
+    <tr><td style="width:30mm">tidak kurang dari 5</td><td>batin terasa sempit, seperti sapi di kandang yang sesak</td></tr>
+    <tr><td style="width:30mm">tidak lebih dari 10</td><td>batin malah sibuk memikirkan angka</td></tr>
+    <tr><td style="width:30mm">tidak melompat</td><td>batin goyah: "sudah sampai mana aku?"</td></tr>
+    <tr><td style="width:30mm">mulai pelan</td><td>seperti penakar padi: isi, sebut "satu"; isi lagi, sebut "dua"</td></tr>
+  </tbody></table>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Jāgariyānuyoga</dt><dd>tekun berjaga; tidak menghabiskan waktu untuk tidur</dd><dt>Yāma</dt><dd>jaga; bagian malam (malam dibagi tiga jaga)</dd><dt>Sīhaseyyā</dt><dd>sikap singa: berbaring miring ke kanan dengan sadar</dd><dt>Gananā</dt><dd>menghitung; tahap awal latihan napas menurut Visuddhimagga</dd><dt>Visuddhimagga</dt><dd>kitab penjelasan karya Buddhaghosa</dd><dt>Vassa</dt><dd>masa tiga bulan musim hujan; para bhikkhu menetap di satu tempat</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m4 0h2m1 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m3 0h3m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h3m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m1 0h1m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h1m1 0h2m1 0h2m2 0h3m1 0h2m2 0h3m-25 1h1m3 0h2m5 0h7m2 0h2m1 0h2m-28 1h4m1 0h2m1 0h2m1 0h5m1 0h1m3 0h1m2 0h1m-24 1h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h1m3 0h2m1 0h3m-22 1h1m1 0h1m2 0h3m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m3 0h2m1 0h2m2 0h2m1 0h3m1 0h3m2 0h2m-28 1h2m1 0h1m1 0h2m2 0h2m3 0h2m1 0h1m1 0h2m2 0h3m-25 1h4m2 0h3m1 0h1m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-28 1h9m1 0h4m2 0h1m5 0h1m1 0h2m-27 1h1m1 0h2m1 0h1m3 0h3m2 0h7m1 0h3m1 0h3m-29 1h3m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m3 0h2m3 0h4m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h2m2 0h4m2 0h3m2 0h2m1 0h5m1 0h3m-21 1h2m4 0h3m2 0h2m3 0h2m-26 1h7m2 0h3m3 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h3m2 0h3m2 0h2m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m4 0h1m3 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m5 0h6m1 0h1m1 0h7m-28 1h1m5 0h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h2m2 0h6m1 0h2m1 0h3"/></svg><div><b>AN 3.16</b><br>Apannaka Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an3.16/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h1m1 0h4m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h5m1 0h1m1 0h2m1 0h2m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m4 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m11 0h3m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h1m2 0h2m2 0h3m1 0h2m-23 1h1m1 0h4m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-32 1h1m1 0h2m5 0h1m1 0h3m4 0h6m4 0h4m-30 1h2m1 0h3m3 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h5m-33 1h6m3 0h1m3 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m-31 1h1m2 0h2m1 0h1m2 0h1m2 0h5m1 0h1m2 0h4m-27 1h4m3 0h2m2 0h2m1 0h4m1 0h2m2 0h2m5 0h1m-31 1h1m1 0h1m2 0h2m1 0h1m1 0h1m6 0h1m1 0h3m2 0h1m1 0h2m1 0h1m-30 1h1m7 0h1m1 0h2m1 0h2m2 0h1m2 0h1m4 0h1m1 0h1m1 0h2m1 0h1m-32 1h3m1 0h6m1 0h1m7 0h1m1 0h2m1 0h5m-29 1h1m1 0h2m3 0h1m3 0h3m4 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-33 1h1m1 0h5m3 0h1m3 0h2m1 0h3m3 0h5m1 0h4m-33 1h2m3 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h2m1 0h1m3 0h1m1 0h5m-33 1h1m1 0h6m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m-30 1h2m6 0h3m3 0h1m1 0h2m1 0h1m1 0h3m4 0h2m-30 1h1m2 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h2m-33 1h1m1 0h2m3 0h1m2 0h2m1 0h1m1 0h2m1 0h2m2 0h11m-33 1h4m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h5m2 0h1m-24 1h2m5 0h1m1 0h2m3 0h3m3 0h1m1 0h1m-31 1h7m2 0h1m1 0h1m1 0h2m4 0h1m3 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m3 0h1m1 0h1m4 0h2m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m3 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m-33 1h1m5 0h1m1 0h2m1 0h3m1 0h1m1 0h4m6 0h2m1 0h3m-33 1h7m2 0h2m2 0h4m2 0h2m2 0h2m1 0h4"/></svg><div><b>SN 54.11</b><br>Icchānangala Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn54.11/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h2m1 0h4m2 0h2m2 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h6m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h6m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h2m1 0h2m2 0h1m-21 1h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h6m3 0h1m2 0h1m-28 1h3m4 0h1m4 0h2m7 0h2m2 0h1m2 0h1m-29 1h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-25 1h2m1 0h2m1 0h2m1 0h8m6 0h1m-28 1h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h5m1 0h1m1 0h2m-27 1h1m1 0h2m1 0h3m3 0h1m2 0h2m2 0h3m2 0h1m2 0h1m-29 1h2m4 0h1m3 0h1m3 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-29 1h1m1 0h4m2 0h1m4 0h3m1 0h3m2 0h1m2 0h1m1 0h1m-28 1h1m2 0h4m1 0h1m2 0h3m1 0h3m2 0h4m1 0h1m1 0h2m-28 1h3m1 0h1m2 0h1m2 0h4m1 0h1m3 0h3m2 0h2m1 0h1m-29 1h1m3 0h4m2 0h5m2 0h1m2 0h5m2 0h2m-28 1h2m2 0h1m1 0h1m3 0h3m2 0h2m7 0h1m1 0h1m-28 1h1m4 0h3m1 0h1m3 0h1m1 0h4m1 0h5m-17 1h2m1 0h3m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h9m2 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m3 0h2m1 0h1m5 0h1m4 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m5 0h1m3 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m6 0h4m3 0h2m1 0h2"/></svg><div><b>AN 6.55</b><br>Sona Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an6.55/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Anguttara Nikāya 3.16, 5.54, 5.96, dan 6.55 (Sona Sutta); Majjhima Nikāya 118 (Ānāpānasati Sutta) dan 125; Samyutta Nikāya 54.11. Cara menghitung napas: kitab Visuddhimagga VIII.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Bhikkhu Sona mengikuti nasihat Buddha: ia menyeimbangkan semangatnya dan menyelaraskan indrianya. Tak lama kemudian
@@ -247,8 +388,12 @@
     terus-menerus.
     <span class="ref">(AN 6.55)</span>
   </div>
+  <div class="run">MBS 2 · PAB Kelas 10 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 2 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak. Dua pilihan tidak dipakai.</span> <span class="pt">(3 × 2 = 6)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Viriyasamatā</div>
@@ -272,12 +417,7 @@
   <p class="q b2q"><span class="n">6.</span> Menempelkan latihan pada kebiasaan yang sudah ada membantu menentukan <span class="blank"></span> latihan.</p>
   <p class="q b2q"><span class="n">7.</span> Setelah mengikuti nasihat Buddha, Sona mencapai kesucian <span class="blank"></span>.</p>
 
-  <div class="run">MBS 2 · PAB Kelas 10 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 2 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi Teks Sutta: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi Teks Sutta: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Bhikkhu Sona berlatih sangat keras, tetapi batinnya belum terbebas.
     <sup>(2)</sup> Ia berpikir untuk kembali hidup berumah tangga dan berbuat baik dengan hartanya.
@@ -290,8 +430,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berkata: <i>"Kalau ingin cepat maju, bermeditasilah 2 jam sehari sejak awal."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 2 · PAB Kelas 10 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 2 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -331,8 +475,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 2 · PAB Kelas 10 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 2 · PAB Kelas 10 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 3 · HALAMAN 1 ============================== -->

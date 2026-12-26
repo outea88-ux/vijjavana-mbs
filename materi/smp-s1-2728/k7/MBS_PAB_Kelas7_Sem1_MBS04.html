@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k7">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/7/smp-s1-2728">← Kembali</a><span class="ttl">MBS 4 · Anāthapindika · PAB Kelas 7</span><a class="pdf" href="MBS_PAB_Kelas7_Sem1_MBS04.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs4">
+<div class="page odd hal4" id="mbs4" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Anāthapindika</div>
       <div class="t3">Dermawan Agung Pembangun Jetavana</div>
-      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 4</span><span>Topik 7.2.1</span><span>Elemen Sejarah · CP 4.1b</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 7 · Semester 1</span><span>Pertemuan 4</span><span>Topik 7.2.1</span><span>Elemen Sejarah · CP 4.1b</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>4</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menceritakan kisah Anāthapindika sebagai penyokong utama Buddha;</li><li>membedakan dana materi, dana Dhamma, dan pemberian rasa aman;</li><li>menilai dan menerapkan kedermawanan sesuai kemampuanmu.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Bila kamu menerima uang yang banyak, untuk apa saja kamu akan memakainya?</li><li>Apa bedanya senang karena punya barang dengan senang karena tidak pernah merugikan orang lain?</li><li>Pernahkah kamu terpaksa belajar sesuatu, lalu malah menyukainya? Ceritakan!</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p><b>Anāthapindika</b> bernama asli <b>Sudatta</b>, saudagar kaya dari Sāvatthī. Julukannya berarti "pemberi makan bagi
@@ -237,7 +310,97 @@
           <td>Menjalankan lima sila adalah "pemberian besar": memberi rasa aman kepada makhluk yang tak terhitung jumlahnya.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Samyutta Nikāya 10.8 (Sudatta Sutta); Vinaya, Cullavagga VI.4; Itivuttaka 98 (Dāna Sutta); Anguttara Nikāya 8.39; AN 1.248–257.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Jejak hidup seorang dermawan</b> <span class="ins">(lapis 1: Tipitaka · lingkaran emas = titik balik)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(5, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Rājagaha</span>Mendengar kata "Buddha" dan tak sabar menunggu pagi<span class="rf">(SN 10.8)</span></div>
+      <div class="key"><span class="dot">2</span><span class="tm">Hutan Sīta</span>Mendengar Dhamma dan menjadi umat Buddha<span class="rf">(SN 10.8)</span></div>
+      <div class="key"><span class="dot">3</span><span class="tm">Jetavana</span>Membeli taman Pangeran Jeta dan membangun wihara<span class="rf">(Vin Cv VI.4)</span></div>
+      <div class=""><span class="dot">4</span><span class="tm">Sāvatthī</span>Sering datang dan bertanya; banyak sutta ditujukan kepadanya<span class="rf">(AN 4.58–62)</span></div>
+      <div class=""><span class="dot">5</span><span class="tm">Etadagga</span>Disebut terunggul di antara para penyokong<span class="rf">(AN 1.249)</span></div>
+    </div>
+  </div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Empat kebahagiaan perumah tangga</b> <span class="ins">(AN 4.62 · diajarkan kepada Anāthapindika)</span></p>
+    <table class="tb12"><tbody>
+      <tr><th style="width:30mm">1 · Memiliki</th><td>Punya kekayaan yang diperoleh dengan cara benar, dari usaha, tangan, dan keringat sendiri.</td></tr>
+      <tr><th style="width:30mm">2 · Menggunakan</th><td>Memakai kekayaan yang benar itu untuk hidup dan untuk berbuat kebajikan.</td></tr>
+      <tr><th style="width:30mm">3 · Bebas utang</th><td>Tidak berutang kepada siapa pun, besar atau kecil.</td></tr>
+      <tr><th style="width:30mm">4 · Tak tercela</th><td>Perbuatan, ucapan, dan pikirannya tidak tercela.</td></tr>
+    </tbody></table>
+    <p class="catat">Dalam syair penutupnya Buddha bersabda: tiga kebahagiaan pertama, digabung sekalipun, tidak bernilai
+      seperenam belas dari kebahagiaan karena tak tercela.</p>
+  </div>
+  <div class="mini"><b>Sepiring makanan, empat pemberian</b> <span class="ins">(AN 4.58 · diringkas)</span>
+    Kepada Anāthapindika Buddha bersabda, "Perumah tangga, saat siswa mulia memberi makanan, ia memberi empat hal kepada
+    penerimanya: umur panjang, keelokan, kebahagiaan, dan kekuatan. Karena memberi keempatnya, ia sendiri akan memperoleh umur
+    panjang, keelokan, kebahagiaan, dan kekuatan, baik sebagai dewa maupun manusia."</div>
+  <div class="mini"><b>Tidak didapat dengan memohon</b> <span class="ins">(AN 5.43 · diringkas)</span>
+    "Perumah tangga, ada lima hal yang disukai tetapi sulit didapat: umur panjang, keelokan, kebahagiaan, nama baik, dan
+    surga. Kelimanya tidak diperoleh dengan memohon atau berharap. Kalau bisa, siapa yang tidak memilikinya? Siswa mulia yang
+    menginginkannya tidak memohon, tetapi menjalani jalan yang membawa ke sana."</div>
+  <div class="run">MBS 4 · PAB Kelas 7 · Semester 1 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 4 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Kāla, putra Anāthapindika <span class="lbl2">(kisah komentar Dhammapada 178 · lapis 2)</span></h4>
+  <p>Anāthapindika sangat berbakti, tetapi putranya, Kāla, tidak mau menemui Buddha, mendengar Dhamma, atau membantu Sangha.
+  Nasihat ayahnya tak ia hiraukan. Sang ayah lalu berjanji, "Jalankan uposatha, pergilah ke wihara dan dengarkan Dhamma.
+  Aku akan memberimu seratus keping uang." Kāla pergi, tetapi hanya tidur di sana, lalu pulang dan menolak makan sebelum
+  uangnya dibayar. Esoknya ayahnya menjanjikan seribu keping bila Kāla menghafal satu bait ajaran di hadapan Buddha. Kāla
+  berniat menghafal satu bait lalu segera pergi. Namun, menurut kisah itu, Buddha membuatnya tidak dapat menangkap bait itu
+  dengan cepat, sehingga Kāla terus mendengarkan dengan sungguh-sungguh sampai ia mencapai kesucian tingkat pertama
+  (sotāpanna). Esok harinya, ketika ayahnya hendak menyerahkan seribu keping di hadapan Buddha, Kāla malu dan menolak, "Aku
+  tidak memerlukan uang itu." Buddha bersabda, <i>"Lebih baik daripada menjadi raja seluruh bumi, daripada pergi ke surga,
+  dan daripada berkuasa atas semua alam, adalah buah memasuki arus"</i> (Dhp 178).</p>
+  <h4>Tamu di tempat para pengembara <span class="lbl2">(AN 10.93 · diringkas)</span></h4>
+  <p>Suatu siang Anāthapindika hendak menemui Buddha, tetapi Buddha dan para bhikkhu sedang menyendiri. Ia pun singgah di
+  tempat para pengembara aliran lain. Mereka sedang ramai bercakap-cakap, lalu saling mengingatkan untuk diam karena tamu itu
+  menyukai ketenangan. "Apa pandangan Buddha?" tanya mereka. "Saya tidak tahu semua pandangan Beliau." "Apa pandangan para
+  bhikkhu?" "Saya juga tidak tahu semuanya." "Lalu apa pandanganmu?" "Silakan Tuan-tuan menyampaikan pandangan masing-masing
+  lebih dulu." Ada yang berkata alam semesta kekal, ada yang berkata tidak kekal, dan seterusnya; masing-masing menambahkan,
+  "Hanya ini yang benar." Anāthapindika menanggapi dengan tenang: setiap pandangan itu muncul karena sebab dan kondisi, maka
+  tidak kekal; yang tidak kekal membawa penderitaan, sehingga berpegang erat padanya hanya membawa penderitaan. Pandangannya
+  sendiri: segala yang muncul karena sebab dan kondisi tidak kekal; yang tidak kekal adalah penderitaan; dan itu bukan milikku,
+  bukan aku, bukan diriku. Para pengembara terdiam. Buddha memuji jawabannya dan berkata bahwa bhikkhu yang telah seratus
+  tahun ditahbiskan pun akan menjawab seperti itu.</p>
+  <h4>Empat sokongan bagi Sangha <span class="lbl2">(AN 4.60 · diringkas)</span></h4>
+  <p>Buddha menjelaskan kepada Anāthapindika cara hidup yang layak bagi umat awam: menyokong Sangha dengan jubah, makanan,
+  tempat tinggal, serta obat dan keperluan orang sakit. "Orang bijak menjalankan cara hidup yang layak bagi umat awam. Mereka
+  menyokong yang bersila dengan jubah, makanan, tempat tinggal, dan obat. Kebajikan mereka selalu bertambah, siang dan malam."</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <div class="ht4" role="figure" aria-label="Empat hal yang diinginkan dan empat cara memperolehnya menurut AN 4.61" style="margin-bottom:1.4mm">
+    <div class="jd">Empat keinginan, empat jalan <small>(AN 4.61)</small></div>
+    <div class="lima"><div><b>Yang diinginkan:</b> kekayaan yang diperoleh dengan cara benar; nama baik bersama keluarga dan guru;
+      umur panjang; terlahir di alam bahagia.</div>
+      <div><b>Jalannya:</b> keyakinan kepada Buddha; lima sila; kedermawanan yang bebas dari kekikiran; kebijaksanaan untuk
+      meninggalkan kekotoran batin yang membuat orang berbuat yang tidak patut.</div></div>
+  </div>
+  <style>
+    .ht4 { font-size: 8pt; line-height: 1.22; }
+    .ht4 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .ht4 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .ht4 .lima > div { border: .8pt solid var(--ink); border-left: 2.4pt solid var(--navy, #000); padding: .5mm 1.2mm; margin-bottom: .8mm; }
+    .ht4 .lima b { color: var(--navy, #000); }
+  </style>
+  <div class="ht4" role="figure" aria-label="Lima kegunaan kekayaan menurut AN 5.41">
+    <div class="jd">Untuk apa kekayaan dicari? <small>(AN 5.41 §1–5)</small></div>
+    <div class="lima">
+      <div><b>1</b> membahagiakan diri sendiri, ayah dan ibu, keluarga, serta para pekerja</div>
+      <div><b>2</b> membahagiakan sahabat dan rekan</div>
+      <div><b>3</b> melindungi diri dari kerugian karena api, banjir, perampok, dan sebagainya</div>
+      <div><b>4</b> lima persembahan: untuk kerabat, tamu, leluhur yang telah meninggal, raja (pajak), dan para dewa</div>
+      <div><b>5</b> berdana kepada petapa dan brahmana yang sabar, lembut, dan tekun berlatih</div>
+    </div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Gahapati</dt><dd>perumah tangga; kepala keluarga</dd><dt>Dāyaka</dt><dd>penyokong; orang yang berdana</dd><dt>Anana</dt><dd>bebas utang</dd><dt>Anavajja</dt><dd>tak tercela</dd><dt>Kahāpana</dt><dd>uang logam pada zaman Buddha</dd><dt>Sotāpanna</dt><dd>orang yang telah memasuki arus; tingkat kesucian pertama</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h3m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h3m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m5 0h1m1 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m4 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h3m2 0h4m4 0h1m2 0h1m1 0h2m-28 1h2m2 0h1m2 0h1m1 0h1m6 0h3m1 0h4m3 0h1m-28 1h2m1 0h1m1 0h3m2 0h3m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h1m1 0h3m3 0h1m1 0h2m1 0h2m3 0h6m4 0h1m-28 1h1m1 0h2m1 0h2m2 0h1m2 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h5m2 0h1m6 0h4m1 0h1m2 0h1m3 0h3m-29 1h1m4 0h2m1 0h1m1 0h2m1 0h1m5 0h2m1 0h1m3 0h3m-25 1h1m2 0h1m1 0h1m2 0h1m1 0h2m6 0h3m2 0h1m-28 1h3m1 0h7m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-25 1h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h3m5 0h2m1 0h1m-25 1h2m1 0h1m3 0h1m2 0h1m1 0h4m1 0h3m4 0h1m-26 1h4m1 0h1m1 0h2m1 0h1m2 0h4m1 0h8m-19 1h2m9 0h2m3 0h5m-29 1h7m1 0h1m2 0h1m2 0h1m2 0h4m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h4m1 0h4m3 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m8 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h3m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h4m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>AN 4.62</b><br>Ananya Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.62/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m3 0h1m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h2m3 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m4 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m3 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m3 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h4m4 0h1m2 0h1m1 0h2m-29 1h1m1 0h2m13 0h3m1 0h4m3 0h1m-26 1h2m1 0h6m1 0h1m4 0h1m1 0h1m2 0h1m2 0h2m-27 1h3m3 0h1m5 0h2m3 0h6m4 0h1m-28 1h1m2 0h3m2 0h2m1 0h4m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m3 0h3m-27 1h1m1 0h1m1 0h3m1 0h1m2 0h1m5 0h2m1 0h1m3 0h3m-29 1h2m1 0h1m3 0h4m1 0h1m1 0h2m6 0h3m2 0h1m-28 1h1m4 0h2m2 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-27 1h3m3 0h2m4 0h3m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h1m1 0h5m1 0h4m1 0h3m5 0h2m1 0h1m-24 1h1m1 0h1m3 0h1m4 0h4m1 0h3m4 0h1m-26 1h4m1 0h2m1 0h3m2 0h4m1 0h8m-19 1h1m3 0h1m6 0h2m3 0h5m-29 1h7m1 0h5m1 0h1m1 0h5m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m8 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h3m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m6 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>AN 5.41</b><br>Adiya Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an5.41/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h3m2 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h2m3 0h2m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m2 0h3m1 0h3m-21 1h1m5 0h1m1 0h3m1 0h3m2 0h3m1 0h2m2 0h3m-28 1h3m1 0h2m3 0h1m1 0h1m2 0h7m2 0h2m1 0h2m-27 1h3m2 0h4m1 0h5m1 0h1m3 0h1m2 0h1m-24 1h2m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h2m1 0h3m-20 1h1m2 0h2m1 0h1m2 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m1 0h1m5 0h2m2 0h1m2 0h2m1 0h3m1 0h3m2 0h2m-28 1h1m1 0h1m1 0h3m3 0h2m2 0h2m1 0h1m1 0h2m2 0h3m-25 1h3m2 0h1m1 0h1m6 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-26 1h1m1 0h2m3 0h5m2 0h1m5 0h1m1 0h2m-27 1h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h7m1 0h3m1 0h3m-29 1h2m4 0h2m1 0h1m4 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h2m3 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m2 0h2m1 0h1m4 0h2m2 0h2m1 0h5m1 0h3m-21 1h2m1 0h1m2 0h3m2 0h2m3 0h2m-26 1h7m4 0h2m2 0h1m3 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h1m3 0h1m3 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h3m3 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m8 0h3m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m2 0h5m1 0h2m1 0h3"/></svg><div><b>AN 4.58</b><br>Sudatta Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an4.58/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Samyutta Nikāya 10.8 (Sudatta Sutta); Vinaya, Cullavagga VI.4; Itivuttaka 98 (Dāna Sutta); Anguttara Nikāya 4.58, 4.60, 4.61, 4.62, 5.41, 5.43, 8.39, 10.93, dan 1.248–257; Majjhima Nikāya 143; Dhammapada 178. Kisah Kāla: kitab komentar Dhammapada.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Saat Anāthapindika sakit keras, Bhikkhu Sāriputta datang dan mengajarkan Dhamma yang sangat dalam. Anāthapindika
@@ -245,8 +408,12 @@
     surga Tusita, lalu datang mengunjungi Buddha di Jetavana dan memuji Jetavana serta Sāriputta dalam syair.
     <span class="ref">(MN 143)</span>
   </div>
+  <div class="run">MBS 4 · PAB Kelas 7 · Semester 1 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 4 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Sudatta</div>
@@ -268,12 +435,7 @@
   <p class="q b2q"><span class="n">4.</span> Menjalankan lima sila memberi rasa <span class="blank"></span> kepada makhluk yang tak terhitung.</p>
   <p class="q b2q"><span class="n">5.</span> Saat Anāthapindika sakit keras, ia diajari Dhamma oleh Bhikkhu <span class="blank"></span>.</p>
 
-  <div class="run">MBS 4 · PAB Kelas 7 · Semester 1 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 4 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Kelas 7B mengumpulkan bantuan untuk korban banjir di desa tetangga.
     <sup>(2)</sup> Uang saku Dhammika hanya cukup untuk menyumbang lima ribu rupiah.
@@ -286,8 +448,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Bagaimana pendapatmu tentang bisikan teman pada kalimat (5)? Beri alasan dari materi! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 4 · PAB Kelas 7 · Semester 1 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 4 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -327,8 +493,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 4 · PAB Kelas 7 · Semester 1 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 4 · PAB Kelas 7 · Semester 1 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 5 · HALAMAN 1 ============================== -->

@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k12">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/12/sma-s2-2627">← Kembali</a><span class="ttl">MBS 3 · Jaring Sebab dalam Masyarakat dan Alam · PAB Kelas 12</span><a class="pdf" href="MBS_PAB_Kelas12_Sem2_MBS03.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs3">
+<div class="page odd hal4" id="mbs3" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Jaring Sebab dalam Masyarakat dan Alam</div>
       <div class="t3">Paticcasamuppāda dalam Kehidupan Sosial dan Ekologis (DN 15, AN 4.70)</div>
-      <div class="meta"><span>Kelas 12 · Semester 2</span><span>Pertemuan 3</span><span>Topik 6.3e.3</span><span>Elemen Etika · CP 6.3</span><span>45 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 12 · Semester 2</span><span>Pertemuan 3</span><span>Topik 6.3e.3</span><span>Elemen Etika · CP 6.3</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>3</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan rantai sosial dari keinginan sampai pertengkaran dalam DN 15;</li><li>menganalisis satu isu sosial atau lingkungan dengan lensa saling bergantung;</li><li>mengevaluasi implikasi etis dari cara pandang saling bergantung.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Mengapa barang yang ditimbun banyak orang tiba-tiba menjadi langka di pasar?</li><li>Bila sungai di dekatmu kotor, siapa saja yang ikut merasakan akibatnya?</li><li>Menurutmu, adakah hubungan antara perilaku manusia dan keadaan alam?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Paticcasamuppāda tidak hanya terjadi di dalam batin seseorang. Dalam DN 15, Buddha menunjukkan rantai lain: dari
@@ -239,7 +312,72 @@
           Satu solusi tunggal biasanya tidak cukup.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 15; Anguttara Nikāya 4.70 (Adhammika Sutta); Dhammapada 49; Udāna 2.3.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Rantai penimbunan padi</b> <span class="ins">(DN 27 · lapis 1 · diringkas)</span></p>
+    <table class="tb12"><thead><tr><th style="width:8mm">No</th><th>Yang terjadi</th></tr></thead><tbody>
+      <tr><td>1</td><td>Padi tumbuh tanpa ditanam. Yang dipetik sore sudah tumbuh lagi esok pagi; yang dipetik pagi sudah tumbuh lagi sore hari.</td></tr>
+      <tr><td>2</td><td>Seorang yang malas berpikir, "Mengapa harus memetik dua kali?" Ia memetik untuk makan sore dan pagi sekaligus.</td></tr>
+      <tr><td>3</td><td>Yang lain meniru: menimbun untuk dua hari, empat hari, lalu delapan hari.</td></tr>
+      <tr><td>4</td><td>Sejak padi ditimbun, bulirnya berkulit, tidak tumbuh lagi setelah dipetik, dan hanya tumbuh berumpun.</td></tr>
+      <tr><td>5</td><td>Orang-orang membagi padi dan memasang batas-batas.</td></tr>
+      <tr><td>6</td><td>Seseorang menjaga bagiannya sendiri sambil mengambil bagian orang lain. Tiga kali ia ditegur, lalu dipukul.</td></tr>
+      <tr><td>7</td><td>Sejak itu muncul pencurian, celaan, dusta, dan hukuman dengan tongkat.</td></tr>
+      <tr><td>8</td><td>Orang-orang memilih satu orang untuk menegur yang patut ditegur, dan membayarnya dengan bagian padi. Sebutan pertamanya: "dipilih oleh orang banyak".</td></tr>
+    </tbody></table>
+    <p class="catat">Buddha menceritakan ini kepada Vāsettha dan Bhāradvāja, dua pemuda brahmana yang ingin menjadi bhikkhu,
+      untuk menolak anggapan bahwa kedudukan seseorang ditentukan oleh kelahirannya. Para sarjana berbeda pendapat tentang
+      cara membacanya: R. Gombrich (1992) melihatnya sebagai kisah sindiran terhadap klaim kaum brahmana, sedangkan sarjana
+      lain membacanya sebagai ajaran kosmologi yang serius <span class="lbl2">(lapis 3)</span>.</p>
+  </div>
+  <div class="mini"><b>Mengapa desa-desa menjadi sepi?</b> <span class="ins">(AN 3.56 · lapis 1)</span><br>
+    Seorang brahmana kaya bertanya mengapa dahulu desa-desa begitu padat, sedangkan kini banyak desa dan kota lenyap. Buddha
+    menjawab: manusia kini dilanda nafsu yang tidak benar, dikuasai keserakahan yang tidak wajar, dan terjerat ajaran yang salah.
+    Mereka saling membunuh dengan senjata tajam; langit tidak menurunkan cukup hujan sehingga panen gagal; para yakkha melepaskan
+    makhluk-makhluk bukan manusia yang ganas. Karena itu banyak orang binasa.</div>
+  <div class="run">MBS 3 · PAB Kelas 12 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 3 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Pohon di Ālavī <span class="lbl2">(Vinaya, Pācittiya 11 · lapis 1 · diringkas)</span></h4>
+  <p>Di Kelas 8 kamu sudah mengenal aturan Pācittiya 11. Inilah kisah asal-usulnya. Para bhikkhu di Ālavī sedang membangun
+  tempat tinggal dan menebang pohon. Dewa penghuni sebuah pohon berkata kepada
+  seorang bhikkhu, "Bhante, jangan tebang rumah kami demi membangun rumahmu." Bhikkhu itu tidak peduli dan terus menebang,
+  sehingga lengan anak dewa itu terluka. Dewa itu sempat berpikir untuk membunuh sang bhikkhu, tetapi mengurungkannya dan
+  melapor kepada Buddha. Buddha memujinya karena tidak membunuh dan menunjukkan pohon lain yang kosong sebagai tempat tinggal.
+  Warga pun mencela: "Para petapa ini menyakiti kehidupan yang berindria satu." Buddha menegur para bhikkhu itu dengan alasan
+  yang terus terang: orang-orang menganggap pohon itu hidup, dan perbuatan itu merusak keyakinan umat. Lahirlah aturan:
+  bhikkhu yang merusak tumbuhan melakukan pelanggaran yang harus diakui.</p>
+  <h4>"Tebanglah hutan, bukan pohon" <span class="lbl2">(Dhp 283 · lapis 1, dengan kisah dari kitab komentar · lapis 2)</span></h4>
+  <p>Buddha bersabda: "Tebanglah hutan, bukan pohon. Dari hutanlah timbul ketakutan. Setelah menebang hutan dan semak
+  belukar, bebaslah dari hutan, para bhikkhu." Menurut kitab komentar Dhammapada, ketika Buddha berkata "tebanglah hutan",
+  beberapa bhikkhu yang baru ditahbiskan mengira mereka disuruh mengambil kapak dan menebang pohon. Buddha meluruskan: yang
+  Beliau maksud adalah hutan kekotoran batin (keserakahan, kebencian, dan kebodohan batin), bukan pohon. Seperti hutan liar
+  menyimpan bahaya binatang buas, hutan kekotoran batin menimbulkan bahaya kelahiran, tua, dan mati.</p>
+  <h4>Jubah untuk pohon <span class="lbl2">(Thailand, 1990–1991 · lapis 3)</span></h4>
+  <p>Di Provinsi Nan, Thailand utara, penebangan dan pembukaan ladang jagung menggunduli hutan dan merusak sumber air. Pada
+  Juni 1990, Phrakhru Pitak Nanthakhun mengadakan upacara "penahbisan pohon" di hutan desa asalnya, dan pada Juli 1991 untuk
+  hutan di sekitar sepuluh desa. Dua bhikkhu melilitkan jubah oranye pada sebatang pohon besar; para kepala desa meminum air
+  berkah sebagai ikrar menjaga hutan; sebuah papan bertuliskan "Merusak hutan berarti merusak kehidupan." Para bhikkhu tidak
+  menganggap pohon itu sungguh-sungguh ditahbiskan, karena penahbisan hanya untuk manusia; jubah itu menjadi tanda bahwa
+  hutan dihormati. Gagasan ini ia pelajari dari Phrakhru Manas di Provinsi Phayao, yang disebut pelaku pertama upacara
+  serupa. Antropolog Susan Darlington mencatatnya dalam artikel (1998) dan buku <i>The Ordination of a Tree</i> (2012).</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <p class="q" style="margin:0 0 .8mm"><b>Lima jenis "benih" menurut Vinaya</b> <span class="ins">(Pācittiya 11, uraian aturan · lapis 1)</span></p>
+  <table class="tb12"><thead><tr><th style="width:22mm">Jenis</th><th style="width:20mm">Tumbuh dari</th><th>Contoh yang disebut</th></tr></thead><tbody>
+    <tr><td style="width:22mm"><i>mūlabīja</i></td><td style="width:20mm">akar</td><td>kunyit, jahe</td></tr>
+    <tr><td style="width:22mm"><i>khandhabīja</i></td><td style="width:20mm">batang</td><td>pohon Bodhi, beringin, pohon ara</td></tr>
+    <tr><td style="width:22mm"><i>phalubīja</i></td><td style="width:20mm">ruas</td><td>tebu, bambu, buluh</td></tr>
+    <tr><td style="width:22mm"><i>aggabīja</i></td><td style="width:20mm">pucuk</td><td>sejenis kemangi dan tanaman stek lain</td></tr>
+    <tr><td style="width:22mm"><i>bījabīja</i></td><td style="width:20mm">biji</td><td>biji-bijian dan sayuran</td></tr>
+  </tbody></table>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Sannidhi</dt><dd>penimbunan; menyimpan lebih dari yang diperlukan</dd><dt>Mahāsammata</dt><dd>"dipilih oleh orang banyak"; sebutan pertama bagi pemimpin dalam DN 27</dd><dt>Bhūtagāma</dt><dd>tumbuhan yang hidup dan dapat tumbuh kembali</dd><dt>Vinaya</dt><dd>kumpulan aturan disiplin bagi bhikkhu dan bhikkhunī</dd><dt>Pācittiya</dt><dd>golongan pelanggaran Vinaya yang harus diakui</dd><dt>Lobha</dt><dd>keserakahan</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m3 0h4m1 0h1m3 0h7m-29 1h1m5 0h1m2 0h3m4 0h1m2 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m7 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h6m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h4m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m4 0h2m4 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m3 0h1m1 0h1m2 0h1m1 0h2m-21 1h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h6m2 0h1m-28 1h4m3 0h1m1 0h1m1 0h2m1 0h4m1 0h1m1 0h7m-29 1h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m4 0h1m-28 1h1m1 0h1m3 0h6m2 0h4m1 0h1m1 0h1m2 0h1m1 0h2m-28 1h2m1 0h1m1 0h2m1 0h4m4 0h1m2 0h2m1 0h1m3 0h1m-27 1h2m5 0h3m1 0h5m1 0h1m3 0h7m-28 1h1m2 0h1m1 0h4m1 0h1m3 0h1m1 0h2m1 0h4m1 0h2m1 0h1m-29 1h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m9 0h2m-28 1h2m3 0h1m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1m3 0h1m-28 1h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m3 0h4m1 0h2m-26 1h2m1 0h5m4 0h2m1 0h1m3 0h1m3 0h1m1 0h1m-27 1h2m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m2 0h1m4 0h2m-29 1h4m1 0h3m1 0h2m2 0h2m2 0h9m2 0h1m-21 1h5m1 0h3m3 0h1m3 0h1m3 0h1m-29 1h7m1 0h4m1 0h3m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m1 0h3m1 0h2m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h9m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h3m2 0h3m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h1m3 0h4m-29 1h1m5 0h1m3 0h1m2 0h1m3 0h4m3 0h2m1 0h2m-29 1h7m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>DN 27</b><br>Aggañña Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/dn27/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m3 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h1m2 0h4m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h5m1 0h3m1 0h3m-21 1h1m5 0h1m1 0h3m1 0h3m2 0h3m1 0h2m2 0h3m-28 1h2m1 0h3m1 0h2m1 0h2m2 0h7m2 0h2m1 0h2m-27 1h1m1 0h1m2 0h1m5 0h4m1 0h1m3 0h1m2 0h1m-25 1h2m1 0h2m3 0h2m4 0h1m1 0h1m3 0h2m1 0h3m-24 1h2m1 0h4m1 0h1m4 0h2m3 0h1m1 0h1m5 0h1m-22 1h3m2 0h1m2 0h2m1 0h3m1 0h3m2 0h2m-29 1h2m1 0h1m1 0h2m2 0h2m4 0h2m1 0h1m1 0h2m2 0h3m-24 1h2m4 0h3m4 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-27 1h1m2 0h2m1 0h2m3 0h2m2 0h1m5 0h1m1 0h2m-27 1h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h7m1 0h3m1 0h3m-29 1h2m1 0h1m1 0h3m2 0h3m1 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h2m1 0h1m1 0h1m1 0h2m4 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m5 0h4m3 0h2m2 0h2m1 0h5m1 0h3m-21 1h1m1 0h1m1 0h1m1 0h3m2 0h2m3 0h2m-26 1h7m2 0h1m5 0h1m1 0h4m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h3m2 0h3m2 0h2m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h3m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h7m-28 1h1m5 0h1m3 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h3m3 0h6m1 0h2m1 0h3"/></svg><div><b>AN 3.56</b><br>Paloka Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an3.56/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h2m1 0h1m2 0h1m1 0h5m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h5m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m6 0h2m5 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m4 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m3 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m3 0h10m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h1m2 0h4m2 0h1m1 0h3m-25 1h1m1 0h2m1 0h3m2 0h2m2 0h6m1 0h1m4 0h1m2 0h1m1 0h2m-32 1h3m6 0h2m1 0h2m2 0h3m3 0h1m2 0h2m1 0h4m-32 1h1m1 0h4m1 0h3m2 0h1m2 0h2m2 0h4m2 0h4m1 0h2m-30 1h1m1 0h1m1 0h3m1 0h1m4 0h1m1 0h3m3 0h2m1 0h1m1 0h1m1 0h2m-33 1h5m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h2m-29 1h1m2 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m3 0h1m-32 1h1m1 0h2m1 0h2m1 0h4m1 0h2m3 0h3m3 0h1m1 0h4m-29 1h3m3 0h1m2 0h4m1 0h1m4 0h4m1 0h2m1 0h1m1 0h1m-31 1h2m2 0h5m1 0h3m1 0h1m3 0h5m1 0h3m1 0h3m-29 1h2m1 0h1m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-30 1h1m2 0h2m1 0h1m4 0h2m2 0h1m1 0h1m3 0h1m2 0h2m1 0h2m-31 1h5m1 0h3m1 0h3m2 0h2m2 0h1m2 0h3m2 0h1m2 0h2m-33 1h2m1 0h2m1 0h2m1 0h8m2 0h1m1 0h1m3 0h1m3 0h2m1 0h1m-33 1h1m1 0h1m1 0h1m3 0h1m2 0h1m3 0h2m1 0h3m1 0h6m1 0h1m2 0h1m-30 1h2m1 0h1m2 0h3m1 0h3m1 0h2m1 0h5m1 0h1m1 0h1m2 0h2m-32 1h1m3 0h1m1 0h5m2 0h2m3 0h1m2 0h1m3 0h1m1 0h2m1 0h2m-33 1h1m1 0h2m2 0h2m1 0h3m2 0h1m2 0h3m2 0h1m1 0h6m1 0h1m-24 1h3m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m3 0h2m-30 1h7m1 0h1m2 0h2m1 0h1m1 0h4m1 0h4m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h2m5 0h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h3m1 0h9m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h2m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h4m2 0h8m-28 1h1m5 0h1m2 0h1m1 0h2m4 0h2m1 0h1m3 0h1m1 0h3m3 0h1m-33 1h7m1 0h3m3 0h1m2 0h5m6 0h1m1 0h1"/></svg><div><b>Pc 11</b><br>Vinaya, Pācittiya 11 · bahasa Inggris<br><span class="u">suttacentral.net/pli-tv-bu-vb-pc11/en/brahmali</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 15 (Mahānidāna Sutta) dan 27 (Aggañña Sutta); Anguttara Nikāya 3.56 (Paloka Sutta) dan 4.70 (Adhammika Sutta); Dhammapada 49 dan 283 beserta kitab komentarnya; Udāna 2.3; Vinaya, Pācittiya 11.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Buddha melihat sekelompok anak memukuli seekor ular dengan tongkat. Beliau lalu bersabda: "Siapa pun yang mencari
@@ -247,8 +385,12 @@
     kematian." Kebahagiaan kita terkait dengan makhluk lain.
     <span class="ref">(Ud 2.3)</span>
   </div>
+  <div class="run">MBS 3 · PAB Kelas 12 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 3 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak. Dua pilihan tidak dipakai.</span> <span class="pt">(3 × 2 = 6)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Pariyesanā</div>
@@ -272,12 +414,7 @@
   <p class="q b2q"><span class="n">6.</span> Menurut Ud 2.3, yang menyakiti makhluk lain demi kebahagiaannya tidak akan menemukan <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">7.</span> Masalah sosial dan lingkungan jarang memiliki satu sebab <span class="blank"></span>.</p>
 
-  <div class="run">MBS 3 · PAB Kelas 12 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 3 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Desa tempat Siddhi tinggal sering banjir setiap musim hujan.
     <sup>(2)</sup> Warga menyalahkan pemerintah; pemerintah menyalahkan warga yang membuang sampah ke sungai.
@@ -290,8 +427,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berkata: <i>"Kalau sebabnya banyak, tidak ada yang perlu bertanggung jawab."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 3 · PAB Kelas 12 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 3 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -331,8 +472,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 3 · PAB Kelas 12 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 3 · PAB Kelas 12 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 4 · HALAMAN 1 ============================== -->

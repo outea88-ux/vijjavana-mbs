@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k10">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/10/sma-s2-2627">← Kembali</a><span class="ttl">MBS 1 · Ketekunan, Pesan Terakhir Buddha · PAB Kelas 10</span><a class="pdf" href="MBS_PAB_Kelas10_Sem2_MBS01.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs1">
+<div class="page odd hal4" id="mbs1" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Ketekunan, Pesan Terakhir Buddha</div>
       <div class="t3">Prinsip Ketekunan (Appamāda) dalam Praktik Meditasi</div>
-      <div class="meta"><span>Kelas 10 · Semester 2</span><span>Pertemuan 1</span><span>Topik 5.2c.1</span><span>Elemen Ritual · CP 5.2</span><span>45 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 10 · Semester 2</span><span>Pertemuan 1</span><span>Topik 5.2c.1</span><span>Elemen Ritual · CP 5.2</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>1</b></div>
   </div>
@@ -222,6 +293,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan makna pesan terakhir Buddha tentang ketekunan (DN 16);</li><li>mengidentifikasi hambatan rutinitas meditasi dengan delapan dasar kemalasan (AN 8.80);</li><li>menilai rencana latihan yang realistis dan berkesinambungan.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Mengapa pesan terakhir seseorang biasanya berisi hal yang menurutnya paling penting?</li><li>Apa bedanya rajin karena takut ditegur dengan rajin karena sadar akan manfaatnya?</li><li>Pernahkah kebaikan kecil yang kamu mulai sendiri akhirnya diikuti orang lain? Ceritakan!</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Menjelang parinibbāna, Buddha tidak meninggalkan upacara baru. Pesan terakhir-Nya justru tentang ketekunan.
@@ -245,7 +318,87 @@
           kematian; kelalaian adalah jalan menuju kematian."</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Samyutta Nikāya 3.17 (Appamāda Sutta); Anguttara Nikāya 8.80; Dhammapada 21.</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Bait-bait tentang ketekunan</b> <span class="ins">(Appamādavagga, Dhp 21–32 · lapis 1)</span></p>
+    <table class="tb12"><tbody>
+      <tr><th style="width:16mm">Dhp 22</th><td>Orang bijak yang memahami perbedaan ini bergembira dalam ketekunan.</td></tr>
+      <tr><th style="width:16mm">Dhp 25</th><td>Dengan kerja keras, ketekunan, pengendalian, dan disiplin diri, orang cerdas membangun pulau yang tak dapat
+        ditenggelamkan banjir.</td></tr>
+      <tr><th style="width:16mm">Dhp 26</th><td>Orang dungu tenggelam dalam kelalaian; orang bijak menjaga ketekunan seperti menjaga harta yang paling berharga.</td></tr>
+      <tr><th style="width:16mm">Dhp 29</th><td>Tekun di antara yang lalai, terjaga di antara yang tidur: orang bijak melaju seperti kuda cepat meninggalkan kuda yang lemah.</td></tr>
+      <tr><th style="width:16mm">Dhp 31</th><td>Bhikkhu yang mencintai ketekunan dan melihat bahaya kelalaian maju seperti api, membakar belenggu besar dan kecil.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="mini"><b>Sepuluh perumpamaan "yang terunggul"</b> <span class="ins">(AN 10.15 · diringkas)</span>
+    Tathāgata terunggul di antara semua makhluk; jejak kaki gajah terbesar di antara jejak hewan darat; puncak atap tempat semua
+    kasau bertemu; akar wangi, cendana merah, dan melati terunggul di antara wewangian; raja pemutar roda di antara para raja;
+    cahaya bulan di antara bintang; matahari pagi di langit musim kemarau; samudra tempat semua sungai besar mengalir. "Begitu pula
+    semua kebajikan berakar pada ketekunan dan bertemu pada ketekunan; ketekunan disebut yang terunggul di antara semuanya."</div>
+  <div class="mini"><b>Siapa yang sebenarnya lalai?</b> <span class="ins">(kisah komentar Dhammapada 29 · lapis 2 · diringkas)</span>
+    Dua bhikkhu bersahabat menerima objek meditasi dari Buddha, lalu tinggal di hutan. Bhikkhu pertama setiap sore mengumpulkan
+    kayu, menyalakan perapian, dan mengobrol dengan para samanera sampai larut. Bhikkhu kedua berlatih dengan tekun dan menasihati
+    temannya, tetapi tidak didengar. Ketika bhikkhu kedua beristirahat sebentar di tengah malam, temannya malah menyindir, "Hai
+    pemalas besar, kau masuk hutan untuk tidur?" Bhikkhu kedua bangun lagi pada dini hari dan tak lama kemudian mencapai kesucian
+    Arahat. Selesai vassa, di hadapan Buddha bhikkhu pertama mengaku dirinya yang tekun dan menuduh temannya tidur. Buddha
+    menjawab, "Engkau lalai, tetapi menyebut dirimu tekun." Lalu Beliau mengucapkan Dhp 29 tentang kuda cepat dan kuda lemah.</div>
+  <div class="run">MBS 1 · PAB Kelas 10 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 1 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Sesudah pesan terakhir <span class="lbl2">(DN 16 §6.10 · lapis 1 · diringkas)</span></h4>
+  <p>Ketika Buddha mencapai parinibbāna, bumi berguncang dan guruh menggelegar. Brahmā Sahampati bersyair, "Semua makhluk di dunia
+  ini akan meletakkan tubuhnya, bahkan Guru yang tiada banding ini." Sakka, raja para dewa, bersyair, <i>"Sungguh tidak kekal segala
+  yang terbentuk; sifatnya muncul dan lenyap. Setelah muncul, ia lenyap; berhentinya itulah kebahagiaan."</i> Anuruddha bersyair,
+  "Tak ada lagi tarikan napas pada Sang Bijak yang batinnya kokoh. Ia menahan rasa sakit tanpa goyah; batinnya terbebas seperti
+  pelita yang padam." Ānanda bersyair tentang rasa gemetar yang mencekam saat itu. Sebagian bhikkhu yang belum bebas dari
+  keinginan menangis dan meratap. Para bhikkhu yang sudah bebas menahannya dengan perhatian dan kesadaran penuh: "Segala yang
+  terbentuk tidak kekal. Bagaimana mungkin tidak demikian?"</p>
+  <h4>Magha dan jalan ke surga <span class="lbl2">(kisah komentar Dhammapada 30 · lapis 2 · diringkas)</span></h4>
+  <p>Dhp 30 menyebut bahwa Maghavā (Sakka) menjadi raja para dewa karena ketekunan. Menurut kitab komentar, dahulu Magha adalah
+  pemuda di Desa Macala. Ia mulai dengan hal kecil: membersihkan tempat berdiri di balai desa agar nyaman dipakai siapa saja.
+  Lalu ia memperbaiki jalan setiap pagi. "Sedang apa kau?" "Membuat jalan ke surga." Satu per satu pemuda lain ikut, sampai
+  berjumlah tiga puluh tiga. Kepala desa, yang gagal mengajak mereka berburu dan membuat arak, memfitnah mereka sebagai
+  komplotan pencuri. Raja memerintahkan gajah menginjak mereka. Magha berpesan kepada teman-temannya: "Tak ada perlindungan
+  selain cinta kasih. Jangan marah kepada raja, kepala desa, gajah, ataupun diri sendiri." Gajah itu tidak mau mendekat. Raja
+  menyelidiki, tahu kebenarannya, lalu meminta maaf. Para pemuda itu kemudian membangun balai istirahat di perempatan jalan.</p>
+  <h4>Satu hal untuk dua kehidupan <span class="lbl2">(SN 3.17 · lapis 1)</span></h4>
+  <p>Raja Pasenadi bertanya, "Bhante, adakah satu hal yang membawa kebaikan untuk kehidupan ini dan kehidupan mendatang?" Buddha
+  menjawab "ketekunan", dengan perumpamaan jejak gajah, lalu bersyair: <i>"Orang yang menginginkan umur panjang, keelokan,
+  kesehatan, surga, dan keluarga yang mulia, hendaknya tekun berbuat kebajikan. Orang bijak yang tekun meraih dua kebaikan: kebaikan
+  dalam hidup ini dan dalam kehidupan mendatang."</i></p>
+  <h4>Dewa hutan yang salah sangka <span class="lbl2">(SN 9.2 · lapis 1 · diringkas)</span></h4>
+  <p>Seorang bhikkhu tertidur di hutan pada waktu meditasi siang. Dewa penghuni hutan itu ingin menolongnya dan bersyair, "Bangunlah,
+  bhikkhu! Mengapa berbaring? Kembangkan keyakinan yang dulu membuatmu meninggalkan rumah; jangan dikuasai kantuk." Bhikkhu itu
+  menjawab dengan syair: batinnya sudah bebas dari keinginan dan ketidaktahuan, tanpa duka, dan tetap bersemangat, "jadi mengapa
+  mengganggu seorang petapa?" Kisah ini mengingatkan bahwa ketekunan dinilai dari batin dan latihan, bukan hanya dari apa yang
+  tampak sekilas.</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .tk1 { font-size: 8pt; line-height: 1.22; }
+    .tk1 .jd { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .6mm; }
+    .tk1 .jd small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; }
+    .tk1 ol { margin: 0 0 0 4mm; padding: 0; }
+    .tk1 .kotak { border: .8pt solid var(--ink); border-left: 2.4pt solid var(--navy, #000); padding: .8mm 1.4mm; }
+  </style>
+  <div class="tk1" role="figure" aria-label="Tujuh tekad Sakka semasa menjadi manusia menurut SN 11.11">
+    <div class="jd">Tujuh tekad seumur hidup <small>(SN 11.11 · Sakka semasa manusia)</small></div>
+    <div class="kotak"><ol>
+      <li>menyokong ayah dan ibu;</li>
+      <li>menghormati yang lebih tua dalam keluarga;</li>
+      <li>berbicara dengan lembut;</li>
+      <li>tidak mengadu domba;</li>
+      <li>hidup tanpa kekikiran, senang memberi dan berbagi;</li>
+      <li>berkata benar;</li>
+      <li>tidak marah, atau segera meredakan marah yang muncul.</li></ol></div>
+  </div>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Vayadhamma</dt><dd>bersifat lapuk; pasti berubah dan berakhir</dd><dt>Amata</dt><dd>"tanpa kematian": sebutan untuk Nibbāna</dd><dt>Parinibbāna</dt><dd>wafatnya Buddha atau seorang Arahat; padam sepenuhnya</dd><dt>Vassa</dt><dd>masa tiga bulan musim hujan; para bhikkhu menetap di satu tempat</dd><dt>Vatapada</dt><dd>tekad atau janji hidup yang dijalankan seumur hidup</dd><dt>Sakka</dt><dd>raja para dewa di alam Tāvatimsa; semasa manusia bernama Magha</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m3 0h2m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m2 0h1m3 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h1m3 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h4m4 0h1m2 0h1m1 0h2m-28 1h3m1 0h1m1 0h1m2 0h1m6 0h3m1 0h4m3 0h1m-29 1h2m1 0h1m2 0h1m2 0h5m4 0h1m1 0h1m2 0h1m2 0h2m-28 1h4m1 0h1m2 0h2m1 0h4m3 0h6m4 0h1m-29 1h1m2 0h2m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h1m3 0h1m2 0h2m5 0h6m2 0h1m3 0h3m-29 1h1m3 0h4m3 0h3m3 0h1m1 0h2m1 0h1m3 0h3m-27 1h2m3 0h2m1 0h1m3 0h2m6 0h3m2 0h1m-25 1h1m1 0h4m2 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m-21 1h4m1 0h4m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h3m5 0h2m1 0h1m-25 1h2m4 0h1m2 0h1m2 0h4m1 0h3m4 0h1m-26 1h1m1 0h1m2 0h6m2 0h4m1 0h8m-19 1h2m1 0h1m7 0h2m3 0h5m-29 1h7m1 0h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h3m3 0h4m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h3m4 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m4 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m1 0h1m2 0h3m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h3m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>SN 3.17</b><br>Appamāda Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn3.17/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m4 0h2m1 0h4m2 0h2m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m5 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h2m3 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h1m4 0h2m3 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m3 0h1m3 0h2m1 0h1m1 0h2m1 0h1m-24 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h5m-32 1h1m3 0h1m1 0h4m2 0h5m6 0h4m3 0h2m-33 1h3m2 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-31 1h1m1 0h2m1 0h1m1 0h2m1 0h10m1 0h2m3 0h1m3 0h1m-32 1h2m2 0h5m3 0h1m2 0h1m1 0h4m2 0h1m1 0h2m1 0h1m1 0h1m-31 1h1m1 0h1m5 0h1m4 0h2m2 0h2m1 0h1m4 0h2m1 0h1m2 0h1m-33 1h4m1 0h2m1 0h4m1 0h5m6 0h2m3 0h4m-32 1h1m2 0h2m1 0h3m1 0h1m3 0h1m2 0h2m1 0h4m1 0h1m1 0h1m2 0h1m-31 1h1m2 0h1m1 0h1m1 0h1m2 0h2m3 0h2m2 0h2m3 0h2m-27 1h1m6 0h2m1 0h1m2 0h4m1 0h1m1 0h2m2 0h1m1 0h2m3 0h2m-32 1h2m2 0h3m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m2 0h3m3 0h1m1 0h1m-32 1h5m1 0h5m4 0h4m1 0h4m2 0h2m2 0h1m-32 1h2m3 0h2m1 0h3m1 0h3m5 0h2m2 0h1m1 0h1m2 0h1m1 0h2m-31 1h1m1 0h1m5 0h6m2 0h1m1 0h1m3 0h4m2 0h3m-33 1h1m2 0h2m1 0h2m7 0h4m1 0h2m4 0h1m1 0h1m2 0h2m-32 1h4m3 0h2m2 0h1m3 0h1m4 0h1m1 0h1m2 0h2m1 0h1m2 0h1m-33 1h1m1 0h1m3 0h1m1 0h3m1 0h4m4 0h2m1 0h7m-22 1h1m2 0h4m2 0h1m2 0h3m1 0h1m3 0h2m2 0h1m-33 1h7m1 0h1m1 0h2m2 0h2m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m-33 1h1m5 0h1m3 0h2m1 0h1m1 0h2m4 0h2m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m2 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m4 0h2m2 0h1m4 0h2m6 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m6 0h3m2 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m4 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-32 1h7m3 0h2m4 0h1m4 0h1m1 0h3m2 0h2m1 0h2"/></svg><div><b>AN 10.15</b><br>Appamāda Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/an10.15/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h5m1 0h2m1 0h2m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h3m1 0h2m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m4 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m4 0h1m4 0h3m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m-23 1h1m1 0h4m1 0h1m1 0h2m5 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-30 1h3m6 0h3m4 0h6m4 0h4m-32 1h8m3 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h5m-31 1h2m5 0h2m2 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m-33 1h7m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h4m-27 1h1m1 0h1m2 0h1m5 0h2m3 0h2m1 0h2m2 0h2m5 0h1m-31 1h1m1 0h1m2 0h2m3 0h2m3 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h1m-30 1h1m9 0h2m1 0h2m1 0h2m2 0h1m4 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h2m1 0h5m7 0h1m1 0h2m1 0h5m-29 1h1m1 0h2m3 0h2m2 0h3m4 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-31 1h5m3 0h1m4 0h1m2 0h2m3 0h5m1 0h4m-33 1h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h7m1 0h1m3 0h1m1 0h5m-33 1h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h4m1 0h3m4 0h2m1 0h1m1 0h1m-30 1h1m4 0h1m2 0h5m1 0h1m1 0h4m1 0h3m4 0h2m-30 1h1m1 0h2m1 0h2m2 0h3m4 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m4 0h1m2 0h1m2 0h1m1 0h1m2 0h2m2 0h5m1 0h5m-33 1h4m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h5m2 0h1m-24 1h2m5 0h1m1 0h2m3 0h3m3 0h1m1 0h1m-31 1h7m2 0h3m1 0h1m3 0h3m3 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m2 0h2m5 0h2m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h5m1 0h1m4 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h4m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h3m4 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h3m-33 1h1m5 0h1m1 0h2m1 0h3m1 0h6m6 0h2m1 0h3m-33 1h7m2 0h2m2 0h4m2 0h2m2 0h2m1 0h4"/></svg><div><b>SN 11.11</b><br>Vatapada Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/sn11.11/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 16 (Mahāparinibbāna Sutta); Samyutta Nikāya 3.17 (Appamāda Sutta), 9.2, dan 11.11; Anguttara Nikāya 8.80 dan 10.15; Dhammapada 21–32. Kisah Magha dan dua sahabat: kitab komentar Dhammapada.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Sesudah mengucapkan "appamādena sampādetha", Buddha tidak berbicara lagi. Menurut DN 16, Beliau memasuki jhāna
@@ -253,8 +406,12 @@
     Buddha mencapai parinibbāna. Sampai napas terakhir, Buddha tetap berlatih.
     <span class="ref">(DN 16)</span>
   </div>
+  <div class="run">MBS 1 · PAB Kelas 10 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 1 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak. Dua pilihan tidak dipakai.</span> <span class="pt">(3 × 2 = 6)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Appamāda</div>
@@ -278,12 +435,7 @@
   <p class="q b2q"><span class="n">6.</span> Menurut Dhammapada 21, kelalaian adalah jalan menuju <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">7.</span> Orang yang tekun memakai keadaan yang sama untuk <span class="blank l"></span>, bukan untuk berbaring.</p>
 
-  <div class="run">MBS 1 · PAB Kelas 10 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 1 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Ratana berniat bermeditasi 30 menit setiap malam.
     <sup>(2)</sup> Hari pertama berhasil, tetapi hari kedua ia berkata, "Tugasku banyak, besok saja."
@@ -296,8 +448,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berkata: <i>"Meditasi 5 menit tidak ada artinya."</i> Setujukah kamu? Hubungkan dengan SN 3.17! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 1 · PAB Kelas 10 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 1 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -337,8 +493,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 1 · PAB Kelas 10 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 1 · PAB Kelas 10 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 2 · HALAMAN 1 ============================== -->

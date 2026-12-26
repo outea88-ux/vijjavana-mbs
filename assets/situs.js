@@ -108,7 +108,8 @@
             d.sampul ? tombolBerkas(d.dir, d.sampul.img, d.sampul.pdf, 'Sampul') : tunggu('Menyusul')));
           if (d.petunjuk) baris.push(h('div', { class: 'baris' }, h('span', { class: 'ikon' }, ikon('berkas', 22)),
             h('span', { class: 'ttl' }, 'Petunjuk & Panduan Skor'), tombolBerkas(d.dir, d.petunjuk.html, d.petunjuk.pdf, 'Petunjuk & Panduan Skor')));
-          baris.push(h('div', { class: 'baris' }, h('span', { class: 'ikon' }, ikon('berkas', 22)),
+          /* format 4 halaman (K-18) tidak punya Rekap Skor */
+          if (d.rekap) baris.push(h('div', { class: 'baris' }, h('span', { class: 'ikon' }, ikon('berkas', 22)),
             h('span', { class: 'ttl' }, 'Rekap Skor MBS-ku'), tombolBerkas(d.dir, d.rekap.html, d.rekap.pdf, 'Rekap Skor MBS-ku')));
         }
         t.mbs.forEach(function (m) {
@@ -138,13 +139,15 @@
           panel);
       }));
     }
+    /* isi modul lengkap: format lama = sampul + rekap skor; format 4 halaman = sampul + petunjuk */
+    var isiModul = d && d.rekap ? 'sampul, rekap skor, semua MBS, dan proyek' : 'sampul, petunjuk, semua MBS, dan proyek';
     tampil([
       h('a', { class: 'kembali', href: '#/' }, ikon('kembali', 18), 'Semua kelas'),
       h('div', { class: 'kelas-h' }, h('i', { style: 'background:' + k.aksen }),
         h('div', {}, h('h1', {}, 'Kelas ' + no), h('p', {}, k.label))),
       h('div', { class: 'tabs-bar' }, tabs, d && d.modul ? h('a', { class: 'btn btn-isi btn-modul', href: d.dir + d.modul.pdf, download: d.modul.pdf,
-          title: 'Sampul, rekap skor, semua MBS, dan proyek dalam satu PDF',
-          'aria-label': 'Unduh modul lengkap Kelas ' + no + ' ' + labelTab(pil.tab) + ': sampul, rekap skor, semua MBS, dan proyek (PDF, '
+          title: isiModul.charAt(0).toUpperCase() + isiModul.slice(1) + ' dalam satu PDF',
+          'aria-label': 'Unduh modul lengkap Kelas ' + no + ' ' + labelTab(pil.tab) + ': ' + isiModul + ' (PDF, '
             + d.modul.hal + ' halaman, ' + String(d.modul.mb).replace('.', ',') + ' MB)' },
           ikon('unduh'), 'Unduh modul lengkap',
           h('span', { class: 'meta', 'aria-hidden': 'true' }, 'PDF · ' + d.modul.hal + ' hal. · ' + String(d.modul.mb).replace('.', ',') + ' MB')) : null),

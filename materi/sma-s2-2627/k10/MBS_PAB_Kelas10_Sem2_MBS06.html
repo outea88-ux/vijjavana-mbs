@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k10">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/10/sma-s2-2627">← Kembali</a><span class="ttl">MBS 6 · Brahmajāla Sutta: Tenang Dipuji, Tenang Dicela · PAB Kelas 10</span><a class="pdf" href="MBS_PAB_Kelas10_Sem2_MBS06.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs6">
+<div class="page odd hal4" id="mbs6" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Brahmajāla Sutta: Tenang Dipuji, Tenang Dicela</div>
       <div class="t3">62 Pandangan dan Sikap Buddha (DN 1)</div>
-      <div class="meta"><span>Kelas 10 · Semester 2</span><span>Pertemuan 6</span><span>Topik 5.3b.1</span><span>Elemen Etika · CP 5.3</span><span>45 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 10 · Semester 2</span><span>Pertemuan 6</span><span>Topik 5.3b.1</span><span>Elemen Etika · CP 5.3</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>6</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menjelaskan latar Brahmajāla Sutta dan nasihat Buddha tentang pujian dan celaan;</li><li>mendeskripsikan perumpamaan jaring dan kondisi munculnya pandangan;</li><li>menilai cara merespons kritik dengan tenang dan jujur.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Pernahkah kamu dikritik orang yang belum mengenalmu? Bagaimana perasaanmu saat itu?</li><li>Mengapa pujian kadang membuat kita lengah?</li><li>Dalam debat, apa bedanya ingin menang dengan ingin mencari kebenaran?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Dalam perjalanan antara Rājagaha dan Nālandā, pengembara Suppiya terus mencela Buddha, Dhamma, dan Sangha, sedangkan
@@ -238,7 +311,92 @@
           semuanya, juga apa yang melampauinya, tetapi tidak melekat padanya.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 1 (Brahmajāla Sutta).</p>
+  
+  <div class="fig">
+    <style>
+      .pt6 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm; font-size: 8pt; line-height: 1.22; }
+      .pt6 > div { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .8mm 1.4mm; }
+      .pt6 b.h { display: block; color: var(--navy, #000); font-size: 9pt; margin-bottom: .4mm; }
+      .pt6 table { width: 100%; border-collapse: collapse; }
+      .pt6 td { padding: .2mm .6mm; border-bottom: .4pt dotted #999; }
+      .pt6 td.n { text-align: right; width: 7mm; font-weight: 700; }
+    </style>
+    <p class="q" style="margin:1.6mm 0 .8mm"><b>Peta 62 pandangan dalam "jaring" Brahmajāla</b> <span class="ins">(DN 1 · lapis 1)</span></p>
+    <div class="pt6" role="figure" aria-label="Pembagian 62 pandangan menurut DN 1">
+      <div><b class="h">Tentang masa lalu · 18</b><table>
+        <tr><td>diri dan dunia kekal</td><td class="n">4</td></tr>
+        <tr><td>sebagian kekal, sebagian tidak</td><td class="n">4</td></tr>
+        <tr><td>dunia terbatas atau tak terbatas</td><td class="n">4</td></tr>
+        <tr><td>jawaban yang berkelit "seperti belut"</td><td class="n">4</td></tr>
+        <tr><td>muncul tanpa sebab</td><td class="n">2</td></tr></table></div>
+      <div><b class="h">Tentang masa depan · 44</b><table>
+        <tr><td>diri hidup sesudah mati dengan pencerapan</td><td class="n">16</td></tr>
+        <tr><td>… tanpa pencerapan</td><td class="n">8</td></tr>
+        <tr><td>… bukan dengan, bukan tanpa pencerapan</td><td class="n">8</td></tr>
+        <tr><td>diri musnah sesudah mati</td><td class="n">7</td></tr>
+        <tr><td>"nibbāna" dalam kehidupan ini</td><td class="n">5</td></tr></table></div>
+    </div>
+    <p class="catat">Buddha tidak sekadar menolak pandangan-pandangan ini. Beliau menunjukkan dari mana semuanya muncul, sehingga
+      tidak satu pun berada di luar "jaring" itu.</p>
+  </div>
+  <div class="mini"><b>Tandan mangga</b> <span class="ins">(DN 1 §3.73 · diringkas)</span>
+    Di akhir sutta Buddha bersabda: tubuh Tathāgata masih ada, tetapi pengikat yang membawa kepada kelahiran kembali telah
+    terputus. "Seperti tandan mangga: bila tangkainya dipotong, semua mangga yang tergantung padanya ikut jatuh." Selama tubuh itu
+    masih ada, dewa dan manusia dapat melihat-Nya; sesudah tubuh itu hancur, mereka tidak akan melihat-Nya lagi.</div>
+  <div class="mini"><b>Jawaban "seperti belut"</b> <span class="ins">(DN 1 §2.23–2.24 · diringkas)</span>
+    Salah satu kelompok pandangan dalam DN 1 adalah petapa yang selalu berkelit. Ia tidak sungguh tahu mana yang baik dan mana yang
+    tidak baik, tetapi takut berdusta. Maka setiap kali ditanya ia menjawab, "Aku tidak bilang begini. Aku tidak bilang begitu.
+    Aku tidak bilang lain. Aku tidak bilang tidak. Aku juga tidak bilang bukan tidak." Jawabannya licin seperti belut yang tak
+    bisa dipegang.</div>
+  <div class="run">MBS 6 · PAB Kelas 10 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 6 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Menghindari perdebatan yang saling menjatuhkan <span class="lbl2">(DN 1 §1.18 · lapis 1 · diringkas)</span></h4>
+  <p>Ketika memuji Buddha, orang biasa menyebut hal-hal yang tampak, misalnya sila-Nya. Salah satunya, kata DN 1: ada petapa
+  dan brahmana yang suka berdebat dengan kata-kata seperti, <i>"Engkau tidak memahami ajaran dan latihan ini; akulah yang
+  memahaminya. Engkau berlatih keliru, aku berlatih benar. Ucapanku runtut, ucapanmu tidak. Yang seharusnya kau katakan dulu
+  malah kau katakan belakangan. Pendapatmu sudah dipatahkan! Kau kalah! Pergi sana, perbaiki pendapatmu, atau bebaskan dirimu
+  kalau bisa!"</i> Buddha tidak ikut dalam perdebatan seperti itu.</p>
+  <h4>Atula yang selalu kecewa <span class="lbl2">(kisah komentar Dhammapada 227–228 · lapis 2 · diringkas)</span></h4>
+  <p>Atula, seorang umat di Sāvatthī, datang bersama lima ratus temannya untuk mendengarkan Dhamma. Mula-mula mereka menemui Bhikkhu
+  Revata, yang senang menyendiri dan tidak berkata apa-apa. Atula marah dan pergi ke Bhikkhu Sāriputta. Sāriputta menjelaskan
+  Abhidhamma dengan panjang dan mendalam. Atula kesal lagi, "Terlalu rumit, apa gunanya bagi kami?" Lalu mereka menemui Bhikkhu
+  Ānanda, yang menjelaskan sedikit saja agar mudah dipahami. Mereka pun kesal karena terlalu sedikit. Akhirnya mereka menghadap
+  Buddha dan menceritakan semuanya. Buddha bersabda, <i>"Atula, ini sudah terjadi sejak dahulu, bukan hanya hari ini. Orang dicela
+  saat diam, dicela saat banyak bicara, dicela juga saat bicara secukupnya. Tak seorang pun di dunia luput dari celaan. Tidak
+  pernah ada, tidak akan ada, dan kini pun tidak ada orang yang hanya dicela atau hanya dipuji"</i> (Dhp 227–228).</p>
+  <h4>Penjelasan DN 1 tentang asal pandangan "Brahmā sang pencipta" <span class="lbl2">(DN 1 §2.2–2.6 · lapis 1 · diringkas)</span></h4>
+  <p>DN 1 menjelaskan bagaimana sebagian petapa sampai pada pandangan bahwa ada makhluk pencipta yang kekal. Ketika alam semesta
+  kembali berkembang, satu makhluk terlahir lebih dulu di alam Brahmā yang masih kosong. Lama sendirian, ia berharap ada makhluk
+  lain. Tak lama kemudian makhluk-makhluk lain terlahir di sana. Makhluk pertama itu berpikir, "Akulah Brahmā Agung, pencipta;
+  merekalah ciptaanku, sebab aku menginginkan mereka dan mereka pun datang." Makhluk yang datang belakangan juga mengira
+  begitu, karena melihat ia ada lebih dulu. Bila salah satu dari mereka kelak terlahir sebagai manusia, bermeditasi, dan hanya
+  mampu mengingat kehidupan itu, ia akan mengajarkan bahwa Brahmā kekal, sedangkan dirinya tidak kekal.
+  <span class="lbl2">(Catatan: ini penjelasan menurut Tipitaka. Agama lain memiliki keyakinan sendiri tentang Pencipta; perbedaan ini nyata
+  dan keyakinan mereka patut dihormati.)</span></p>
+  <h4>"Pandanganku yang tertinggi" <span class="lbl2">(Snp 4.5 · lapis 1 · diringkas)</span></h4>
+  <p>"Bila seseorang menganggap pandangannya sebagai yang tertinggi dan mengunggulkannya di dunia ini, ia akan menyebut semua pandangan lain lebih rendah;
+  karena itu ia tidak lepas dari perselisihan. Para bijak menyebut hal itu sebagai simpul pengikat: bersandar padanya, orang
+  memandang rendah orang lain."</p>
+  </div>
+  <div class="duo r"><div><div class="fig" style="margin-top:0">
+  <style>
+    .rt6 { display: flex; flex-wrap: wrap; align-items: center; gap: .8mm; font-size: 8pt; }
+    .rt6 span.k { border: .8pt solid var(--ink); border-top: 2.4pt solid var(--navy, #000); padding: .6mm 1.2mm; }
+  </style>
+  <p class="q" style="margin:0 0 .8mm"><b>Dari mana 62 pandangan muncul?</b> <span class="ins">(DN 1 §3.71 · lapis 1)</span></p>
+  <div class="rt6" role="figure" aria-label="Rangkaian kontak, perasaan, keinginan, kemelekatan, penjelmaan, kelahiran, usia tua dan kematian">
+    <span class="k">kontak melalui enam indra</span>→<span class="k">perasaan</span>→<span class="k">keinginan</span>→<span class="k">kemelekatan</span>→<span class="k">penjelmaan</span>→<span class="k">kelahiran</span>→<span class="k">usia tua, kematian, dan duka</span>
+  </div>
+  <p class="catat">Semua pandangan itu dialami lewat kontak. Orang yang memahami bagaimana kontak muncul dan lenyap, kata DN 1,
+    memahami apa yang melampaui semua pandangan itu.</p>
+</div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Ditthi</dt><dd>pandangan; pendapat tentang diri dan dunia</dd><dt>Sassatavāda</dt><dd>pandangan kekal: diri dan dunia dianggap abadi</dd><dt>Ucchedavāda</dt><dd>pandangan musnah: diri dianggap lenyap total sesudah mati</dd><dt>Amarāvikkhepa</dt><dd>jawaban berkelit "seperti belut" yang tidak pernah tegas</dd><dt>Vedanā</dt><dd>perasaan: menyenangkan, menyakitkan, atau netral</dd><dt>Atula</dt><dd>umat yang dikisahkan kitab komentar Dhp 227–228</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m1 0h2m1 0h2m2 0h2m2 0h7m-29 1h1m5 0h1m2 0h4m2 0h1m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m7 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m5 0h2m1 0h2m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m4 0h3m1 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m4 0h1m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h3m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-24 1h2m1 0h2m3 0h3m1 0h2m2 0h1m4 0h2m2 0h1m2 0h1m-23 1h1m1 0h2m3 0h2m2 0h1m1 0h2m3 0h4m-27 1h4m3 0h6m2 0h1m1 0h2m3 0h1m2 0h2m-26 1h2m2 0h1m2 0h1m1 0h2m1 0h4m1 0h5m1 0h1m1 0h2m-29 1h1m1 0h3m3 0h1m1 0h3m4 0h1m1 0h3m-18 1h1m1 0h3m2 0h1m5 0h1m2 0h1m1 0h7m-28 1h1m2 0h1m2 0h1m4 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-28 1h3m1 0h5m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m3 0h1m-27 1h1m1 0h2m2 0h2m1 0h1m3 0h1m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m1 0h2m2 0h5m3 0h1m2 0h5m2 0h2m-25 1h1m2 0h1m2 0h2m1 0h1m3 0h1m1 0h1m2 0h1m4 0h2m-29 1h1m2 0h1m2 0h5m3 0h3m1 0h1m1 0h5m1 0h1m-19 1h1m4 0h1m3 0h2m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h4m7 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h2m4 0h1m4 0h3m1 0h1m-29 1h1m5 0h1m6 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>DN 1</b><br>Brahmajāla Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/dn1/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m2 0h2m3 0h4m2 0h2m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h3m3 0h2m1 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h2m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h2m4 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h5m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h3m2 0h1m1 0h1m1 0h2m3 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h3m2 0h2m1 0h4m1 0h1m-24 1h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h5m-33 1h2m3 0h1m1 0h1m3 0h1m1 0h1m3 0h1m6 0h4m3 0h2m-33 1h2m1 0h5m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-31 1h1m1 0h1m2 0h2m3 0h1m2 0h1m1 0h1m1 0h3m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h2m2 0h6m2 0h2m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-32 1h1m3 0h2m1 0h2m1 0h1m1 0h1m2 0h1m4 0h2m3 0h3m4 0h1m-33 1h4m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m5 0h2m4 0h3m-29 1h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h4m1 0h2m3 0h1m-32 1h1m2 0h6m1 0h5m3 0h1m1 0h2m3 0h2m-27 1h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m3 0h2m-33 1h1m2 0h4m2 0h1m3 0h2m3 0h1m2 0h1m2 0h2m4 0h1m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m3 0h7m1 0h4m2 0h2m2 0h1m-29 1h1m2 0h1m1 0h1m3 0h3m5 0h2m4 0h2m1 0h1m1 0h2m-32 1h2m1 0h2m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h4m-33 1h1m5 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m4 0h1m3 0h3m-32 1h1m3 0h1m2 0h4m1 0h1m4 0h1m2 0h1m4 0h2m-28 1h1m1 0h2m1 0h3m1 0h3m3 0h2m2 0h3m2 0h6m1 0h1m-24 1h4m3 0h4m1 0h3m1 0h1m3 0h2m2 0h1m-33 1h7m1 0h7m3 0h1m1 0h5m1 0h1m1 0h1m1 0h3m-33 1h1m5 0h1m4 0h1m4 0h1m4 0h2m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m2 0h2m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h5m2 0h3m5 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h9m6 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m1 0h5m2 0h7m2 0h2m2 0h2m1 0h1m-32 1h7m2 0h1m5 0h2m1 0h1m2 0h1m2 0h1m3 0h2m1 0h2"/></svg><div><b>Dhp 221–234</b><br>Kodhavagga · bahasa Inggris<br><span class="u">suttacentral.net/dhp221-234/en/sujato</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h1m1 0h1m1 0h1m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h4m1 0h2m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m5 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h4m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m3 0h3m1 0h3m-21 1h1m5 0h1m1 0h2m1 0h4m2 0h3m1 0h2m2 0h3m-27 1h1m2 0h1m4 0h1m1 0h2m1 0h7m2 0h2m1 0h2m-26 1h1m1 0h6m1 0h1m1 0h3m1 0h1m3 0h1m2 0h1m-25 1h1m2 0h3m1 0h3m1 0h2m1 0h1m1 0h1m3 0h2m1 0h3m-26 1h3m3 0h2m3 0h2m2 0h2m3 0h1m1 0h1m5 0h1m-29 1h3m2 0h1m1 0h2m3 0h1m2 0h2m2 0h2m1 0h3m2 0h2m-28 1h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h4m1 0h2m2 0h3m-27 1h3m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m3 0h2m1 0h2m1 0h1m1 0h1m-29 1h1m1 0h1m3 0h1m1 0h2m1 0h4m2 0h1m5 0h1m1 0h2m-27 1h1m3 0h2m2 0h2m4 0h7m1 0h3m1 0h3m-29 1h4m2 0h1m1 0h2m1 0h1m2 0h2m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m3 0h1m3 0h2m1 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m1 0h5m1 0h1m1 0h3m2 0h1m2 0h5m1 0h3m-21 1h1m1 0h2m2 0h3m2 0h2m3 0h2m-26 1h7m2 0h4m2 0h2m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m4 0h1m2 0h1m1 0h1m1 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h4m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1m1 0h7m-28 1h1m5 0h1m2 0h1m1 0h5m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h3m4 0h3m1 0h2m1 0h3"/></svg><div><b>Snp 4.5</b><br>Paramatthaka Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/snp4.5/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Dīgha Nikāya 1 (Brahmajāla Sutta); Sutta Nipāta 4.5; Dhammapada 227–228. Kisah Atula: kitab komentar Dhammapada.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Menurut DN 1, orang biasa memuji Tathāgata hanya karena hal-hal kecil, misalnya Beliau menghindari membunuh,
@@ -246,8 +404,12 @@
     bijaksana: bagaimana pandangan muncul, lenyap, dan bagaimana bebas darinya.
     <span class="ref">(DN 1)</span>
   </div>
+  <div class="run">MBS 6 · PAB Kelas 10 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 6 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak. Dua pilihan tidak dipakai.</span> <span class="pt">(3 × 2 = 6)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Brahmajāla</div>
@@ -271,12 +433,7 @@
   <p class="q b2q"><span class="n">6.</span> Brahmajāla Sutta memetakan <span class="blank s"></span> pandangan.</p>
   <p class="q b2q"><span class="n">7.</span> Pandangan-pandangan itu muncul bergantung pada <span class="blank"></span> (phassa).</p>
 
-  <div class="run">MBS 6 · PAB Kelas 10 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 6 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Di kolom komentar video Waisak sekolah, seseorang menulis, "Umat Buddha menyembah patung!"
     <sup>(2)</sup> Komentar lain memuji, "Umat Buddha itu pasti semuanya sabar!"
@@ -289,8 +446,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berkata: <i>"Kalau dicela, diam saja, tak perlu menjelaskan apa pun."</i> Setujukah kamu? Mengapa? <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 6 · PAB Kelas 10 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 6 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -330,8 +491,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 6 · PAB Kelas 10 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 6 · PAB Kelas 10 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 7 · HALAMAN 1 ============================== -->

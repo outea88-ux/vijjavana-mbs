@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k7">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/7/smp-s2-2627">← Kembali</a><span class="ttl">MBS 7 · Cermin Rāhula · PAB Kelas 7</span><a class="pdf" href="MBS_PAB_Kelas7_Sem2_MBS07.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs7">
+<div class="page odd hal4" id="mbs7" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Cermin Rāhula</div>
       <div class="t3">Periksa Sebelum, Saat, dan Sesudah Berbuat</div>
-      <div class="meta"><span>Kelas 7 · Semester 2</span><span>Pertemuan 7</span><span>Topik 7.6.3</span><span>Elemen Etika · CP 4.3a</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 7 · Semester 2</span><span>Pertemuan 7</span><span>Topik 7.6.3</span><span>Elemen Etika · CP 4.3a</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>7</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menceritakan nasihat Buddha kepada Rāhula tentang gayung air dan cermin;</li><li>menjelaskan tiga waktu memeriksa perbuatan: sebelum, saat, dan sesudah;</li><li>menilai dan menerapkan kebiasaan memeriksa diri dalam kehidupan sehari-hari.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Menurutmu, mengapa kita kadang kurang menghormati orang yang setiap hari dekat dengan kita?</li><li>Apa yang sebaiknya dilakukan bila sebuah aturan ternyata menyulitkan orang yang tidak bersalah?</li><li>Sebelum ada cermin kaca, dengan apa orang zaman dahulu bercermin?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p><b>Rāhula</b>, putra Pangeran Siddhattha, menjadi sāmanera ketika masih kecil
@@ -236,7 +309,80 @@
           <td>Jika merugikan: <b>akui</b> kepada guru atau teman yang bijak, lalu bertekad tidak mengulanginya. Jika bermanfaat: <b>bergembiralah</b> dan teruslah berlatih siang dan malam.</td></tr>
     </tbody>
   </table>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 61 (Ambalatthikarāhulovāda Sutta); Anguttara Nikāya 1, Etadaggavagga (Rāhula).</p>
+  
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 .6mm"><b>Nasihat yang diulang-ulang</b> <span class="ins">(Sutta Nipāta 2.11 Rāhula Sutta · lapis 1, diringkas)</span></p>
+    <table class="tb12">
+      <thead><tr><th style="width:24mm">Pembicara</th><th>Isi bait</th></tr></thead>
+      <tbody>
+        <tr><td>Buddha</td><td>"Apakah karena selalu hidup bersama, kamu menjadi meremehkan orang bijak? Apakah kamu menghormati
+          dia yang memegang obor bagi umat manusia?"</td></tr>
+        <tr><td>Rāhula</td><td>"Karena selalu hidup bersama, aku tidak meremehkan orang bijak. Aku selalu menghormati dia yang
+          memegang obor bagi umat manusia."</td></tr>
+        <tr><td>Buddha</td><td>"Bergaullah dengan sahabat yang baik. Tinggallah di tempat yang sunyi dan tenang. Makanlah
+          secukupnya. Jangan mendambakan jubah, makanan, dan tempat tinggal. Jagalah aturan latihan dan indriamu."</td></tr>
+      </tbody>
+    </table>
+    <p class="catat">Sutta ini ditutup dengan keterangan bahwa Buddha <b>sering</b> menasihati Rāhula dengan bait-bait tersebut.
+      Buddha adalah ayah Rāhula sekaligus gurunya; justru karena dekat setiap hari, rasa hormat perlu terus dijaga.</p>
+  </div>
+  <div class="mini"><b>Segenggam pasir setiap pagi</b> <span class="ins">(kitab komentar Anguttara Nikāya · lapis 2)</span>
+    Menurut kitab komentar, sejak hari pertama menjadi sāmanera, Rāhula bangun pagi, mengambil segenggam pasir, lalu berharap,
+    "Semoga hari ini aku mendapat nasihat dan bimbingan dari Buddha serta dari guru-guruku sebanyak butir pasir ini."</div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Perjalanan satu aturan</b> <span class="ins">(Vinaya, Pācittiya 5 · lapis 1; titik emas = aturan sesudah diperbaiki)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(4, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">Ālavī</span>bhikkhu baru tidur di balai bersama umat; umat mengeluh<span class="rf">(Pc 5 §1)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">Aturan awal</span>bhikkhu tidak boleh tidur seruangan dengan yang belum bhikkhu<span class="rf">(§1.17)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">Kosambī</span>Rāhula tidak mendapat tempat dan tidur di kamar kecil<span class="rf">(§2.6)</span></div>
+      <div class="key"><span class="dot">4</span><span class="tm">Aturan akhir</span>boleh dua atau tiga malam; pelanggaran baru terjadi saat fajar hari keempat<span class="rf">(§2.16, §3.1)</span></div>
+    </div>
+    <p class="catat">Vinaya juga menjelaskan arti "ruangan" dalam aturan ini: tempat yang beratap dan berdinding seluruhnya
+      atau sebagian besar. Aturan dirumuskan dengan teliti supaya jelas kapan berlaku.</p>
+  </div>
+  <div class="run">MBS 7 · PAB Kelas 7 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 7 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Siapa yang ada di kamar kecil? <span class="lbl2">(Vinaya, Pācittiya 5 · lapis 1, diringkas)</span></h4>
+  <p>Suatu ketika di Ālavī, umat datang ke wihara untuk mendengarkan Dhamma. Sesudah ceramah, para bhikkhu senior kembali ke
+  tempat tinggal masing-masing, tetapi para bhikkhu baru tidur di balai bersama umat: tanpa sadar, pakaiannya tersingkap,
+  mengigau, dan mendengkur. Umat mengeluh. Karena itu Buddha menetapkan aturan: bhikkhu tidak boleh tidur di satu ruangan
+  bersama orang yang belum menjadi bhikkhu.</p>
+  <p>Beberapa waktu kemudian, Buddha tiba di Kosambī. Para bhikkhu di sana berkata kepada Rāhula, yang saat itu masih sāmanera,
+  "Rāhula, Buddha telah menetapkan aturan bahwa kami tidak boleh tidur bersama orang yang belum menjadi bhikkhu. Carilah tempat
+  tidur sendiri." Rāhula tidak menemukan tempat lain, maka ia tidur di kamar kecil.</p>
+  <p>Pagi-pagi sekali Buddha pergi ke kamar kecil itu dan berdeham. Dari dalam, Rāhula juga berdeham. "Siapa di situ?" "Saya,
+  Bhante, Rāhula." "Mengapa kamu duduk di sini, Rāhula?" Rāhula pun menceritakan semuanya. Buddha lalu mengumpulkan para bhikkhu
+  dan mengubah aturan itu: bhikkhu boleh tidur satu ruangan dengan orang yang belum menjadi bhikkhu selama dua atau tiga malam.
+  Lebih dari itu barulah pelanggaran.</p>
+  <h4>Cermin logam dari Kerala <span class="lbl2">(budaya masa kini · lapis 3)</span></h4>
+  <p>Pada masa Buddha, cermin belum terbuat dari kaca. Orang bercermin pada logam yang digosok atau pada permukaan air yang
+  jernih. Cermin kaca baru banyak dibuat jauh kemudian; pada abad ke-16, kota Venesia di Italia menjadi pusat pembuatannya dan
+  sempat merahasiakan caranya selama sekitar seratus tahun. Cermin logam yang digosok masih dibuat sampai sekarang di desa Aranmula, Kerala, India selatan. Namanya
+  <i>Aranmula kannadi</i>. Bahannya campuran tembaga dan timah, lalu digosok selama beberapa hari dengan pasta dari dedak padi
+  dan minyak biji tumbuhan. Karena tidak memakai kaca, bayangan dipantulkan langsung dari permukaan logam, sehingga tidak muncul
+  bayangan ganda yang samar. Di Kerala, cermin ini termasuk delapan benda keberuntungan yang dibawa saat pengantin perempuan
+  memasuki tempat pernikahan. Cermin Aranmula juga terdaftar sebagai produk indikasi geografis India; sumber berbeda menyebut
+  tahun 2004 atau 2005. Sebuah contohnya, setinggi 45 sentimeter, disimpan di British Museum, London.</p>
+  </div>
+  <div class="duo r"><div>
+  <div class="fig">
+    <p class="q" style="margin:1.6mm 0 0"><b>Dari batu hitam ke kaca berlapis perak</b> <span class="ins">(sejarah teknologi · lapis 3; titik emas = cermin kaca modern)</span></p>
+    <div class="gw" style="grid-template-columns: repeat(5, 1fr)">
+      <div class=""><span class="dot">1</span><span class="tm">±6000 SM</span>batu obsidian (kaca gunung api) yang digosok, ditemukan di Çatalhöyük, Turki<span class="rf">(arkeologi)</span></div>
+      <div class=""><span class="dot">2</span><span class="tm">4000–3000 SM</span>cermin tembaga digosok di Mesopotamia dan Mesir<span class="rf">(arkeologi)</span></div>
+      <div class=""><span class="dot">3</span><span class="tm">±2000 SM</span>cermin perunggu di Tiongkok<span class="rf">(arkeologi)</span></div>
+      <div class=""><span class="dot">4</span><span class="tm">Abad ke-3 M</span>bukti awal yang diketahui (sampai kini) cermin kaca berlapis logam (Pliny menyebut abad ke-1, tetapi belum ada temuannya)<span class="rf">(arkeologi)</span></div>
+      <div class="key"><span class="dot">5</span><span class="tm">1835</span>kimiawan Jerman Justus von Liebig melapisi kaca dengan perak<span class="rf">(ilmu kimia)</span></div>
+    </div>
+    <p class="catat">Angka tahun di atas adalah perkiraan para ahli dan dapat berubah bila ada temuan baru.</p>
+  </div></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Sikkhākāma</dt><dd>senang berlatih; gelar Rāhula di antara para bhikkhu</dd><dt>Kerala</dt><dd>negara bagian di pantai barat daya India</dd><dt>Pātimokkha</dt><dd>kumpulan aturan pokok bagi bhikkhu</dd><dt>Indria</dt><dd>pintu pengalaman: mata, telinga, hidung, lidah, tubuh, pikiran</dd><dt>Obsidian</dt><dd>kaca alami berwarna hitam dari lava gunung api</dd><dt>Indikasi geografis</dt><dd>tanda bahwa suatu produk khas berasal dari daerah tertentu</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h9m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h9m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h6m3 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m4 0h3m8 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h3m4 0h1m2 0h3m-23 1h7m5 0h1m2 0h2m4 0h3m2 0h2m3 0h1m-29 1h1m3 0h9m1 0h2m3 0h1m2 0h2m1 0h4m-33 1h2m1 0h1m2 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h2m-32 1h3m1 0h2m3 0h1m1 0h1m3 0h2m3 0h2m3 0h1m2 0h5m-30 1h1m2 0h5m2 0h3m2 0h2m2 0h1m1 0h1m3 0h2m1 0h2m-33 1h3m2 0h1m2 0h3m1 0h2m3 0h1m3 0h1m1 0h5m2 0h3m-33 1h2m2 0h5m4 0h1m3 0h1m2 0h3m1 0h6m1 0h1m-32 1h1m2 0h2m3 0h2m3 0h1m3 0h1m3 0h2m2 0h2m1 0h3m-30 1h1m1 0h1m2 0h1m2 0h4m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m2 0h2m2 0h5m1 0h3m2 0h3m1 0h1m1 0h3m1 0h2m1 0h1m-30 1h2m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m-31 1h1m1 0h3m3 0h1m3 0h1m3 0h2m3 0h2m2 0h1m1 0h4m-30 1h2m3 0h1m1 0h1m4 0h3m1 0h1m4 0h1m1 0h1m2 0h3m1 0h1m-32 1h1m1 0h3m2 0h2m2 0h1m4 0h2m1 0h2m2 0h1m2 0h2m1 0h1m2 0h1m-33 1h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h2m3 0h1m4 0h2m2 0h1m-32 1h1m3 0h2m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h4m1 0h4m-33 1h1m2 0h2m1 0h2m4 0h2m1 0h2m5 0h8m2 0h1m-25 1h2m4 0h1m2 0h8m3 0h1m1 0h3m-33 1h7m1 0h4m1 0h1m2 0h2m4 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h4m2 0h1m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m4 0h8m2 0h1m-31 1h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h2m2 0h1m3 0h2m1 0h1m1 0h1m-31 1h7m2 0h1m4 0h2m4 0h1m1 0h6m1 0h1m1 0h1"/></svg><div><b>Snp 2.11</b><br>Rāhula Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/snp2.11/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h5m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m4 0h1m1 0h1m2 0h2m-23 1h1m1 0h5m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m1 0h5m-31 1h3m1 0h2m1 0h2m2 0h4m2 0h3m1 0h1m1 0h1m2 0h2m1 0h4m-32 1h3m1 0h2m2 0h3m1 0h5m3 0h1m2 0h1m3 0h1m1 0h2m-32 1h1m6 0h2m2 0h3m1 0h1m1 0h2m1 0h3m5 0h3m1 0h1m-27 1h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h2m-30 1h1m1 0h4m7 0h1m1 0h1m2 0h4m1 0h1m2 0h1m2 0h4m-33 1h1m5 0h2m3 0h1m3 0h2m4 0h2m2 0h2m2 0h3m-32 1h1m1 0h2m4 0h2m2 0h4m3 0h1m1 0h2m1 0h3m1 0h1m1 0h1m-25 1h1m2 0h3m1 0h3m1 0h1m4 0h2m1 0h1m1 0h2m3 0h1m-32 1h1m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h2m1 0h1m-33 1h1m2 0h2m1 0h5m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m-32 1h1m1 0h2m1 0h1m2 0h2m1 0h3m1 0h2m4 0h1m3 0h7m-32 1h5m1 0h2m3 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m-33 1h1m2 0h1m4 0h5m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m2 0h1m-33 1h1m2 0h4m3 0h1m2 0h1m6 0h1m1 0h1m4 0h5m-32 1h1m4 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m-31 1h1m3 0h1m1 0h3m3 0h3m2 0h2m3 0h8m1 0h1m-24 1h1m1 0h1m2 0h2m1 0h9m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h3m2 0h2m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m1 0h1m1 0h3m1 0h3m1 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h9m5 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h5m1 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h5m2 0h8m-28 1h1m5 0h1m2 0h1m2 0h1m2 0h1m3 0h3m3 0h1m2 0h3m-31 1h7m1 0h3m2 0h5m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1"/></svg><div><b>Pc 5</b><br>Aturan tidur seruangan · bahasa Indonesia<br><span class="u">suttacentral.net/pli-tv-bu-vb-pc5/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h5m3 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m4 0h1m2 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h6m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h2m3 0h3m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h3m1 0h4m4 0h1m2 0h1m1 0h2m-29 1h4m3 0h1m2 0h3m1 0h1m1 0h4m1 0h4m3 0h1m-28 1h1m1 0h1m1 0h4m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m-28 1h3m8 0h1m1 0h1m2 0h1m1 0h6m4 0h1m-29 1h1m1 0h2m2 0h1m2 0h7m1 0h1m1 0h1m3 0h1m1 0h2m-27 1h2m1 0h3m1 0h4m3 0h3m2 0h1m2 0h1m3 0h3m-28 1h3m1 0h2m1 0h1m2 0h1m1 0h1m4 0h3m1 0h1m3 0h3m-27 1h1m1 0h1m6 0h1m2 0h1m1 0h1m5 0h3m2 0h1m-26 1h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h1m1 0h2m2 0h2m1 0h1m-25 1h3m1 0h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m-28 1h1m1 0h2m2 0h3m2 0h2m2 0h1m1 0h1m5 0h2m1 0h1m-22 1h1m1 0h1m2 0h3m1 0h1m1 0h2m1 0h3m4 0h1m-26 1h1m2 0h4m2 0h4m2 0h2m1 0h8m-19 1h4m1 0h1m2 0h1m2 0h2m3 0h5m-29 1h7m1 0h2m3 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m6 0h1m3 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h2m1 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h5m1 0h2m2 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m9 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m-28 1h7m1 0h2m1 0h1m1 0h3m3 0h2m1 0h2m1 0h1m1 0h1"/></svg><div><b>MN 61</b><br>Nasihat kepada Rāhula · bahasa Indonesia<br><span class="u">suttacentral.net/mn61/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Sutta Nipāta 2.11 (Rāhula Sutta); Vinaya, Suttavibhanga Pācittiya 5; Majjhima Nikāya 61. Segenggam pasir: kitab komentar Anguttara Nikāya. Sejarah cermin dan cermin Aranmula: catatan sejarah dan budaya.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Kelak Rāhula mencapai kesucian Arahat. Buddha menyebutnya sebagai siswa yang paling <b>senang berlatih</b>
@@ -244,8 +390,12 @@
     ketekunan. Kebiasaan kecil yang dilatih sejak dini membawa hasil besar!
     <span class="ref">(MN 147; AN 1, Etadaggavagga)</span>
   </div>
+  <div class="run">MBS 7 · PAB Kelas 7 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 7 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Rāhula</div>
@@ -267,12 +417,7 @@
   <p class="q b2q"><span class="n">4.</span> Jika perbuatan ternyata bermanfaat, kita boleh <span class="blank"></span> dan terus berlatih.</p>
   <p class="q b2q"><span class="n">5.</span> Pelajaran pertama Buddha kepada Rāhula adalah tentang bahaya <span class="blank l"></span>.</p>
 
-  <div class="run">MBS 7 · PAB Kelas 7 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 7 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Santika menulis komentar lucu tentang foto temannya di grup kelas.
     <sup>(2)</sup> Sebelum mengirim, ia membaca ulang dan bertanya dalam hati, "Apakah ini akan membuatnya malu?"
@@ -285,8 +430,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Kalau sudah terlanjur, minta maaf tidak ada gunanya."</i> Setujukah kamu? Beri alasan dari materi! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 7 · PAB Kelas 7 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 7 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -326,8 +475,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 7 · PAB Kelas 7 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 7 · PAB Kelas 7 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 8 · HALAMAN 1 ============================== -->

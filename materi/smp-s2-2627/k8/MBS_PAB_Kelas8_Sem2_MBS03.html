@@ -176,14 +176,85 @@
   @media print {
     html:not(.pdf) body { --navy:#000 !important; --gold:#000 !important; --goldd:#000 !important; --goldt:#fff !important;
                           --acc:#000 !important; --acct:#ececec !important; --tag:#000 !important; }
-    html:not(.pdf) .logo { filter: grayscale(1); }
   }
 
   /* kredit: footer hal. 2 dan hal. terakhir dokumen 02, sisi kanan (revisi 2026-12-09) */
   .run.pny-on { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .run.pny-on .pny { font-style: italic; white-space: nowrap; }
   .odd .run.pny-on .pny { order: -1; }
-</style>
+
+  /* ===== Format 4 halaman (purwarupa 2026-12-14) ===== */
+  .pemantik { border: .8pt solid var(--ink); border-left: 3.2pt solid var(--acc, #000); padding: 1.3mm 2.5mm 1.3mm 3mm;
+              font-size: 9pt; margin: 0 0 1.5mm; }
+  .pemantik .lbl, .glos .lbl, .qrbox .lbl, .bac .lbl { font-weight: 800; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; }
+  .pemantik .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .pemantik ol { margin: .3mm 0 0; padding-left: 5mm; }
+  .bac { font-size: 9.2pt; text-align: justify; }
+  .bac h4 { margin: 2mm 0 1mm; font-size: 9.6pt; color: var(--navy, #000); }
+  .bac h4 .lbl2 { font-weight: 400; color: #000; }
+  .bac blockquote { margin: 0 0 1.5mm; padding: .8mm 0 .8mm 3mm; border-left: 2.5pt solid var(--acc, #000); font-size: 9.1pt; }
+  .bac blockquote p { margin: 0 0 1mm; }
+  .bac .ref { font-size: 7.5pt; font-style: italic; }
+  .catat { font-size: 8pt; border-top: .6pt dotted var(--ink); padding-top: .8mm; margin-top: 1mm; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; margin: 1.5mm 0; }
+  .duo.r { grid-template-columns: 1.15fr .85fr; }
+  .fig { margin: 1.5mm 0 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 7.6pt; font-style: italic; margin-top: .6mm; }
+  .glos { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm; font-size: 8.6pt; }
+  .glos dl { margin: .5mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4mm 2.2mm; }
+  .glos dt { font-weight: 700; color: var(--navy, #000); }
+  .glos dd { margin: 0; }
+  .qrbox { border: .8pt solid var(--ink); padding: 1.2mm 2.5mm 1.4mm; margin-top: 1.8mm; }
+  .qrbox .lbl small { font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 7.8pt; }
+  .qrrow { display: flex; gap: 3mm; margin-top: 1mm; }
+  .qr { flex: 1; display: flex; gap: 1.8mm; align-items: center; font-size: 7.8pt; line-height: 1.25; }
+  .qr svg { width: 17mm; height: 17mm; flex: none; }   /* ukuran awal; QR_JS memperbesar sesuai ruang hal. 2 */
+  .qr > div { min-width: 0; }
+  .qr b { color: var(--navy, #000); font-size: 8.4pt; }
+  .qr .u { font-size: 6.9pt; word-break: break-all; }
+  .qrbox .src { margin-top: 1.2mm; }
+  /* garis waktu */
+  .gw { display: grid; gap: 0 1.6mm; position: relative; margin: 1.5mm 0 0; }
+  .gw::before { content: ""; position: absolute; left: 3mm; right: 3mm; top: 3mm; border-top: 1.2pt solid var(--navy, #000); }
+  .gw > div { position: relative; font-size: 8pt; line-height: 1.28; padding-top: 7.4mm; }
+  .gw .dot { position: absolute; top: 0; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--navy, #000);
+             color: #fff; font-weight: 800; font-size: 8.4pt; display: flex; align-items: center; justify-content: center;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gw .key .dot { background: #E8B931; color: #000; border: 1.2pt solid var(--navy, #000); }
+  .gw .tm { display: block; font-weight: 800; color: var(--navy, #000); font-size: 8.2pt; }
+  .gw .key .tm { text-decoration: underline; text-decoration-thickness: 1.2pt; text-underline-offset: .6mm; }
+  .gw .rf { display: block; font-style: italic; font-size: 7.3pt; margin-top: .4mm; }
+  /* tabel 12 aspek / tabel bacaan */
+  .tb12 th, .tb12 td { border: .6pt solid var(--ink); padding: .6mm 1.6mm; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .tb12 th { background: var(--acct, #ececec); color: var(--navy, #000); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb12 td:first-child { font-weight: 700; color: var(--navy, #000); width: 34mm; }
+</style><script>
+(function () {
+  var MM = 96 / 25.4, MIN = 17, MAX = 30, TEKS = 26;
+  function qrfit() {
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var svgs = pg.querySelectorAll('.qr svg'), run = pg.querySelector('.run');
+      if (!svgs.length || !run) return;
+      function set(s) { svgs.forEach(function (e) { e.style.width = e.style.height = s + 'mm'; }); }
+      function muat() {
+        var limit = run.getBoundingClientRect().top - 4 * MM, bottom = 0;
+        Array.prototype.forEach.call(pg.children, function (el) {
+          if (el !== run) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        return bottom <= limit;
+      }
+      var lo = MIN, hi = Math.min(MAX, pg.querySelector('.qr').getBoundingClientRect().width / MM - 1.8 - TEKS);
+      set(lo);
+      if (hi <= lo || !muat()) return;
+      for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; set(m); if (muat()) lo = m; else hi = m; }
+      set(Math.floor(lo * 2) / 2);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qrfit); else qrfit();
+})();
+</script>
 <style>
   .mbs-bar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
              padding: 8px 12px; margin: -10mm 0 6mm; background: #0F2E6B; color: #fff;
@@ -203,13 +274,13 @@
 </head>
 <body class="k8">
 <nav class="mbs-bar" aria-label="Navigasi"><a href="../../../index.html#/kelas/8/smp-s2-2627">← Kembali</a><span class="ttl">MBS 3 · Mengapa Manusia Berbeda-beda? · PAB Kelas 8</span><a class="pdf" href="MBS_PAB_Kelas8_Sem2_MBS03.pdf" download>Unduh PDF</a></nav>
-<div class="page odd" id="mbs3">
+<div class="page odd hal4" id="mbs3" data-fill=".tanpa-isi|height|0">
   <div class="head">
     <img class="logo" src="../../../assets/logo_mbs.png" alt="Logo MBS-PAB"><div class="txt">
       <div class="t1">Modul Belajar Siswa · Pendidikan Agama Buddha dan Budi Pekerti</div>
       <div class="t2">Mengapa Manusia Berbeda-beda?</div>
       <div class="t3">Kammalah yang Membedakan Makhluk</div>
-      <div class="meta"><span>Kelas 8 · Semester 2</span><span>Pertemuan 3</span><span>Topik 8.5.3</span><span>Elemen Etika · CP 4.3c</span><span>40 menit</span><span>Batas kumpul: ..../..../20..</span></div>
+      <div class="meta"><span>Kelas 8 · Semester 2</span><span>Pertemuan 3</span><span>Topik 8.5.3</span><span>Elemen Etika · CP 4.3c</span><span>2 JP</span><span>Batas kumpul: ..../..../20..</span></div>
     </div>
     <div class="no"><small>MBS</small><b>3</b></div>
   </div>
@@ -217,6 +288,8 @@
     <b>Tujuan:</b> Setelah mengerjakan lembar ini, kamu dapat
     <ol><li>menceritakan pertanyaan Subha dan jawaban Buddha dalam MN 135;</li><li>menjelaskan hubungan antara kecenderungan perbuatan dan keadaan hidup;</li><li>menilai dan menerapkan ajaran ini untuk memperbaiki diri, bukan untuk menghakimi orang lain.</li></ol>
   </div>
+
+    <div class="pemantik"><span class="lbl">Pertanyaan Pemantik <small>· pikirkan dulu, lalu bahas secara lisan; tidak ditulis</small></span><ol><li>Kebiasaan apa yang kamu lakukan tanpa berpikir lagi? Dari mana kebiasaan itu berasal?</li><li>Bila temanmu terbiasa berkata kasar, apakah itu berarti ia membencimu?</li><li>Kemarahanmu biasanya seperti garis di batu, di pasir, atau di air?</li></ol></div>
 
   <div class="sec"><span class="tag">A</span><span class="name">Materi</span><span class="skill">Baca &amp; pahami</span></div>
   <p>Seorang pemuda bernama <b>Subha</b> bertanya kepada Buddha: mengapa ada manusia yang berumur pendek dan panjang,
@@ -233,7 +306,78 @@
     </tbody>
   </table>
   <p class="src" style="margin-top:1mm"><b>Ingat:</b> ajaran ini dipakai untuk <b>memperbaiki diri sendiri</b>, bukan untuk menghakimi orang lain. Tidak semua yang dialami seseorang disebabkan kamma lampau (lihat MBS 4).</p>
-  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 135 (Cūlakammavibhanga Sutta: uraian singkat tentang kamma).</p>
+  
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Tiga macam orang dalam hal kemarahan</b> <span class="ins">(AN 3.132 · diringkas)</span></p>
+  <table class="tb12">
+    <thead><tr><th style="width:30mm">Seperti garis …</th><th>Sifat garis itu</th><th style="width:62mm">Orang yang seperti itu</th></tr></thead>
+    <tbody>
+      <tr><td>di batu</td><td>tidak cepat terhapus oleh angin dan air; bertahan lama</td>
+          <td>sering marah, dan kemarahannya lama mengendap</td></tr>
+      <tr><td>di pasir</td><td>cepat terhapus oleh angin dan air</td>
+          <td>sering marah, tetapi kemarahannya tidak lama</td></tr>
+      <tr><td>di air</td><td>langsung hilang saat digoreskan</td>
+          <td>walau diajak bicara dengan kasar dan tidak menyenangkan, tetap mau bergaul, berbicara, dan menyapa</td></tr>
+    </tbody>
+  </table>
+  <p class="catat">Dalam MN 135, kebiasaan mudah marah termasuk kecenderungan yang membawa keadaan hidup yang kurang baik. AN 3.132
+    menunjukkan bahwa kemarahan pun bertingkat: ada yang membekas seperti pahatan di batu, ada yang hilang seperti goresan di air.</p>
+  <div class="mini"><b>Syair Buddha tentang Pilindavaccha</b> <span class="ins">(Ud 3.6 · terjemahan bebas)</span>
+    "Orang yang di dalam dirinya tidak ada tipu daya dan kesombongan, yang bebas dari keserakahan, tidak menganggap apa pun
+    miliknya, tanpa keinginan, yang telah menyingkirkan kemarahan dan padam: dialah brahmana, dialah petapa, dialah bhikkhu."</div>
+  <p class="q" style="margin:1.6mm 0 .6mm"><b>Teman yang menunjukkan kekurangan kita</b> <span class="ins">(Dhp 76–77 · terjemahan bebas)</span></p>
+  <table class="tb12">
+    <tbody>
+      <tr><td style="width:16mm">Dhp 76</td><td>"Pandanglah orang yang menunjukkan kesalahanmu sebagai penunjuk harta karun. Bergaullah dengan
+          orang bijak yang menegur bila perlu; bergaul dengan orang seperti itu membawa kebaikan, bukan keburukan."</td></tr>
+      <tr><td style="width:16mm">Dhp 77</td><td>"Hendaklah ia menasihati, mengajar, dan mencegah dari perbuatan jahat; ia disukai orang
+          baik dan tidak disukai orang jahat."</td></tr>
+    </tbody>
+  </table>
+  <div class="run">MBS 3 · PAB Kelas 8 · Semester 2 · hal. 1/4</div>
+</div>
+
+<!-- ============================== MBS 3 · HALAMAN 2 ============================== -->
+<div class="page even hal4" data-fill=".tanpa-isi|height|0">
+  <div class="sec" style="margin-top:0"><span class="tag">A</span><span class="name">Materi (lanjutan) · Bacaan Pendalaman</span><span class="skill">Baca &amp; renungkan</span></div>
+  <div class="bac">
+  <h4>Bhikkhu yang terbiasa berkata "orang rendahan" <span class="lbl2">(Ud 3.6 · diringkas)</span></h4>
+  <p>Di Hutan Bambu dekat Rājagaha tinggal Bhikkhu Pilindavaccha. Ia mempunyai kebiasaan yang membuat orang tersinggung: ia
+  menyapa para bhikkhu lain dengan sebutan <i>vasala</i>, yang berarti "orang rendahan". Beberapa bhikkhu mengadukannya kepada
+  Buddha. Buddha tidak langsung menghukum. Beliau memanggil Pilindavaccha dan bertanya, "Benarkah engkau menyapa para bhikkhu
+  dengan sebutan itu?" Pilindavaccha menjawab jujur, "Benar, Bhante."</p>
+  <p>Buddha lalu merenungkan kehidupan-kehidupan lampau Pilindavaccha dan berkata kepada para bhikkhu, "Para bhikkhu, jangan
+  mengeluh tentang Bhikkhu Vaccha. Ia tidak memakai sebutan itu karena benci. Selama lima ratus kehidupan berturut-turut ia
+  terlahir dalam keluarga brahmana, dan sudah lama sekali ia terbiasa menyapa orang dengan sebutan itu. Itulah sebabnya ia
+  menyapa para bhikkhu begitu."</p>
+  <h4>Kebiasaan bisa terbawa sangat jauh <span class="lbl2">(Ud 3.6 dan AN 3.132 · dibandingkan)</span></h4>
+  <p>Kisah ini menunjukkan bahwa kebiasaan, termasuk kebiasaan berbicara, dapat terbawa dari satu kehidupan ke kehidupan
+  berikutnya. Kebiasaan seperti itu bukan alasan untuk membenci orang lain; Buddha justru meminta para bhikkhu memahami
+  latarnya. Namun, kebiasaan juga dapat diubah sedikit demi sedikit, seperti garis di batu yang berbeda dengan garis di air.
+  Kebiasaan yang kita tanam hari ini, misalnya mudah atau tidak mudah marah, ikut membentuk siapa diri kita kelak.</p>
+  <h4>Akhir kisah Pilindavaccha <span class="lbl2">(Thag 1.9 · terjemahan bebas)</span></h4>
+  <p>Kebiasaan berbicara Pilindavaccha tidak menghalanginya berlatih dengan sungguh-sungguh. Ia mencapai kesucian Arahat, dan
+  syairnya tercatat dalam Theragāthā, kumpulan syair para bhikkhu senior: "Kedatanganku baik, bukan tidak baik; nasihat yang
+  kuterima sungguh baik. Di antara ajaran yang dijelaskan dengan baik, aku telah mencapai yang tertinggi." Syair ini menunjukkan
+  rasa syukur seorang murid kepada nasihat yang ia terima. Bandingkan dengan Dhp 76 di halaman 1: orang bijak menyambut teguran
+  seperti orang yang ditunjukkan tempat harta karun.</p>
+  <h4>Garis di air bukan berarti tidak punya perasaan <span class="lbl2">(AN 3.132 · dibandingkan)</span></h4>
+  <p>Orang ketiga dalam AN 3.132 bukan orang yang tidak pernah merasa tersinggung. Ia tetap mendengar kata-kata yang kasar dan
+  tidak menyenangkan. Bedanya, kata-kata itu tidak dibiarkan membekas seperti pahatan di batu. Ia tetap mau berbicara, bergaul,
+  dan menyapa orang yang berkata kasar kepadanya. Sikap seperti ini tidak muncul dalam sehari, tetapi tumbuh dari latihan yang
+  diulang-ulang, sama seperti kebiasaan buruk tumbuh dari perbuatan yang diulang-ulang.</p>
+  </div>
+  <div class="duo r"><div>
+  <p class="q" style="margin:0 0 .6mm"><b>Dari perbuatan menjadi kecenderungan</b> <span class="ins">(penerapan dari MN 135 dan Ud 3.6)</span></p>
+  <table class="tb12">
+    <tbody>
+      <tr><td style="width:24mm">Perbuatan</td><td>dilakukan sekali, misalnya berkata kasar</td></tr>
+      <tr><td style="width:24mm">Kebiasaan</td><td>diulang terus sampai terasa wajar</td></tr>
+      <tr><td style="width:24mm">Kecenderungan</td><td>terbawa jauh, bahkan sampai kehidupan berikutnya (Ud 3.6)</td></tr>
+      <tr><td style="width:24mm">Keadaan hidup</td><td>ikut terbentuk oleh kecenderungan itu (MN 135)</td></tr>
+    </tbody>
+  </table></div><div class="glos"><span class="lbl">Glosarium</span><dl><dt>Vasala</dt><dd>"orang rendahan"; sebutan kasar pada masa Buddha</dd><dt>Udāna</dt><dd>ungkapan sukacita Buddha, biasanya berupa syair</dd><dt>Kodha</dt><dd>kemarahan; mudah marah termasuk kecenderungan buruk</dd><dt>Ujjhāyati</dt><dd>mengeluh atau menggerutu tentang orang lain</dd><dt>Kammassaka</dt><dd>pemilik perbuatan; setiap makhluk memiliki kammanya</dd><dt>Veluvana</dt><dd>Hutan Bambu di Rājagaha, vihara pemberian Raja Bimbisāra</dd></dl></div></div>
+  <div class="qrbox"><span class="lbl">Baca teks lengkapnya</span> <span class="lbl"><small>· pindai kode QR (SuttaCentral, gratis)</small></span><div class="qrrow"><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m3 0h2m1 0h2m2 0h2m3 0h7m-29 1h1m5 0h1m1 0h3m2 0h2m7 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m5 0h1m3 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m5 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m1 0h1m3 0h3m-21 1h1m5 0h1m1 0h1m1 0h6m1 0h3m1 0h2m2 0h3m-28 1h4m5 0h1m1 0h1m2 0h2m1 0h4m2 0h2m1 0h2m-27 1h1m1 0h1m1 0h3m1 0h1m2 0h1m2 0h3m3 0h1m2 0h1m-25 1h3m1 0h2m1 0h2m1 0h3m1 0h3m3 0h2m1 0h3m-26 1h5m1 0h1m1 0h1m3 0h1m3 0h1m3 0h1m1 0h1m5 0h1m-29 1h1m2 0h1m4 0h5m1 0h2m1 0h4m1 0h3m2 0h2m-27 1h1m2 0h4m1 0h1m2 0h1m1 0h1m4 0h2m2 0h3m-27 1h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m5 0h2m1 0h2m1 0h1m1 0h1m-28 1h1m2 0h1m1 0h2m4 0h4m1 0h1m5 0h1m1 0h2m-27 1h1m2 0h1m1 0h1m4 0h1m1 0h1m2 0h6m1 0h3m1 0h3m-29 1h3m2 0h5m2 0h4m3 0h2m1 0h1m1 0h2m2 0h1m-29 1h1m3 0h1m3 0h1m2 0h1m2 0h1m3 0h2m1 0h1m1 0h2m-25 1h1m1 0h1m1 0h3m1 0h3m1 0h1m4 0h2m1 0h5m1 0h3m-21 1h1m1 0h1m1 0h1m1 0h2m3 0h2m3 0h2m-26 1h7m3 0h3m2 0h2m1 0h3m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h4m2 0h2m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h6m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m5 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h6m1 0h7m-28 1h1m5 0h1m2 0h5m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h2m1 0h3m1 0h5m1 0h2m1 0h3"/></svg><div><b>MN 135</b><br>Cūlakammavibhanga Sutta · bahasa Indonesia<br><span class="u">suttacentral.net/mn135/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 35 35" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#000" d="M1 1.5h7m1 0h1m1 0h1m4 0h1m1 0h5m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h5m1 0h3m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h8m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h3m3 0h2m8 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m2 0h1m1 0h1m2 0h3m-23 1h7m3 0h1m1 0h1m2 0h2m4 0h3m2 0h2m3 0h1m-33 1h1m3 0h1m3 0h9m1 0h2m3 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h8m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h2m-30 1h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h2m3 0h2m3 0h2m1 0h5m-33 1h2m1 0h5m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m3 0h2m1 0h2m-33 1h2m3 0h1m1 0h4m2 0h2m1 0h2m3 0h1m1 0h5m2 0h3m-33 1h2m2 0h3m1 0h1m4 0h1m1 0h3m2 0h3m1 0h3m2 0h3m-32 1h1m2 0h2m4 0h1m1 0h1m1 0h1m1 0h3m3 0h2m2 0h3m1 0h2m-30 1h1m1 0h1m2 0h1m2 0h4m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-33 1h2m2 0h2m2 0h1m1 0h3m1 0h4m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m-30 1h2m1 0h6m1 0h4m3 0h1m1 0h1m1 0h1m2 0h2m1 0h1m-30 1h3m4 0h2m2 0h3m1 0h1m1 0h1m2 0h2m3 0h5m-31 1h3m1 0h3m2 0h2m3 0h2m1 0h2m3 0h1m1 0h1m3 0h2m1 0h1m-32 1h3m1 0h2m1 0h1m2 0h1m3 0h1m1 0h5m2 0h1m2 0h2m1 0h1m2 0h1m-33 1h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h5m3 0h1m4 0h2m2 0h1m-32 1h1m2 0h3m1 0h1m1 0h1m1 0h3m2 0h4m1 0h1m2 0h3m1 0h1m1 0h3m-33 1h1m2 0h2m1 0h1m5 0h2m2 0h1m5 0h8m2 0h1m-25 1h2m3 0h2m3 0h7m3 0h1m1 0h3m-33 1h7m1 0h1m2 0h1m1 0h1m2 0h3m3 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h5m1 0h3m2 0h1m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m3 0h8m1 0h1m-30 1h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m-31 1h7m2 0h1m1 0h1m2 0h1m5 0h1m1 0h6m3 0h1"/></svg><div><b>AN 3.132</b><br>Garis di batu, pasir, air · bahasa Indonesia<br><span class="u">suttacentral.net/an3.132/id/anggara</span></div></div><div class="qr"><svg viewBox="0 0 31 31" class="segno" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#000" d="M1 1.5h7m2 0h1m4 0h2m2 0h2m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h1m1 0h6m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h4m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h2m1 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m2 0h4m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-24 1h5m3 0h1m1 0h2m1 0h1m2 0h1m4 0h2m2 0h1m2 0h1m-28 1h2m1 0h1m1 0h1m2 0h3m1 0h2m1 0h2m1 0h2m3 0h4m-28 1h1m1 0h4m1 0h1m3 0h3m2 0h1m1 0h2m3 0h1m2 0h2m-28 1h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h3m1 0h5m1 0h1m1 0h2m-29 1h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h6m-19 1h1m2 0h2m3 0h3m2 0h2m2 0h1m1 0h7m-28 1h2m2 0h1m1 0h4m2 0h1m1 0h5m2 0h1m2 0h1m1 0h1m-27 1h3m1 0h2m1 0h1m1 0h3m4 0h1m1 0h3m1 0h1m3 0h1m-25 1h1m1 0h1m2 0h3m2 0h2m1 0h1m4 0h3m1 0h1m2 0h1m-29 1h1m1 0h1m3 0h2m1 0h4m1 0h1m5 0h5m2 0h2m-27 1h3m2 0h2m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m4 0h2m-29 1h1m1 0h5m1 0h2m1 0h1m3 0h2m1 0h1m1 0h5m1 0h1m-19 1h1m1 0h4m2 0h3m1 0h1m3 0h1m1 0h3m-29 1h7m3 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m3 0h3m-27 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h5m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m5 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1m4 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1"/></svg><div><b>Ud 3.6</b><br>Pilindavaccha · bahasa Indonesia<br><span class="u">suttacentral.net/ud3.6/id/anggara</span></div></div></div>
+  <p class="src"><b>SUMBER TIPITAKA:</b> Majjhima Nikāya 135 (Cūlakammavibhanga Sutta); Anguttara Nikāya 3.132 (Lekha Sutta); Udāna 3.6 (Pilindavaccha Sutta); Theragāthā 1.9; Dhammapada 76–77.</p></div>
   <div class="fakta">
     <span class="lbl">Fakta Dhamma · Tahukah kamu?</span>
     Mula-mula Buddha menjawab Subha dengan singkat. Subha jujur berkata bahwa ia belum memahaminya, lalu memohon penjelasan rinci.
@@ -241,8 +385,12 @@
     kepada yang tersesat, dan membawa pelita dalam kegelapan. Bertanya ternyata membuka jalan kebijaksanaan!
     <span class="ref">(MN 135)</span>
   </div>
+  <div class="run">MBS 3 · PAB Kelas 8 · Semester 2 · hal. 2/4</div>
+</div>
 
-  <div class="sec"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
+<!-- ============================== MBS 3 · HALAMAN 3 ============================== -->
+<div class="page odd hal4" data-fill=".b2q|marginBottom|4;.match .row|height|2;.line|height|9;.b2q|marginBottom|4;.match .row|height|2;.line|height|5">
+  <div class="sec" style="margin-top:0"><span class="tag">B</span><span class="name">Latihan Pemahaman</span><span class="skill">C1–C2</span><span class="skor">Skor maks. 20</span></div>
   <p class="q"><b>B1. Jodohkan!</b> <span class="ins">Tulis huruf yang tepat di dalam kotak.</span> <span class="pt">(5 × 2 = 10)</span></p>
   <div class="match">
     <div class="row"><span class="bx"></span>1. Subha</div>
@@ -264,12 +412,7 @@
   <p class="q b2q"><span class="n">4.</span> Orang yang mudah marah dan mendendam cenderung terlahir <span class="blank"></span>.</p>
   <p class="q b2q"><span class="n">5.</span> Ajaran MN 135 dipakai untuk <span class="blank l"></span>, bukan untuk menghakimi orang lain.</p>
 
-  <div class="run">MBS 3 · PAB Kelas 8 · Semester 2 · hal. 1/2</div>
-</div>
-
-<!-- ============================== MBS 3 · HALAMAN 2 ============================== -->
-<div class="page even">
-  <div class="sec" style="margin-top:0"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
+  <div class="sec" style="margin-top:3.5mm"><span class="tag">C</span><span class="name">Literasi: Baca dan Temukan Buktinya</span><span class="skill">C3–C4</span><span class="skor">Skor maks. 30</span></div>
   <div class="story">
     <sup>(1)</sup> Kelas 8A berkunjung ke sebuah panti asuhan.
     <sup>(2)</sup> Seorang siswa berbisik, "Mereka begini pasti karena kamma buruknya sendiri."
@@ -282,8 +425,12 @@
   <div class="line"></div><div class="line"></div>
   <p class="q" style="margin-top:1.5mm"><span class="n">3.</span> Seorang teman berpendapat: <i>"Kalau kemiskinan karena kamma, kita tidak perlu menolong orang miskin."</i> Setujukah kamu? Beri alasan dari materi! <span class="pt">(12)</span></p>
   <div class="line"></div><div class="line"></div>
+  <div class="run">MBS 3 · PAB Kelas 8 · Semester 2 · hal. 3/4</div>
+</div>
 
-  <div class="sec"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
+<!-- ============================== MBS 3 · HALAMAN 4 ============================== -->
+<div class="page even hal4" data-fill=".line|height|9;td.ans|height|9;.line|height|6;td.ans|height|4">
+  <div class="sec" style="margin-top:0"><span class="tag">D</span><span class="name">Berpikir Kritis &amp; Penerapan</span><span class="skill">C4–C5</span><span class="skor">Skor maks. 40</span></div>
   <p class="q"><b>D1. Uji Pendapat.</b> <span class="ins">Beri tanda ✓ pada S (Setuju) atau TS (Tidak Setuju), lalu tulis alasanmu.</span> <span class="pt">(3 × 5 = 15)</span></p>
   <table class="work">
     <thead><tr><th>No</th><th>Pendapat</th><th style="text-align:center">S</th><th style="text-align:center">TS</th><th>Alasanmu</th></tr></thead>
@@ -323,8 +470,7 @@
       <tbody><tr><td>/ 20</td><td>/ 30</td><td>/ 40</td><td><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">rentang 0–10<br>lihat panduan</span>/ 10</td><td class="bonus"><span style="display:block;font-size:6.6pt;line-height:1.1;color:#000;margin-bottom:.6mm">jawaban kritis<br>(bila ada)</span>+ 1–10</td><td class="tot">/ 100<span style="font-size:6.6pt"> + bonus</span></td><td></td><td></td></tr></tbody>
     </table>
   </div>
-
-  <div class="run pny-on"><span>MBS 3 · PAB Kelas 8 · Semester 2 · hal. 2/2</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
+  <div class="run pny-on"><span>MBS 3 · PAB Kelas 8 · Semester 2 · hal. 4/4</span><span class="pny">© 2026 Herman, M.Pd.</span></div>
 </div>
 
 <!-- ============================== MBS 4 · HALAMAN 1 ============================== -->
